@@ -8,6 +8,7 @@ from common.logger import logger
 from db.models.filing_chunk import FilingChunk
 from embeddings.embedder import Embedder
 from exceptions.custom_exceptions import DatabaseException
+from retrieval.reranker import Reranker
 
 
 class VectorRetriever:
@@ -17,6 +18,10 @@ class VectorRetriever:
     exact terms that embeddings handle poorly, such as a "Net income" row
     in a financial table. The two rankings are merged with reciprocal rank
     fusion (RRF).
+
+    With a reranker, the best candidates are then scored by a cross-encoder
+    and that order is fused with the search order. Fusing beats using the
+    reranker's order alone, which buries some passages search ranks well.
     """
 
     # How many candidates each method contributes before fusion.
@@ -24,13 +29,20 @@ class VectorRetriever:
     # Standard RRF constant; dampens the weight of the very top ranks.
     RRF_K = 60
 
+    # How many of the fused candidates the reranker scores.
+    RERANK_CANDIDATES = 30
+    # Smaller than RRF_K so a strong reranker score can move a chunk far up.
+    RERANK_RRF_K = 10
+
     def __init__(
         self,
         session: Session,
-        embedder: Embedder
+        embedder: Embedder,
+        reranker: Reranker | None = None
     ):
         self.session = session
         self.embedder = embedder
+        self.reranker = reranker
 
     def retrieve(
         self,
@@ -56,7 +68,29 @@ class VectorRetriever:
             logger.exception("Could not retrieve filing chunks")
             raise DatabaseException() from exc
 
-        return self._fuse(vector_hits, keyword_hits)[:top_k]
+        chunks = self._fuse(vector_hits, keyword_hits)
+        if self.reranker:
+            chunks = self._rerank(query, chunks)
+
+        return chunks[:top_k]
+
+    def _rerank(
+        self,
+        query: str,
+        chunks: list[FilingChunk]
+    ) -> list[FilingChunk]:
+        candidates = chunks[:self.RERANK_CANDIDATES]
+        scores = self.reranker.score(query, [c.text for c in candidates])
+        by_score = [
+            candidates[i] for i in sorted(
+                range(len(candidates)), key=lambda i: scores[i], reverse=True
+            )
+        ]
+
+        return (
+            self._fuse(candidates, by_score, k=self.RERANK_RRF_K)
+            + chunks[self.RERANK_CANDIDATES:]
+        )
 
     def _filtered_query(
         self,
@@ -123,7 +157,11 @@ class VectorRetriever:
             .all()
         )
 
-    def _fuse(self, *rankings: list[FilingChunk]) -> list[FilingChunk]:
+    def _fuse(
+        self,
+        *rankings: list[FilingChunk],
+        k: int = RRF_K
+    ) -> list[FilingChunk]:
         scores: dict[int, float] = {}
         chunks: dict[int, FilingChunk] = {}
 
@@ -131,7 +169,7 @@ class VectorRetriever:
             for rank, chunk in enumerate(ranking):
                 chunks[chunk.id] = chunk
                 scores[chunk.id] = (
-                    scores.get(chunk.id, 0.0) + 1.0 / (self.RRF_K + rank + 1)
+                    scores.get(chunk.id, 0.0) + 1.0 / (k + rank + 1)
                 )
 
         ordered = sorted(scores, key=scores.get, reverse=True)

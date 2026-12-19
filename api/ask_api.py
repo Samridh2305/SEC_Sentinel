@@ -10,6 +10,7 @@ from db.repositories.filing_chunk_repository import FilingChunkRepository
 from embeddings.embedder import Embedder
 from generation.answer_generator import AnswerGenerator
 from generation.comparison_generator import ComparisonGenerator
+from retrieval.reranker import get_reranker
 from retrieval.vector_retriever import VectorRetriever
 from schema.schema import (
     AnswerRequest,
@@ -26,6 +27,8 @@ router = APIRouter(
 
 embedder = Embedder()
 
+reranker = get_reranker()
+
 answer_generator = AnswerGenerator()
 
 comparison_generator = ComparisonGenerator()
@@ -40,7 +43,8 @@ def ask(
 ):
     retriever = VectorRetriever(
         session=session,
-        embedder=embedder
+        embedder=embedder,
+        reranker=reranker
     )
 
     # Answer service

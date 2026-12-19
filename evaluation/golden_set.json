@@ -1,0 +1,663 @@
+[
+  {
+    "id": "aapl-employees",
+    "type": "answer",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "How many full-time employees did Apple have?",
+    "expected": [
+      {
+        "amount": 167000
+      }
+    ],
+    "evidence": [
+      "167,000 full-time"
+    ]
+  },
+  {
+    "id": "aapl-hq",
+    "type": "answer",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "Where is Apple's headquarters located?",
+    "expected": [
+      {
+        "text": [
+          "Cupertino"
+        ]
+      }
+    ],
+    "evidence": [
+      "headquarters is located in Cupertino"
+    ]
+  },
+  {
+    "id": "aapl-cyber-lead",
+    "type": "answer",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "Who leads Apple's cybersecurity risk management?",
+    "expected": [
+      {
+        "text": [
+          "Head of Corporate Information Security"
+        ]
+      }
+    ],
+    "evidence": [
+      "led by its Head of Corporate Information Security"
+    ]
+  },
+  {
+    "id": "aapl-net-sales",
+    "type": "answer",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "What were Apple's total net sales in 2026?",
+    "expected": [
+      {
+        "amount": 478834,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Total net sales | $478,834",
+      "Total net sales | 478,834"
+    ]
+  },
+  {
+    "id": "aapl-rnd",
+    "type": "answer",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "How much did Apple spend on research and development in 2026?",
+    "expected": [
+      {
+        "amount": 45765,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Research and development | $45,765",
+      "Research and development | 45,765"
+    ]
+  },
+  {
+    "id": "aapl-iphone",
+    "type": "answer",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "What was iPhone net sales in 2026?",
+    "expected": [
+      {
+        "amount": 254098,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "iPhone | $254,098"
+    ]
+  },
+  {
+    "id": "aapl-net-income",
+    "type": "answer",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "What was Apple's net income for 2026?",
+    "expected": [
+      {
+        "amount": 132175,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Net income | $132,175",
+      "Net income | 132,175"
+    ]
+  },
+  {
+    "id": "aapl-buybacks",
+    "type": "answer",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "How many shares did Apple repurchase in 2026 and for how much?",
+    "expected": [
+      {
+        "amount": 297,
+        "unit": "million"
+      },
+      {
+        "amount": 85.8,
+        "unit": "billion"
+      }
+    ],
+    "evidence": [
+      "repurchased 297 million shares"
+    ]
+  },
+  {
+    "id": "aapl-china",
+    "type": "answer",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "What were Apple's net sales in Greater China in 2026?",
+    "expected": [
+      {
+        "amount": 82378,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Greater China | 82,378",
+      "Greater China | $82,378"
+    ]
+  },
+  {
+    "id": "aapl-gross-margin",
+    "type": "answer",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "What was Apple's total gross margin percentage in 2026?",
+    "expected": [
+      {
+        "percent": 48.8
+      }
+    ],
+    "evidence": [
+      "Total gross margin percentage | 48.8%"
+    ]
+  },
+  {
+    "id": "aapl-eps",
+    "type": "answer",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "What were Apple's diluted earnings per share in 2026?",
+    "expected": [
+      {
+        "amount": 8.98
+      }
+    ],
+    "evidence": [
+      "Diluted | $8.98"
+    ]
+  },
+  {
+    "id": "msft-employees",
+    "type": "answer",
+    "ticker": "MSFT",
+    "form_type": "10-K",
+    "filing_date": "2026-07-29",
+    "question": "How many people does Microsoft employ full time?",
+    "expected": [
+      {
+        "amount": 223000
+      }
+    ],
+    "evidence": [
+      "employed approximately 223,000 people"
+    ]
+  },
+  {
+    "id": "msft-hq",
+    "type": "answer",
+    "ticker": "MSFT",
+    "form_type": "10-K",
+    "filing_date": "2026-07-29",
+    "question": "Where are Microsoft's corporate headquarters?",
+    "expected": [
+      {
+        "text": [
+          "Redmond"
+        ]
+      }
+    ],
+    "evidence": [
+      "headquarters are located in Redmond"
+    ]
+  },
+  {
+    "id": "msft-revenue",
+    "type": "answer",
+    "ticker": "MSFT",
+    "form_type": "10-K",
+    "filing_date": "2026-07-29",
+    "question": "What was Microsoft's total revenue in fiscal year 2026?",
+    "expected": [
+      {
+        "amount": 331839,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Total revenue | 331,839",
+      "Revenue | $331,839"
+    ]
+  },
+  {
+    "id": "msft-net-income",
+    "type": "answer",
+    "ticker": "MSFT",
+    "form_type": "10-K",
+    "filing_date": "2026-07-29",
+    "question": "What was Microsoft's net income in fiscal year 2026?",
+    "expected": [
+      {
+        "amount": 133749,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Net income | $133,749",
+      "Net income | 133,749"
+    ]
+  },
+  {
+    "id": "msft-rnd",
+    "type": "answer",
+    "ticker": "MSFT",
+    "form_type": "10-K",
+    "filing_date": "2026-07-29",
+    "question": "What were Microsoft's research and development expenses in fiscal year 2026?",
+    "expected": [
+      {
+        "amount": 35562,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Research and development | $35,562",
+      "Research and development | 35,562"
+    ]
+  },
+  {
+    "id": "msft-eps",
+    "type": "answer",
+    "ticker": "MSFT",
+    "form_type": "10-K",
+    "filing_date": "2026-07-29",
+    "question": "What were Microsoft's diluted earnings per share in fiscal year 2026?",
+    "expected": [
+      {
+        "amount": 17.95
+      }
+    ],
+    "evidence": [
+      "Diluted | $17.95",
+      "Diluted earnings per share | 17.95",
+      "Diluted earnings per share | $17.95"
+    ]
+  },
+  {
+    "id": "msft-buybacks",
+    "type": "answer",
+    "ticker": "MSFT",
+    "form_type": "10-K",
+    "filing_date": "2026-07-29",
+    "question": "How many shares did Microsoft repurchase under its program in fiscal year 2026, and at what cost?",
+    "expected": [
+      {
+        "amount": 36,
+        "unit": "million"
+      },
+      {
+        "amount": 16.7,
+        "unit": "billion"
+      }
+    ],
+    "evidence": [
+      "repurchased 36 million shares"
+    ]
+  },
+  {
+    "id": "msft-board-cyber",
+    "type": "answer",
+    "ticker": "MSFT",
+    "form_type": "10-K",
+    "filing_date": "2026-07-29",
+    "question": "How often does Microsoft's Board review cybersecurity?",
+    "expected": [
+      {
+        "text": [
+          "quarterly"
+        ]
+      }
+    ],
+    "evidence": [
+      "Cybersecurity reviews by the Board are scheduled to occur at least quarterly"
+    ]
+  },
+  {
+    "id": "meta-q2-revenue",
+    "type": "answer",
+    "ticker": "META",
+    "form_type": "10-Q",
+    "filing_date": "2026-07-30",
+    "question": "What was Meta's total revenue for the three months ended June 30, 2026?",
+    "expected": [
+      {
+        "amount": 60801,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Total revenue | $60,801"
+    ]
+  },
+  {
+    "id": "meta-h1-revenue",
+    "type": "answer",
+    "ticker": "META",
+    "form_type": "10-Q",
+    "filing_date": "2026-07-30",
+    "question": "What was Meta's total revenue for the first six months of 2026?",
+    "expected": [
+      {
+        "amount": 117111,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Total revenue | $60,801 | $47,516 | $117,111",
+      "Total revenue | $60,801 | $47,516 | 28% | $117,111"
+    ]
+  },
+  {
+    "id": "meta-q2-net-income",
+    "type": "answer",
+    "ticker": "META",
+    "form_type": "10-Q",
+    "filing_date": "2026-07-30",
+    "question": "What was Meta's net income in the second quarter of 2026?",
+    "expected": [
+      {
+        "amount": 15848,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Net income | $15,848"
+    ]
+  },
+  {
+    "id": "meta-headcount",
+    "type": "answer",
+    "ticker": "META",
+    "form_type": "10-Q",
+    "filing_date": "2026-07-30",
+    "question": "What was Meta's headcount as of June 30, 2026?",
+    "expected": [
+      {
+        "amount": 75472
+      }
+    ],
+    "evidence": [
+      "Headcount was 75,472"
+    ]
+  },
+  {
+    "id": "meta-dap",
+    "type": "answer",
+    "ticker": "META",
+    "form_type": "10-Q",
+    "filing_date": "2026-07-30",
+    "question": "How many daily active people did Meta have on average in June 2026?",
+    "expected": [
+      {
+        "amount": 3.6,
+        "unit": "billion"
+      }
+    ],
+    "evidence": [
+      "was 3.60 billion on average",
+      "to 3.60 billion on average during June 2026"
+    ]
+  },
+  {
+    "id": "aapl-cmp-employees",
+    "type": "comparison",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "What changed in the number of employees?",
+    "expected": [
+      {
+        "amount": 166000
+      },
+      {
+        "amount": 167000
+      }
+    ],
+    "evidence": [
+      "167,000 full-time"
+    ],
+    "previous_evidence": [
+      "166,000 full-time"
+    ],
+    "previous_filing_date": "2025-10-31"
+  },
+  {
+    "id": "aapl-cmp-buybacks",
+    "type": "comparison",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "What changed in share repurchases compared with the previous year's filing?",
+    "expected": [
+      {
+        "amount": 402,
+        "unit": "million"
+      },
+      {
+        "amount": 297,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "repurchased 297 million shares"
+    ],
+    "previous_evidence": [
+      "repurchased 402 million shares"
+    ],
+    "previous_filing_date": "2025-10-31"
+  },
+  {
+    "id": "aapl-cmp-sales",
+    "type": "comparison",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "How did total net sales change?",
+    "comparison_filing_date": "2025-10-31",
+    "expected": [
+      {
+        "amount": 416161,
+        "unit": "million"
+      },
+      {
+        "amount": 478834,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Total net sales | $478,834",
+      "Total net sales | 478,834"
+    ],
+    "previous_evidence": [
+      "Total net sales | $416,161",
+      "Total net sales | 416,161"
+    ],
+    "previous_filing_date": "2025-10-31"
+  },
+  {
+    "id": "aapl-cmp-rnd",
+    "type": "comparison",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "How did research and development spending change?",
+    "comparison_filing_date": "2025-10-31",
+    "expected": [
+      {
+        "amount": 34550,
+        "unit": "million"
+      },
+      {
+        "amount": 45765,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Research and development | $45,765",
+      "Research and development | 45,765"
+    ],
+    "previous_evidence": [
+      "Research and development | $34,550",
+      "Research and development | 34,550"
+    ],
+    "previous_filing_date": "2025-10-31"
+  },
+  {
+    "id": "aapl-cmp-section",
+    "type": "comparison",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "What changed in the number of employees?",
+    "comparison_filing_date": "2025-10-31",
+    "section": "Business",
+    "expected": [
+      {
+        "amount": 166000
+      },
+      {
+        "amount": 167000
+      }
+    ],
+    "evidence": [
+      "167,000 full-time"
+    ],
+    "previous_evidence": [
+      "166,000 full-time"
+    ],
+    "previous_filing_date": "2025-10-31"
+  },
+  {
+    "id": "meta-cmp-headcount",
+    "type": "comparison",
+    "ticker": "META",
+    "form_type": "10-Q",
+    "filing_date": "2026-07-30",
+    "question": "How did headcount change since the previous quarter's filing?",
+    "expected": [
+      {
+        "amount": 77986
+      },
+      {
+        "amount": 75472
+      }
+    ],
+    "evidence": [
+      "Headcount was 75,472"
+    ],
+    "previous_evidence": [
+      "Headcount was 77,986"
+    ],
+    "previous_filing_date": "2026-04-30"
+  },
+  {
+    "id": "meta-cmp-dap",
+    "type": "comparison",
+    "ticker": "META",
+    "form_type": "10-Q",
+    "filing_date": "2026-07-30",
+    "question": "How did daily active people (DAP) change?",
+    "comparison_filing_date": "2026-04-30",
+    "expected": [
+      {
+        "amount": 3.56,
+        "unit": "billion"
+      },
+      {
+        "amount": 3.6,
+        "unit": "billion"
+      }
+    ],
+    "evidence": [
+      "was 3.60 billion on average",
+      "to 3.60 billion on average during June 2026"
+    ],
+    "previous_evidence": [
+      "was 3.56 billion on average",
+      "to 3.56 billion on average during March 2026"
+    ],
+    "previous_filing_date": "2026-04-30"
+  },
+  {
+    "id": "meta-cmp-revenue",
+    "type": "comparison",
+    "ticker": "META",
+    "form_type": "10-Q",
+    "filing_date": "2026-07-30",
+    "question": "How did total quarterly revenue change between the two filings?",
+    "comparison_filing_date": "2026-04-30",
+    "expected": [
+      {
+        "amount": 56311,
+        "unit": "million"
+      },
+      {
+        "amount": 60801,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Total revenue | $60,801"
+    ],
+    "previous_evidence": [
+      "Total revenue | $56,311"
+    ],
+    "previous_filing_date": "2026-04-30"
+  },
+  {
+    "id": "none-iphone-units",
+    "type": "unanswerable",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "How many iPhone units did Apple sell in 2026?",
+    "expected": [],
+    "evidence": []
+  },
+  {
+    "id": "none-price-target",
+    "type": "unanswerable",
+    "ticker": "MSFT",
+    "form_type": "10-K",
+    "filing_date": "2026-07-29",
+    "question": "What is the average analyst price target for Microsoft stock?",
+    "expected": [],
+    "evidence": []
+  },
+  {
+    "id": "none-other-company",
+    "type": "unanswerable",
+    "ticker": "META",
+    "form_type": "10-Q",
+    "filing_date": "2026-07-30",
+    "question": "What was Amazon's total revenue in 2026?",
+    "expected": [],
+    "evidence": []
+  }
+]

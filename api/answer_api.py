@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from db.database import get_db
+from retrieval.reranker import get_reranker
 from retrieval.vector_retriever import VectorRetriever
 from schema.schema import AnswerRequest, AnswerResponse
 from services.answer_service import AnswerService
@@ -14,6 +15,8 @@ router = APIRouter(
 
 embedder = Embedder()
 
+reranker = get_reranker()
+
 answer_generator = AnswerGenerator()
 
 @router.post("/answer")
@@ -25,6 +28,7 @@ def answer(
     retriever = VectorRetriever(
         session=session,
         embedder=embedder,
+        reranker=reranker,
     )
 
     answer_service = AnswerService(

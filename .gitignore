@@ -35,3 +35,6 @@ htmlcov/
 
 # Docker
 *.pid
+
+# Eval: keep baseline.json, ignore the last run
+evaluation/results/latest.json
