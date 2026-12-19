@@ -18,14 +18,18 @@ def test_chunk_aapl_filing():
         )
     )
 
-    # 2. Extract visible text
+    # 2. Clean and extract visible text
+    soup = parser.clean(soup)
     text = parser.extract_visible_text(soup)
 
     # 3. Extract sections
     section_extractor = SectionExtractor()
 
     sections = (
-        section_extractor.extract_sections(text)
+        section_extractor.extract_sections(
+            text=text,
+            form_type="10-K"
+        )
     )
 
     # 4. Create filing metadata
@@ -57,3 +61,12 @@ def test_chunk_aapl_filing():
 
     assert len(risk_chunks) > 0
 
+    # 9. Chunks must not split words across lines or leak page furniture
+    for chunk in chunks:
+        assert "RIS\nK" not in chunk.text
+        assert "Form 10-K |" not in chunk.text
+        assert chunk.text == chunk.text.strip()
+
+    # 10. Each section starts at its real heading, not the table of contents
+    assert sections["Risk Factors"].startswith("Item 1A. Risk Factors")
+    assert sections["Business"].startswith("Item 1. Business")

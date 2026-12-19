@@ -17,13 +17,20 @@ class Chunker:
             RecursiveCharacterTextSplitter(
                 chunk_size=chunk_size,
                 chunk_overlap=chunk_overlap,
+                # Paragraphs first, then table rows / lines, then sentences.
                 separators=[
                     "\n\n",
                     "\n",
                     ". ",
+                    "; ",
                     " ",
                     ""
-                ]
+                ],
+                # Keep the separator on the end of the preceding piece so a
+                # chunk ends with "." instead of the next chunk starting
+                # with ". ".
+                keep_separator="end",
+                strip_whitespace=True,
             )
         )
 

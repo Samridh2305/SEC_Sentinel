@@ -1,5 +1,24 @@
-
-requests
-sqlalchemy
-pydantic
+# Web API
 fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+
+# Database (PostgreSQL + pgvector)
+sqlalchemy
+psycopg2-binary
+pgvector
+alembic
+
+# SEC download + parsing
+requests
+beautifulsoup4
+
+# Chunking, embeddings, LLM
+langchain-text-splitters
+sentence-transformers
+openai
+langgraph
+
+# Tests
+pytest

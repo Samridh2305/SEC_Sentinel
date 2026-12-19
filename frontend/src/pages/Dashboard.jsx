@@ -14,6 +14,33 @@ import {
 } from "../services/api";
 
 
+// Turn "API Error 404: {"detail":"..."}" into a message a user can act on.
+function friendlyAnalysisError(error, formType) {
+
+    const message = error?.message || "";
+
+    let detail = message;
+    const jsonStart = message.indexOf("{");
+    if (jsonStart !== -1) {
+        try {
+            detail = JSON.parse(message.slice(jsonStart)).detail || message;
+        } catch {
+            // Not JSON; keep the raw message.
+        }
+    }
+
+    if (detail === "No previous filing found.") {
+        return (
+            "This question asks what changed, so it needs an earlier " +
+            `${formType} to compare against. Download an older filing ` +
+            "first, or ask about the current filing only."
+        );
+    }
+
+    return detail || "Something went wrong while analyzing the filing.";
+}
+
+
 function Dashboard() {
 
     // -------------------------
@@ -32,9 +59,8 @@ function Dashboard() {
 
     const [previousFilingSelected, setPreviousFilingSelected] = useState(false);
 
-    const [question, setQuestion] = useState(
-        "What changed in cybersecurity and supply-chain risks?"
-    );
+    // Starts empty; the example question is shown as the placeholder.
+    const [question, setQuestion] = useState("");
 
     const [result, setResult] = useState(null);
 
@@ -383,8 +409,7 @@ function Dashboard() {
             );
 
             setError(
-                error.message ||
-                "Something went wrong while analyzing the filing."
+                friendlyAnalysisError(error, formType)
             );
 
             setResult(null);
@@ -700,6 +725,7 @@ function Dashboard() {
 
                             <FilingSelector
                                 label="Previous Filing (Optional)"
+                                emptyOptionLabel="None — don't compare"
                                 value={previousFiling}
                                 onChange={
                                     handlePreviousFilingChange

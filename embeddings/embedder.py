@@ -10,6 +10,14 @@ class Embedder:
     ):
         self.model = SentenceTransformer(model_name)
 
+        # BGE models are trained to embed search queries with this prefix
+        # (passages are embedded without it). It improves retrieval.
+        self.query_instruction = (
+            "Represent this sentence for searching relevant passages: "
+            if "bge" in model_name.lower()
+            else ""
+        )
+
     def embed_chunks(
             self,
             chunks: list[Chunk]
@@ -37,7 +45,7 @@ class Embedder:
     ) -> list[float]:
         try:
             embedding = self.model.encode(
-                query,
+                self.query_instruction + query,
                 normalize_embeddings=True
             )
         except Exception as exc:

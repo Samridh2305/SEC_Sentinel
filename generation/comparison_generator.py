@@ -56,7 +56,10 @@ class ComparisonGenerator:
         )
 
         user_prompt = COMPARISON_PROMPT.format(
-            section=section,
+            section=section or (
+                "Not specified. The excerpts below were selected from "
+                "across each filing as the most relevant to the question."
+            ),
             previous_context=previous_context,
             current_context=current_context,
             query=query

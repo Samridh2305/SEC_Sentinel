@@ -7,7 +7,10 @@ function FilingSelector({
     filings,
     loading,
     downloadingFilings,
-    onDownload
+    onDownload,
+    // When set, the dropdown starts with an empty choice (value "")
+    // so "nothing selected" is visible instead of showing the first filing.
+    emptyOptionLabel
 }) {
 
     const selectedFiling = filings.find(
@@ -47,7 +50,14 @@ function FilingSelector({
 
                     ) : (
 
-                        filings.map((filing) => (
+                        <>
+                        {emptyOptionLabel && (
+                            <option value="">
+                                {emptyOptionLabel}
+                            </option>
+                        )}
+
+                        {filings.map((filing) => (
 
                             <option
                                 key={filing.filing_date}
@@ -59,7 +69,8 @@ function FilingSelector({
                                     : " — Not downloaded"}
                             </option>
 
-                        ))
+                        ))}
+                        </>
 
                     )}
 

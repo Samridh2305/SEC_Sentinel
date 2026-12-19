@@ -1,22 +1,24 @@
 import re
 
+# Headings must start a line (after optional whitespace) so that
+# cross-references inside sentences are not mistaken for section starts.
 TEN_K_PATTERN = re.compile(
-    r"\bItem\s+\d+[A-Z]?\.",
-    re.IGNORECASE
+    r"^[ \t]*Item\s+\d+[A-Z]?\.",
+    re.IGNORECASE | re.MULTILINE
 )
 
 TEN_Q_PATTERN = re.compile(
-    r"\bItem\s+\d+[A-Z]?\.",
-    re.IGNORECASE
+    r"^[ \t]*Item\s+\d+[A-Z]?\.",
+    re.IGNORECASE | re.MULTILINE
 )
 
 EIGHT_K_PATTERN = re.compile(
-    r"\bItem\s+(?:\d+\.\d+|\d+\.)",
-    re.IGNORECASE
+    r"^[ \t]*Item\s+(?:\d+\.\d+|\d+\.)",
+    re.IGNORECASE | re.MULTILINE
 )
 PART_PATTERN = re.compile(
-    r"\bPART\s+(I|II)\b",
-    re.IGNORECASE
+    r"^[ \t]*PART\s+(?P<part>II|I)\b",
+    re.IGNORECASE | re.MULTILINE
 )
 
 TEN_K_SECTIONS = {

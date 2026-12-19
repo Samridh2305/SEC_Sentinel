@@ -113,8 +113,11 @@ class FilingChunkRepository:
                 FilingChunk.section == section
             )
 
+        # Rows are inserted in document order, so id order is reading order.
+        # (Ordering by chunk_index alone interleaves sections: chunk 0 of
+        # every section first, then chunk 1 of every section, ...)
         query = query.order_by(
-            FilingChunk.chunk_index
+            FilingChunk.id
         )
 
         return query.all()

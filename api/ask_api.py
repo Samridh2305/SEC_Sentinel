@@ -58,7 +58,8 @@ def ask(
 
     comparison_service = ComparisonService(
         repository=repository,
-        comparison_generator=comparison_generator
+        comparison_generator=comparison_generator,
+        retriever=retriever
     )
 
     graph = build_graph(

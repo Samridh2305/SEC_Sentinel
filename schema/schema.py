@@ -1,5 +1,8 @@
 from datetime import date
-from typing import Literal
+from typing import (
+    Literal,
+    Optional
+)
 
 from pydantic import BaseModel
 
@@ -12,8 +15,10 @@ class AnswerRequest(BaseModel):
     query: str
     section: str | None = None
 
+
 class AnswerResponse(BaseModel):
-    answer:str
+    answer: str
+
 
 class ComparisonRequest(BaseModel):
     ticker: str
@@ -23,19 +28,23 @@ class ComparisonRequest(BaseModel):
     section: str | None = None
     query: str
 
+
 class ComparisonResponse(BaseModel):
     comparison: str
+
 
 class FilingDownloadRequest(BaseModel):
     ticker: str
     form_type: str
     filing_date: str | None = None
 
+
 class FilingInfo(BaseModel):
     form_type: str
     filing_date: str
     accession_number: str
     primary_document: str
+
 
 class FilingDownloadResponse(BaseModel):
     ticker: str
@@ -44,6 +53,7 @@ class FilingDownloadResponse(BaseModel):
     accession_number: str
     chunks_created: int
     message: str
+
 
 class FilingItem(BaseModel):
     filing_date: date
@@ -55,6 +65,7 @@ class FilingResponse(BaseModel):
     form_type: str
     filings: list[FilingItem]
 
+
 class IngestionJobResponse(BaseModel):
     job_id: str
     status: str
@@ -65,10 +76,27 @@ class IngestionJobResponse(BaseModel):
     chunks_created: int | None = None
     error_message: str | None = None
 
+
 class CompanyResponse(BaseModel):
     company: str
     ticker: str
     cik: str
 
+
 class RouteDecision(BaseModel):
     route: Literal["ANSWER", "COMPARISON"]
+
+
+class QuantFinding(BaseModel):
+    metric: str
+    previous_value: Optional[float] = None
+    current_value: Optional[float] = None
+    unit: Optional[str] = None
+
+    absolute_change: Optional[float] = None
+    percentage_change: Optional[float] = None
+
+    calculation: Optional[str] = None
+
+    previous_evidence: Optional[str] = None
+    current_evidence: Optional[str] = None

@@ -3,7 +3,9 @@ from fastapi import (
     Depends)
 from sqlalchemy.orm import Session
 
+from api.answer_api import embedder  # reuse the already-loaded model
 from db.database import get_db
+from retrieval.vector_retriever import VectorRetriever
 from db.repositories.filing_chunk_repository import FilingChunkRepository
 from generation.comparison_generator import ComparisonGenerator
 from schema.schema import (
@@ -30,7 +32,8 @@ def comparison(
 
     comparison_service = ComparisonService(
         repository=repository,
-        comparison_generator=comparison_generator
+        comparison_generator=comparison_generator,
+        retriever=VectorRetriever(session=session, embedder=embedder)
     )
 
     result = comparison_service.compare(
