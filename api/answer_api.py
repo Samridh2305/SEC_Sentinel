@@ -44,5 +44,6 @@ def answer(
     )
 
     return AnswerResponse(
-        answer=result.text
+        answer=result.text,
+        citations=result.citations
     )

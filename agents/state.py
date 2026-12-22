@@ -1,5 +1,8 @@
 from typing import TypedDict
 
+from db.models.filing_chunk import FilingChunk
+from schema.schema import Citation, Verification
+
 
 class AgentState(TypedDict):
     ticker:str
@@ -10,3 +13,6 @@ class AgentState(TypedDict):
     query: str
     route: str | None
     answer: str | None
+    citations: list[Citation] | None
+    sources: list[FilingChunk] | None
+    verification: Verification | None

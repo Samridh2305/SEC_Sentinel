@@ -631,6 +631,160 @@
     "previous_filing_date": "2026-04-30"
   },
   {
+    "id": "aapl-cmp-iphone",
+    "type": "comparison",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "How did iPhone net sales change?",
+    "comparison_filing_date": "2025-10-31",
+    "expected": [
+      {
+        "amount": 209586,
+        "unit": "million"
+      },
+      {
+        "amount": 254098,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "iPhone | $254,098"
+    ],
+    "previous_evidence": [
+      "iPhone | $209,586"
+    ],
+    "previous_filing_date": "2025-10-31"
+  },
+  {
+    "id": "aapl-cmp-tax",
+    "type": "comparison",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "How did the effective tax rate change?",
+    "comparison_filing_date": "2025-10-31",
+    "expected": [
+      {
+        "percent": 15.6
+      },
+      {
+        "percent": 17.0
+      }
+    ],
+    "evidence": [
+      "Effective tax rate | 17.0%"
+    ],
+    "previous_evidence": [
+      "Effective tax rate | 15.6%"
+    ],
+    "previous_filing_date": "2025-10-31"
+  },
+  {
+    "id": "aapl-cmp-china",
+    "type": "comparison",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "What changed in Greater China net sales and why?",
+    "comparison_filing_date": "2025-10-31",
+    "expected": [
+      {
+        "amount": 64377,
+        "unit": "million"
+      },
+      {
+        "amount": 82378,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Greater China | 82,378"
+    ],
+    "previous_evidence": [
+      "Greater China | 64,377"
+    ],
+    "previous_filing_date": "2025-10-31"
+  },
+  {
+    "id": "aapl-cmp-cyber",
+    "type": "comparison",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "What changed in how Apple manages cybersecurity risk?",
+    "comparison_filing_date": "2025-10-31",
+    "section": "Cybersecurity",
+    "expected": [
+      {
+        "text": [
+          "Head of Corporate Information Security"
+        ]
+      }
+    ],
+    "evidence": [
+      "led by its Head of Corporate Information Security"
+    ],
+    "previous_evidence": [
+      "led by its Head of Corporate Information Security"
+    ],
+    "previous_filing_date": "2025-10-31"
+  },
+  {
+    "id": "meta-cmp-operating-income",
+    "type": "comparison",
+    "ticker": "META",
+    "form_type": "10-Q",
+    "filing_date": "2026-07-30",
+    "question": "How did income from operations change between the two quarters?",
+    "comparison_filing_date": "2026-04-30",
+    "expected": [
+      {
+        "amount": 22872,
+        "unit": "million"
+      },
+      {
+        "amount": 18775,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Income from operations | 18,775",
+      "Income from operations | $18,775"
+    ],
+    "previous_evidence": [
+      "Income from operations | 22,872",
+      "Income from operations | $22,872"
+    ],
+    "previous_filing_date": "2026-04-30"
+  },
+  {
+    "id": "meta-cmp-advertising",
+    "type": "comparison",
+    "ticker": "META",
+    "form_type": "10-Q",
+    "filing_date": "2026-07-30",
+    "question": "What changed in advertising revenue?",
+    "comparison_filing_date": "2026-04-30",
+    "expected": [
+      {
+        "amount": 55024,
+        "unit": "million"
+      },
+      {
+        "amount": 59363,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Advertising | $59,363"
+    ],
+    "previous_evidence": [
+      "Advertising | $55,024"
+    ],
+    "previous_filing_date": "2026-04-30"
+  },
+  {
     "id": "none-iphone-units",
     "type": "unanswerable",
     "ticker": "AAPL",

@@ -1,17 +1,25 @@
 {
-  "created_at": "2026-12-19T18:23:16+00:00",
+  "created_at": "2026-12-22T17:50:36+00:00",
   "summary": {
-    "search_mrr": 0.724,
-    "search_found_in_top_50": "40/40",
-    "search_found_in_top_8": "40/40",
+    "search_mrr": 0.768,
+    "search_found_in_top_50": "52/52",
+    "search_found_in_top_8": "52/52",
     "router": "30/30",
-    "retrieval": "32/32",
-    "answers": "35/35",
-    "avg_tokens": 3836,
-    "median_seconds": 2.96,
+    "retrieval": "38/38",
+    "answers": "41/41",
+    "citations": "38/38",
+    "avg_tokens": 14308,
+    "median_seconds": 5.35,
+    "checker_corrected_answers": "3/41",
+    "checker_failures": 0,
     "answers_answer": "24/24",
-    "answers_comparison": "8/8",
-    "answers_unanswerable": "3/3"
+    "answers_comparison": "14/14",
+    "answers_unanswerable": "3/3",
+    "faithfulness": "99.6%",
+    "claims_supported": "271/272",
+    "fully_supported_answers": "40/41",
+    "judge_failures": 0,
+    "judge_tokens": 352719
   },
   "results": [
     {
@@ -25,8 +33,16 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "As of September 26, 2026, Apple had approximately 167,000 full-time equivalent employees.",
+      "answer": "Apple had approximately 167,000 full-time equivalent employees as of September 26, 2026 [1]. The filing describes this as full-time equivalent employees, not a headcount of full-time employees.",
+      "cited": [
+        "[1] 2026-11-03 Business"
+      ],
       "sources": [
         "2026-11-03 Business #22",
         "2026-11-03 Financial Statements #51",
@@ -37,8 +53,17 @@
         "2026-11-03 Business #23",
         "2026-11-03 Business #4"
       ],
-      "tokens": 2336,
-      "seconds": 3.08
+      "tokens": 8282,
+      "seconds": 5.76,
+      "judge": {
+        "claims": 2,
+        "unsupported": [],
+        "supported": [
+          "According to the AAPL 10-K filed 2026-11-03, Apple had approximately 167,000 full-time equivalent employees as of September 26, 2026.",
+          "The AAPL 10-K filed 2026-11-03 describes the 167,000 figure as full-time equivalent employees, not as a headcount of full-time employees."
+        ],
+        "tokens": 4915
+      }
     },
     {
       "id": "aapl-hq",
@@ -51,8 +76,16 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Apple's headquarters is located in Cupertino, California.",
+      "answer": "Apple's headquarters is located in Cupertino, California [1].",
+      "cited": [
+        "[1] 2026-11-03 Properties"
+      ],
       "sources": [
         "2026-11-03 Financial Statements #58",
         "2026-11-03 Business #4",
@@ -63,8 +96,16 @@
         "2026-11-03 Risk Factors #21",
         "2026-11-03 Risk Factors #43"
       ],
-      "tokens": 1973,
-      "seconds": 2.76
+      "tokens": 7242,
+      "seconds": 5.02,
+      "judge": {
+        "claims": 1,
+        "unsupported": [],
+        "supported": [
+          "According to Apple's 10-K filed 2026-11-03, Apple's headquarters is located in Cupertino, California."
+        ],
+        "tokens": 4230
+      }
     },
     {
       "id": "aapl-cyber-lead",
@@ -77,8 +118,17 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Apple's cybersecurity risk management is led by the Company's Head of Corporate Information Security, who has extensive experience in the cybersecurity industry and has been leading the Information Security team since 2016. This individual oversees identifying, assessing, and managing material cybersecurity risks.",
+      "answer": "Apple's cybersecurity risk management is led by its Head of Corporate Information Security, who has overall responsibility for identifying, assessing and managing material cybersecurity risks [1]. This person leads a dedicated Information Security team [1]. The Head of Corporate Information Security has over 25 years of cybersecurity experience and has led the Company's Information Security team since 2016 [1].\n\nThe Audit Committee assists the Board in overseeing cybersecurity matters and regularly reviews cybersecurity risks with management, including the Head of Corporate Information Security [2].",
+      "cited": [
+        "[1] 2026-11-03 Cybersecurity",
+        "[2] 2026-11-03 Cybersecurity"
+      ],
       "sources": [
         "2026-11-03 Cybersecurity #0",
         "2026-11-03 Cybersecurity #2",
@@ -89,8 +139,21 @@
         "2026-11-03 Risk Factors #59",
         "2026-11-03 Risk Factors #83"
       ],
-      "tokens": 1782,
-      "seconds": 2.96
+      "tokens": 7420,
+      "seconds": 4.05,
+      "judge": {
+        "claims": 6,
+        "unsupported": [],
+        "supported": [
+          "In Apple's 10-K, cybersecurity risk management is led by its Head of Corporate Information Security, who has overall responsibility for identifying, assessing and managing material cybersecurity risks.",
+          "In Apple's 10-K, the Head of Corporate Information Security leads a dedicated Information Security team.",
+          "In Apple's 10-K, the Head of Corporate Information Security has over 25 years of cybersecurity experience.",
+          "In Apple's 10-K, the Head of Corporate Information Security has led the Company's Information Security team since 2016.",
+          "In Apple's 10-K, the Audit Committee assists the Board in overseeing cybersecurity matters.",
+          "In Apple's 10-K, the Audit Committee regularly reviews cybersecurity risks with management, including the Head of Corporate Information Security."
+        ],
+        "tokens": 5093
+      }
     },
     {
       "id": "aapl-net-sales",
@@ -103,8 +166,20 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Apple's total net sales in 2026 were $478,834 million.",
+      "answer": "Apple's total net sales in 2026 were $478,834 million (about $478.8 billion) [1][2]. This is the same total reported in the segment, category, and disaggregated revenue tables [3][4][5].",
+      "cited": [
+        "[1] 2026-11-03 Financial Statements",
+        "[2] 2026-11-03 Financial Statements",
+        "[3] 2026-11-03 Management Discussion and Analysis",
+        "[4] 2026-11-03 Management Discussion and Analysis",
+        "[5] 2026-11-03 Financial Statements"
+      ],
       "sources": [
         "2026-11-03 Financial Statements #63",
         "2026-11-03 Management Discussion and Analysis #5",
@@ -115,8 +190,19 @@
         "2026-11-03 Financial Statements #2",
         "2026-11-03 Financial Statements #3"
       ],
-      "tokens": 3078,
-      "seconds": 2.83
+      "tokens": 9836,
+      "seconds": 5.11,
+      "judge": {
+        "claims": 4,
+        "unsupported": [],
+        "supported": [
+          "Apple's total net sales in 2026 (fiscal year ended September 26, 2026), per the AAPL 10-K filed 2026-11-03, were $478,834 million (about $478.8 billion).",
+          "The 2026 total net sales of $478,834 million in the AAPL 10-K filed 2026-11-03 match the segment table total.",
+          "The 2026 total net sales of $478,834 million in the AAPL 10-K filed 2026-11-03 match the category (products and services) table total.",
+          "The 2026 total net sales of $478,834 million in the AAPL 10-K filed 2026-11-03 match the disaggregated revenue table total."
+        ],
+        "tokens": 6065
+      }
     },
     {
       "id": "aapl-rnd",
@@ -129,8 +215,17 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Apple spent $45,765 million on research and development in 2026.",
+      "answer": "Apple spent **$45,765 million** on research and development in 2026 [1][2]. This was 10% of total net sales [1] and a 32% increase from $34,550 million in 2025 [1]. The filing attributes the increase primarily to higher infrastructure-related costs, including artificial intelligence investments, and headcount-related expenses [1].",
+      "cited": [
+        "[1] 2026-11-03 Management Discussion and Analysis",
+        "[2] 2026-11-03 Financial Statements"
+      ],
       "sources": [
         "2026-11-03 Management Discussion and Analysis #9",
         "2026-11-03 Financial Statements #41",
@@ -141,8 +236,20 @@
         "2026-11-03 Financial Statements #61",
         "2026-11-03 Financial Statements #22"
       ],
-      "tokens": 3111,
-      "seconds": 2.86
+      "tokens": 9939,
+      "seconds": 5.23,
+      "judge": {
+        "claims": 5,
+        "unsupported": [],
+        "supported": [
+          "Apple spent $45,765 million on research and development in 2026 (AAPL 10-K filed 2026-11-03).",
+          "Apple's 2026 R&D expense was 10% of total net sales.",
+          "Apple's 2026 R&D expense was a 32% increase from 2025.",
+          "Apple's R&D expense in 2025 was $34,550 million.",
+          "The filing attributes the 2026 R&D increase primarily to higher infrastructure-related costs, including artificial intelligence investments, and headcount-related expenses."
+        ],
+        "tokens": 6138
+      }
     },
     {
       "id": "aapl-iphone",
@@ -155,8 +262,17 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "iPhone net sales in 2026 were $254,098 million.",
+      "answer": "iPhone net sales in 2026 were $254,098 million [1][2].",
+      "cited": [
+        "[1] 2026-11-03 Management Discussion and Analysis",
+        "[2] 2026-11-03 Financial Statements"
+      ],
       "sources": [
         "2026-11-03 Management Discussion and Analysis #6",
         "2026-11-03 Management Discussion and Analysis #7",
@@ -167,8 +283,16 @@
         "2026-11-03 Business #5",
         "2026-11-03 Financial Statements #2"
       ],
-      "tokens": 2885,
-      "seconds": 2.86
+      "tokens": 9091,
+      "seconds": 3.32,
+      "judge": {
+        "claims": 1,
+        "unsupported": [],
+        "supported": [
+          "In the AAPL 10-K filed 2026-11-03, iPhone net sales in 2026 were $254,098 million."
+        ],
+        "tokens": 5237
+      }
     },
     {
       "id": "aapl-net-income",
@@ -181,8 +305,17 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Apple's net income for the year 2026 was $132,175 million.",
+      "answer": "Apple's net income for 2026 was $132,175 million (about $132.2 billion) [1][2].",
+      "cited": [
+        "[1] 2026-11-03 Financial Statements",
+        "[2] 2026-11-03 Financial Statements"
+      ],
       "sources": [
         "2026-11-03 Financial Statements #3",
         "2026-11-03 Financial Statements #22",
@@ -193,8 +326,17 @@
         "2026-11-03 Management Discussion and Analysis #7",
         "2026-11-03 Management Discussion and Analysis #10"
       ],
-      "tokens": 3022,
-      "seconds": 2.8
+      "tokens": 9672,
+      "seconds": 7.96,
+      "judge": {
+        "claims": 2,
+        "unsupported": [],
+        "supported": [
+          "Apple's net income for fiscal 2026 (year ended September 26, 2026) was $132,175 million, per the AAPL 10-K filed 2026-11-03.",
+          "Apple's fiscal 2026 net income was about $132.2 billion."
+        ],
+        "tokens": 5584
+      }
     },
     {
       "id": "aapl-buybacks",
@@ -207,8 +349,16 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Apple repurchased 297 million shares of its common stock in 2026 for a total of $85.8 billion.",
+      "answer": "In 2026, Apple repurchased 297 million shares of its common stock for $85.8 billion [1]. The shareholders' equity table shows 296,699 thousand shares repurchased, which matches the 297 million figure [1].",
+      "cited": [
+        "[1] 2026-11-03 Financial Statements"
+      ],
       "sources": [
         "2026-11-03 Financial Statements #50",
         "2026-11-03 Market for Registrant's Common Equity #2",
@@ -219,8 +369,19 @@
         "2026-11-03 Management Discussion and Analysis #7",
         "2026-11-03 Financial Statements #63"
       ],
-      "tokens": 2270,
-      "seconds": 3.02
+      "tokens": 8005,
+      "seconds": 5.75,
+      "judge": {
+        "claims": 4,
+        "unsupported": [],
+        "supported": [
+          "In 2026, Apple repurchased 297 million shares of its common stock (AAPL 10-K filed 2026-11-03).",
+          "Apple's 2026 share repurchases cost $85.8 billion (AAPL 10-K filed 2026-11-03).",
+          "The shareholders' equity table in the AAPL 10-K filed 2026-11-03 shows 296,699 thousand shares of common stock repurchased in 2026.",
+          "The 296,699 thousand shares in the table matches the 297 million figure."
+        ],
+        "tokens": 5154
+      }
     },
     {
       "id": "aapl-china",
@@ -233,8 +394,17 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Apple's net sales in Greater China in 2026 were $82,378 million.",
+      "answer": "Apple's Greater China net sales in 2026 were $82,378 million, up 28% from $64,377 million in 2025 [1][2]. The filing notes that Greater China includes Hong Kong and Taiwan [2].",
+      "cited": [
+        "[1] 2026-11-03 Management Discussion and Analysis",
+        "[2] 2026-11-03 Financial Statements"
+      ],
       "sources": [
         "2026-11-03 Management Discussion and Analysis #5",
         "2026-11-03 Financial Statements #63",
@@ -245,8 +415,19 @@
         "2026-11-03 Business #5",
         "2026-11-03 Financial Statements #3"
       ],
-      "tokens": 2850,
-      "seconds": 2.99
+      "tokens": 9215,
+      "seconds": 4.35,
+      "judge": {
+        "claims": 4,
+        "unsupported": [],
+        "supported": [
+          "Apple's Greater China net sales in 2026 were $82,378 million (AAPL 10-K filed 2026-11-03).",
+          "Apple's Greater China net sales increased 28% in 2026 compared to 2025 (AAPL 10-K filed 2026-11-03).",
+          "Apple's Greater China net sales in 2025 were $64,377 million (AAPL 10-K filed 2026-11-03).",
+          "The AAPL 10-K filed 2026-11-03 notes that Greater China includes Hong Kong and Taiwan."
+        ],
+        "tokens": 6207
+      }
     },
     {
       "id": "aapl-gross-margin",
@@ -259,8 +440,17 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Apple's total gross margin percentage in 2026 was 48.8%.",
+      "answer": "Apple's total gross margin percentage in 2026 was 48.8% [1][2].",
+      "cited": [
+        "[1] 2026-11-03 Management Discussion and Analysis",
+        "[2] 2026-11-03 Management Discussion and Analysis"
+      ],
       "sources": [
         "2026-11-03 Management Discussion and Analysis #7",
         "2026-11-03 Management Discussion and Analysis #8",
@@ -271,8 +461,16 @@
         "2026-11-03 Management Discussion and Analysis #6",
         "2026-11-03 Financial Statements #21"
       ],
-      "tokens": 2901,
-      "seconds": 2.93
+      "tokens": 9383,
+      "seconds": 4.12,
+      "judge": {
+        "claims": 1,
+        "unsupported": [],
+        "supported": [
+          "Apple's total gross margin percentage in 2026 was 48.8% (AAPL 10-K filed 2026-11-03)."
+        ],
+        "tokens": 5311
+      }
     },
     {
       "id": "aapl-eps",
@@ -285,8 +483,17 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Apple's diluted earnings per share in 2026 were $8.98.",
+      "answer": "Apple's diluted earnings per share in 2026 were $8.98 [1][2].",
+      "cited": [
+        "[1] 2026-11-03 Financial Statements",
+        "[2] 2026-11-03 Financial Statements"
+      ],
       "sources": [
         "2026-11-03 Financial Statements #22",
         "2026-11-03 Financial Statements #2",
@@ -297,8 +504,16 @@
         "2026-11-03 Management Discussion and Analysis #13",
         "2026-11-03 Management Discussion and Analysis #10"
       ],
-      "tokens": 2568,
-      "seconds": 2.58
+      "tokens": 8522,
+      "seconds": 3.97,
+      "judge": {
+        "claims": 1,
+        "unsupported": [],
+        "supported": [
+          "Apple's diluted earnings per share in fiscal 2026 (AAPL 10-K filed 2026-11-03) were $8.98."
+        ],
+        "tokens": 4929
+      }
     },
     {
       "id": "msft-employees",
@@ -311,8 +526,16 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "As of June 30, 2026, Microsoft employed approximately 223,000 people on a full-time basis.",
+      "answer": "Microsoft employed approximately 223,000 people on a full-time basis as of June 30, 2026, including 121,000 in the U.S. and 102,000 internationally [1].",
+      "cited": [
+        "[1] 2026-07-29 Business"
+      ],
       "sources": [
         "2026-07-29 Management Discussion and Analysis #18",
         "2026-07-29 Business #28",
@@ -323,8 +546,18 @@
         "2026-07-29 Management Discussion and Analysis #2",
         "2026-07-29 Business #10"
       ],
-      "tokens": 1917,
-      "seconds": 2.72
+      "tokens": 7769,
+      "seconds": 3.7,
+      "judge": {
+        "claims": 3,
+        "unsupported": [],
+        "supported": [
+          "Microsoft employed approximately 223,000 people on a full-time basis as of June 30, 2026 (MSFT 10-K filed 2026-07-29).",
+          "Of Microsoft's full-time employees as of June 30, 2026, 121,000 were in the U.S. (MSFT 10-K filed 2026-07-29).",
+          "Of Microsoft's full-time employees as of June 30, 2026, 102,000 were international (MSFT 10-K filed 2026-07-29)."
+        ],
+        "tokens": 4839
+      }
     },
     {
       "id": "msft-hq",
@@ -337,8 +570,16 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Microsoft's corporate headquarters are located in Redmond, Washington.",
+      "answer": "Microsoft's corporate headquarters are located in Redmond, Washington [1].",
+      "cited": [
+        "[1] 2026-07-29 Properties"
+      ],
       "sources": [
         "2026-07-29 Exhibits #1",
         "2026-07-29 Management Discussion and Analysis #1",
@@ -349,8 +590,16 @@
         "2026-07-29 Exhibits #7",
         "2026-07-29 Exhibits #15"
       ],
-      "tokens": 2627,
-      "seconds": 2.41
+      "tokens": 9206,
+      "seconds": 3.21,
+      "judge": {
+        "claims": 1,
+        "unsupported": [],
+        "supported": [
+          "According to the MSFT 10-K filed 2026-07-29, Microsoft's corporate headquarters are located in Redmond, Washington."
+        ],
+        "tokens": 5198
+      }
     },
     {
       "id": "msft-revenue",
@@ -363,8 +612,17 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Microsoft's total revenue in fiscal year 2026 was $331.839 billion.",
+      "answer": "Microsoft's total revenue in fiscal year 2026 (year ended June 30, 2026) was $331,839 million, or about $331.8 billion [1]. This is also consistent with the segment table, which shows total revenue of $331,839 million for 2026 [2].",
+      "cited": [
+        "[1] 2026-07-29 Financial Statements",
+        "[2] 2026-07-29 Management Discussion and Analysis"
+      ],
       "sources": [
         "2026-07-29 Financial Statements #110",
         "2026-07-29 Management Discussion and Analysis #15",
@@ -375,8 +633,18 @@
         "2026-07-29 Management Discussion and Analysis #24",
         "2026-07-29 Management Discussion and Analysis #2"
       ],
-      "tokens": 2528,
-      "seconds": 2.97
+      "tokens": 9489,
+      "seconds": 5.35,
+      "judge": {
+        "claims": 3,
+        "unsupported": [],
+        "supported": [
+          "Microsoft's total revenue in fiscal year 2026 (year ended June 30, 2026) was $331,839 million.",
+          "Microsoft's total revenue in fiscal year 2026 was about $331.8 billion.",
+          "The segment table in the MSFT 10-K shows total revenue of $331,839 million for fiscal year 2026."
+        ],
+        "tokens": 5634
+      }
     },
     {
       "id": "msft-net-income",
@@ -389,8 +657,16 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Microsoft's net income in fiscal year 2026 was $133,749 million.",
+      "answer": "Microsoft's net income in fiscal year 2026 was $133,749 million (about $133.7 billion), compared with $101,832 million in fiscal year 2025, a 31% increase [1].",
+      "cited": [
+        "[1] 2026-07-29 Management Discussion and Analysis"
+      ],
       "sources": [
         "2026-07-29 Management Discussion and Analysis #15",
         "2026-07-29 Management Discussion and Analysis #25",
@@ -401,8 +677,18 @@
         "2026-07-29 Financial Statements #110",
         "2026-07-29 Financial Statements #47"
       ],
-      "tokens": 2474,
-      "seconds": 2.51
+      "tokens": 9129,
+      "seconds": 3.38,
+      "judge": {
+        "claims": 3,
+        "unsupported": [],
+        "supported": [
+          "Microsoft's net income in fiscal year 2026 was $133,749 million (about $133.7 billion), per the MSFT 10-K filed 2026-07-29.",
+          "Microsoft's net income in fiscal year 2025 was $101,832 million, per the MSFT 10-K filed 2026-07-29.",
+          "Microsoft's net income increased 31% from fiscal year 2025 to fiscal year 2026."
+        ],
+        "tokens": 5465
+      }
     },
     {
       "id": "msft-rnd",
@@ -415,8 +701,17 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Microsoft's research and development expenses in fiscal year 2026 were $35,562 million.",
+      "answer": "Microsoft's research and development expenses were $35,562 million in fiscal year 2026, up from $32,488 million in fiscal year 2025, a 9% increase. They were 11% of revenue, compared with 12% in the prior year [1][2].\n\nThe filing attributes the increase to continued investments in compute capacity, AI talent, and data to support product development, as well as impairment and other related expenses in the XBOX business [1].",
+      "cited": [
+        "[1] 2026-07-29 Management Discussion and Analysis",
+        "[2] 2026-07-29 Management Discussion and Analysis"
+      ],
       "sources": [
         "2026-07-29 Management Discussion and Analysis #23",
         "2026-07-29 Financial Statements #26",
@@ -427,8 +722,22 @@
         "2026-07-29 Management Discussion and Analysis #18",
         "2026-07-29 Management Discussion and Analysis #25"
       ],
-      "tokens": 2192,
-      "seconds": 2.42
+      "tokens": 8578,
+      "seconds": 6.29,
+      "judge": {
+        "claims": 7,
+        "unsupported": [],
+        "supported": [
+          "Microsoft's research and development expenses were $35,562 million in fiscal year 2026 (MSFT 10-K filed 2026-07-29).",
+          "Microsoft's research and development expenses were $32,488 million in fiscal year 2025 (MSFT 10-K filed 2026-07-29).",
+          "Microsoft's research and development expenses increased 9% from fiscal year 2025 to fiscal year 2026.",
+          "Microsoft's research and development expenses were 11% of revenue in fiscal year 2026.",
+          "Microsoft's research and development expenses were 12% of revenue in fiscal year 2025.",
+          "The filing attributes the fiscal 2026 increase in R&D expenses to continued investments in compute capacity, AI talent, and data to support product development.",
+          "The filing attributes the fiscal 2026 increase in R&D expenses in part to impairment and other related expenses in the XBOX business."
+        ],
+        "tokens": 5757
+      }
     },
     {
       "id": "msft-eps",
@@ -441,8 +750,18 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Microsoft's diluted earnings per share in fiscal year 2026 were $17.95.",
+      "answer": "Microsoft's diluted earnings per share for fiscal year 2026 were $17.95 [1][2]. This is GAAP diluted EPS; the non-GAAP adjusted diluted EPS was $17.28 [1][3].",
+      "cited": [
+        "[1] 2026-07-29 Management Discussion and Analysis",
+        "[2] 2026-07-29 Financial Statements",
+        "[3] 2026-07-29 Management Discussion and Analysis"
+      ],
       "sources": [
         "2026-07-29 Management Discussion and Analysis #14",
         "2026-07-29 Financial Statements #46",
@@ -453,8 +772,18 @@
         "2026-07-29 Financial Statements #95",
         "2026-07-29 Management Discussion and Analysis #26"
       ],
-      "tokens": 2765,
-      "seconds": 2.67
+      "tokens": 9669,
+      "seconds": 3.79,
+      "judge": {
+        "claims": 3,
+        "unsupported": [],
+        "supported": [
+          "Microsoft's diluted earnings per share for fiscal year 2026 were $17.95.",
+          "Microsoft's $17.95 fiscal year 2026 diluted EPS is a GAAP measure.",
+          "Microsoft's non-GAAP adjusted diluted EPS for fiscal year 2026 was $17.28."
+        ],
+        "tokens": 5904
+      }
     },
     {
       "id": "msft-buybacks",
@@ -467,8 +796,18 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "In fiscal year 2026, Microsoft repurchased 36 million shares of its common stock under its share repurchase program at a total cost of $16.7 billion.",
+      "answer": "Microsoft repurchased **36 million shares** of common stock in fiscal year 2026 for **$16.7 billion** (about $16,719 million) under its share repurchase program [1][2]. All repurchases were made using cash resources [2].\n\nThis figure excludes shares repurchased to settle employee tax withholding on stock award vesting [3].",
+      "cited": [
+        "[1] 2026-07-29 Financial Statements",
+        "[2] 2026-07-29 Management Discussion and Analysis",
+        "[3] 2026-07-29 Financial Statements"
+      ],
       "sources": [
         "2026-07-29 Financial Statements #93",
         "2026-07-29 Management Discussion and Analysis #39",
@@ -479,8 +818,19 @@
         "2026-07-29 Financial Statements #101",
         "2026-07-29 Financial Statements #100"
       ],
-      "tokens": 2452,
-      "seconds": 2.78
+      "tokens": 8782,
+      "seconds": 5.19,
+      "judge": {
+        "claims": 4,
+        "unsupported": [],
+        "supported": [
+          "Microsoft repurchased 36 million shares of common stock under its share repurchase program in fiscal year 2026.",
+          "The fiscal year 2026 share repurchases under the program cost $16.7 billion (about $16,719 million).",
+          "All of Microsoft's fiscal year 2026 share repurchases were made using cash resources.",
+          "The fiscal year 2026 repurchase figure excludes shares repurchased to settle employee tax withholding related to the vesting of stock awards."
+        ],
+        "tokens": 5781
+      }
     },
     {
       "id": "msft-board-cyber",
@@ -493,8 +843,16 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Microsoft's Board of Directors reviews cybersecurity at least quarterly or more frequently as determined to be necessary or advisable.",
+      "answer": "Microsoft's Board of Directors oversees cybersecurity risk, and cybersecurity reviews by the Board are scheduled to occur at least quarterly, or more frequently as determined to be necessary or advisable [1]. Cybersecurity issues are also considered during separate Board meeting discussions on other matters such as ERM, audit issues, and business continuity planning [1].",
+      "cited": [
+        "[1] 2026-07-29 Cybersecurity"
+      ],
       "sources": [
         "2026-07-29 Cybersecurity #7",
         "2026-07-29 Cybersecurity #1",
@@ -505,8 +863,18 @@
         "2026-07-29 Cybersecurity #6",
         "2026-07-29 Business #44"
       ],
-      "tokens": 1891,
-      "seconds": 2.64
+      "tokens": 7694,
+      "seconds": 4.78,
+      "judge": {
+        "claims": 3,
+        "unsupported": [],
+        "supported": [
+          "Microsoft's Board of Directors oversees cybersecurity risk, per the MSFT 10-K filed 2026-07-29.",
+          "Per the MSFT 10-K filed 2026-07-29, cybersecurity reviews by Microsoft's Board are scheduled to occur at least quarterly, or more frequently as determined to be necessary or advisable.",
+          "Per the MSFT 10-K filed 2026-07-29, cybersecurity issues are also considered during separate Board meeting discussions on other matters such as ERM, audit issues, and business continuity planning."
+        ],
+        "tokens": 4852
+      }
     },
     {
       "id": "meta-q2-revenue",
@@ -519,8 +887,18 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Meta's total revenue for the three months ended June 30, 2026 was $60.801 billion.",
+      "answer": "Meta's total revenue for the three months ended June 30, 2026 was $60,801 million (about $60.8 billion) [1][2][3]. This was up 28% from $47,516 million in the same period of 2025 [1].",
+      "cited": [
+        "[1] 2026-07-30 Management Discussion and Analysis",
+        "[2] 2026-07-30 Financial Statements",
+        "[3] 2026-07-30 Financial Statements"
+      ],
       "sources": [
         "2026-07-30 Management Discussion and Analysis #34",
         "2026-07-30 Management Discussion and Analysis #35",
@@ -531,8 +909,18 @@
         "2026-07-30 Financial Statements #3",
         "2026-07-30 Management Discussion and Analysis #5"
       ],
-      "tokens": 2902,
-      "seconds": 2.8
+      "tokens": 9323,
+      "seconds": 4.53,
+      "judge": {
+        "claims": 3,
+        "unsupported": [],
+        "supported": [
+          "Meta's total revenue for the three months ended June 30, 2026 was $60,801 million (about $60.8 billion), per the META 10-Q.",
+          "Meta's total revenue for the three months ended June 30, 2025 was $47,516 million, per the META 10-Q.",
+          "Meta's total revenue for the three months ended June 30, 2026 was up 28% from the same period of 2025, per the META 10-Q."
+        ],
+        "tokens": 5589
+      }
     },
     {
       "id": "meta-h1-revenue",
@@ -545,8 +933,17 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Meta's total revenue for the first six months ended June 30, 2026 was $117.11 billion.",
+      "answer": "Meta's total revenue for the six months ended June 30, 2026 was $117,111 million, or about $117.11 billion [1][2].",
+      "cited": [
+        "[1] 2026-07-30 Management Discussion and Analysis",
+        "[2] 2026-07-30 Financial Statements"
+      ],
       "sources": [
         "2026-07-30 Management Discussion and Analysis #35",
         "2026-07-30 Management Discussion and Analysis #34",
@@ -557,8 +954,16 @@
         "2026-07-30 Management Discussion and Analysis #37",
         "2026-07-30 Management Discussion and Analysis #41"
       ],
-      "tokens": 2834,
-      "seconds": 3.17
+      "tokens": 8991,
+      "seconds": 4.21,
+      "judge": {
+        "claims": 1,
+        "unsupported": [],
+        "supported": [
+          "Meta's total revenue for the six months ended June 30, 2026 was $117,111 million (about $117.11 billion), per the META 10-Q filed 2026-07-30."
+        ],
+        "tokens": 5148
+      }
     },
     {
       "id": "meta-q2-net-income",
@@ -571,8 +976,17 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Meta's net income for the second quarter ended June 30, 2026, was $15.85 billion.",
+      "answer": "Meta's net income for the three months ended June 30, 2026 was $15.85 billion [1]. The condensed consolidated statement of income shows this as $15,848 million [2].",
+      "cited": [
+        "[1] 2026-07-30 Management Discussion and Analysis",
+        "[2] 2026-07-30 Financial Statements"
+      ],
       "sources": [
         "2026-07-30 Management Discussion and Analysis #3",
         "2026-07-30 Management Discussion and Analysis #5",
@@ -583,8 +997,17 @@
         "2026-07-30 Management Discussion and Analysis #6",
         "2026-07-30 Management Discussion and Analysis #38"
       ],
-      "tokens": 2788,
-      "seconds": 3.1
+      "tokens": 9164,
+      "seconds": 4.74,
+      "judge": {
+        "claims": 2,
+        "unsupported": [],
+        "supported": [
+          "Meta's net income for the three months ended June 30, 2026 was $15.85 billion.",
+          "Meta's condensed consolidated statement of income shows net income for the three months ended June 30, 2026 as $15,848 million."
+        ],
+        "tokens": 5364
+      }
     },
     {
       "id": "meta-headcount",
@@ -597,8 +1020,16 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Meta's headcount as of June 30, 2026, was 75,472.",
+      "answer": "Meta's headcount was 75,472 as of June 30, 2026, a decrease of 1% year-over-year [1]. This figure includes approximately 8,000 employees affected by the May 2026 headcount reduction, most of whom are expected to no longer be reflected in headcount by the end of the third quarter of 2026 [1].",
+      "cited": [
+        "[1] 2026-07-30 Management Discussion and Analysis"
+      ],
       "sources": [
         "2026-07-30 Management Discussion and Analysis #5",
         "2026-07-30 Management Discussion and Analysis #37",
@@ -609,8 +1040,19 @@
         "2026-07-30 Financial Statements #85",
         "2026-07-30 Financial Statements #55"
       ],
-      "tokens": 2541,
-      "seconds": 2.95
+      "tokens": 8700,
+      "seconds": 4.23,
+      "judge": {
+        "claims": 4,
+        "unsupported": [],
+        "supported": [
+          "Meta's headcount was 75,472 as of June 30, 2026 (META 10-Q).",
+          "Meta's headcount as of June 30, 2026 was a decrease of 1% year-over-year (META 10-Q).",
+          "Meta's June 30, 2026 headcount includes approximately 8,000 employees affected by the May 2026 headcount reduction (META 10-Q).",
+          "Most of the approximately 8,000 employees affected by the May 2026 reduction are expected to no longer be reflected in Meta's headcount by the end of the third quarter of 2026 (META 10-Q)."
+        ],
+        "tokens": 5442
+      }
     },
     {
       "id": "meta-dap",
@@ -623,8 +1065,18 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Meta had an average of 3.60 billion daily active people (DAP) in June 2026.",
+      "answer": "Meta had an average of 3.60 billion daily active people (DAP) in June 2026 [1][2]. This was an increase of 3% from 3.48 billion during June 2025 [3][2]. The company notes that its DAP figures are estimates, with an error margin generally of approximately 3% of worldwide DAP [3].",
+      "cited": [
+        "[1] 2026-07-30 Management Discussion and Analysis",
+        "[2] 2026-07-30 Management Discussion and Analysis",
+        "[3] 2026-07-30 Management Discussion and Analysis"
+      ],
       "sources": [
         "2026-07-30 Management Discussion and Analysis #5",
         "2026-07-30 Management Discussion and Analysis #21",
@@ -635,8 +1087,20 @@
         "2026-07-30 Risk Factors #5",
         "2026-07-30 Management Discussion and Analysis #35"
       ],
-      "tokens": 2497,
-      "seconds": 3.17
+      "tokens": 8432,
+      "seconds": 6.25,
+      "judge": {
+        "claims": 5,
+        "unsupported": [],
+        "supported": [
+          "Meta had an average of 3.60 billion daily active people (DAP) in June 2026, per the 10-Q filed 2026-07-30.",
+          "Meta's worldwide DAP in June 2026 was an increase of 3% year-over-year.",
+          "Meta's DAP was 3.48 billion during June 2025.",
+          "Meta notes in its 10-Q that DAP figures are estimates.",
+          "Meta estimates the DAP error margin is generally approximately 3% of worldwide DAP."
+        ],
+        "tokens": 5442
+      }
     },
     {
       "id": "aapl-cmp-employees",
@@ -650,8 +1114,17 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "The disclosures about the number of employees appear in the \"Human Capital\" section excerpts from the Business section in both filings.\n\nComparison of employee number disclosures:\n\n- Previous Filing:\n  - As of September 27, 2025, the Company had approximately 166,000 full-time equivalent employees.\n\n- Current Filing:\n  - As of September 26, 2026, the Company had approximately 167,000 full-time equivalent employees.\n\nChanges identified:\n- Modified disclosure: The date of the employee count has updated from September 27, 2025 to September 26, 2026.\n- Modified disclosure: The number of full-time equivalent employees increased from approximately 166,000 to approximately 167,000.\n\nNo new or removed disclosures are identified on this topic.\n\nSummary:\nBased on the provided excerpts, the Company reports a modest increase of about 1,000 full-time equivalent employees (from 166,000 to 167,000) over the approximately one-year span between the two reporting dates. This reflects a relatively stable workforce size with slight growth according to the disclosed information.",
+      "answer": "The approximate full-time equivalent headcount rose by about 1,000, from 166,000 to 167,000 [1][2].\n\n- **Previous filing (FY ended September 27, 2025):** approximately 166,000 full-time equivalent employees [1].\n- **Current filing (FY ended September 26, 2026):** approximately 167,000 full-time equivalent employees [2].\n- **Calculated change:** about +1,000 employees, or roughly 0.6% [1][2].\n\nNeither filing excerpt gives a reason for the change in headcount. Both figures are approximations, and the excerpts do not include any other headcount figures, such as a breakdown by region or function.",
+      "cited": [
+        "[1] 2025-10-31 Business",
+        "[2] 2026-11-03 Business"
+      ],
       "sources": [
         "2026-11-03 Business #22",
         "2026-11-03 Risk Factors #6",
@@ -684,8 +1157,22 @@
         "2025-10-31 Controls and Procedures #4",
         "2025-10-31 Exhibits #10"
       ],
-      "tokens": 7451,
-      "seconds": 6.33
+      "tokens": 24029,
+      "seconds": 6.89,
+      "judge": {
+        "claims": 7,
+        "unsupported": [],
+        "supported": [
+          "The approximate full-time equivalent headcount rose by about 1,000, from 166,000 (FY2025 10-K) to 167,000 (FY2026 10-K).",
+          "The previous filing (FY ended September 27, 2025) reported approximately 166,000 full-time equivalent employees.",
+          "The current filing (FY ended September 26, 2026) reported approximately 167,000 full-time equivalent employees.",
+          "The headcount change from FY2025 to FY2026 is about +1,000 employees, or roughly 0.6%.",
+          "Neither filing excerpt gives a reason for the change in headcount.",
+          "Both headcount figures (166,000 and 167,000) are approximations.",
+          "The excerpts do not include any other headcount figures, such as a breakdown by region or function."
+        ],
+        "tokens": 13226
+      }
     },
     {
       "id": "aapl-cmp-buybacks",
@@ -699,8 +1186,35 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "corrected",
+        "corrections": [
+          {
+            "original": "Share repurchases were smaller in fiscal 2026 than in fiscal 2025: $85.8 billion for 297 million shares, versus $89.3 billion for 402 million shares. The current filing also adds a new $100 billion program and a $10.0 billion accelerated share repurchase (ASR), and the remaining authorization is much larger than a year earlier.",
+            "replacement": "Share repurchases were smaller in fiscal 2026 than in fiscal 2025: $85.8 billion for 297 million shares, versus $89.3 billion for 402 million shares. The current filing also adds a new $100 billion program and a $10.0 billion accelerated share repurchase (ASR).",
+            "reason": "The sources do not support \"remaining authorization is much larger\". The only remaining-availability figure for the May 2025 program is $14.0 billion in 2026 [10], versus about $99.8 billion available at the end of the fourth quarter of 2025 [11]. Only the Item 5 table's \"may yet be purchased\" total rises ($99,779M to $114,004M), so \"much larger\" overstates it."
+          }
+        ]
+      },
       "missing": [],
-      "answer": "Comparison of Share Repurchases Disclosures Between Previous and Current SEC Filings:\n\n1. Share Repurchase Program Announcements and Amounts:\n- Previous Filing: \n   - A May 2, 2024 program to repurchase up to $110 billion was fully utilized by Q4 2025.\n   - A May 1, 2025 program to repurchase up to $100 billion was announced, with $221 million utilized as of September 27, 2025.\n- Current Filing: \n   - The May 1, 2025 program remains active with $14.0 billion available as of September 26, 2026.\n   - An additional April 30, 2026 program to repurchase up to $100 billion was announced.\n- Modified Disclosure: Expanded detail on the continuation and initiation of new repurchase programs in 2026.\n\n2. Share Repurchase Activity and Volume:\n- Previous Filing: Total shares repurchased during three months ended September 27, 2025, were 89.5 million shares at an average price range of roughly $210 to $239.\n- Current Filing: Total shares repurchased during three months ended September 26, 2026, were 81.8 million shares including accelerated share repurchase agreements (ASRs), at average prices ranging from about $305 to $329.\n- Modified Disclosure: Updated repurchase volumes and significantly higher average repurchase prices; introduction of accelerated share repurchase agreements in May and August 2026, not previously disclosed.\n\n3. Total Shares and Dollars Repurchased for the Year:\n- Previous Filing: The Company repurchased 402 million shares for $89.3 billion in 2025.\n- Current Filing: The Company repurchased 297 million shares for $85.8 billion in 2026.\n- Modified Disclosure: Decrease in shares repurchased and total dollar amount compared to the prior year.\n\n4. Impact on Shareholders’ Equity:\n- Previous Filing: Common stock outstanding decreased from 15,116.8 million to 14,773.3 million shares in 2025 due to repurchases.\n- Current Filing: Common stock outstanding decreased further from 14,773.3 million to 14,532.3 million shares in 2026.\n- Unchanged Disclosure: Method of reporting changes in outstanding shares remains consistent.\n\n5. Authorization and Conditions:\n- Previous Filing: Share repurchase programs do not obligate the Company to a minimum acquisition amount; shares may be repurchased in open market or privately negotiated transactions including Rule 10b5-1 plans.\n- Current Filing: This language is consistent but refers to multiple ongoing programs.\n- Unchanged Disclosure: Program terms and purchase methods remain the same.\n\n6. Dividend Information:\n- Previous Filing: Quarterly dividend was $0.26 per share as of September 27, 2025.\n- Current Filing: Quarterly dividend increased to $0.27 per share as of September 26, 2026.\n- Modified Disclosure: Dividend per share increased, contextual to the capital return program.\n\n7. New Disclosure - ASRs:\n- Current Filing: Introduction of accelerated share repurchase agreements (ASRs) in May 2026 involving $10.0 billion in upfront payments and delivery/retirement of 33 million shares by August 2026.\n- New Disclosure: ASRs are a new element of the repurchase strategy, not mentioned in the previous filing.\n\nSummary of Overall Significance:\nThe disclosures reflect a continuation and expansion of the Company’s capital return program with updated repurchase programs totaling $200 billion in 2025-2026. The average repurchase price increased significantly in 2026, reflecting market price changes. The introduction of ASRs marks a new repurchase mechanism employed. The actual number of shares repurchased and total dollar amount decreased in 2026 compared to 2025, but the programs remain active with substantial remaining capacity. The slight increase in dividends per share complements the repurchase activity as part of the Company’s shareholder return strategy. These updates provide investors greater transparency about the current repurchase activities and program status compared to the prior year.",
+      "answer": "Share repurchases were smaller in fiscal 2026 than in fiscal 2025: $85.8 billion for 297 million shares, versus $89.3 billion for 402 million shares. The current filing also adds a new $100 billion program and a $10.0 billion accelerated share repurchase (ASR).\n\n**Full-year repurchases**\n- Fiscal 2025: the company repurchased 402 million shares for $89.3 billion [1][2].\n- Fiscal 2026: the company repurchased 297 million shares for $85.8 billion [3][4].\n- Share count table, common stock repurchased: (401,672) thousand shares in 2025 [1] versus (296,699) thousand in 2026 [3].\n- Statement of shareholders' equity, common stock repurchased: $(90,052) million in 2025 [5] versus $(86,485) million in 2026 [6].\n- Cash flow statement, repurchases of common stock: $(90,711) million in 2025 [7] versus $(86,390) million in 2026 [8].\n\n**Programs and authorization**\n- Previous filing: a $110 billion program announced May 2, 2024 had its final $19.8 billion used in the fourth quarter of 2025. A $100 billion program announced May 1, 2025 had $221 million used as of September 27, 2025 [9].\n- Current filing: as of September 26, 2026, remaining availability under the May 2025 program was $14.0 billion [10]. The company announced an additional $100 billion program on April 30, 2026 [10]. MD&A describes it as announced in April 2026 [4].\n- The $110 billion May 2024 program appears only in the previous filing's excerpts [9].\n- In May 2026 the company entered into ASRs with up-front payments totaling $10.0 billion. In August 2026 the purchase periods ended and 6 million shares were delivered and retired. In total, 33 million shares were delivered under the ASRs at an average price of $305.29 per share [10].\n\n**Fourth quarter (three months ended September 27, 2025 vs. September 26, 2026)**\n- Shares purchased: 89,498 thousand in the previous filing [11] versus 81,767 thousand in the current filing [12].\n- Remaining dollar value available under the plans: $99,779 million [11] versus $114,004 million [12].\n- Average prices paid by period:\n  - Previous filing: $210.43 (June 29 to August 2, 2025), $224.25 (August 3 to August 30, 2025), and $238.56 (August 31 to September 27, 2025) [11].\n  - Current filing: $317.45 (June 28 to August 1, 2026), $305.29 for the ASR shares and $309.66 for open-market purchases (August 2 to August 29, 2026), and $329.22 (August 30 to September 26, 2026) [12].\n\n**Dividends and shareholder references**\n- Quarterly dividend: $0.26 per share as of September 27, 2025 [2]. It was $0.27 per share as of September 26, 2026, after being raised from $0.26 beginning May 2026 [4].\n- Dividends and dividend equivalents paid: $15.4 billion in 2025 [2] versus $15.7 billion in 2026 [4].\n\n**Risk factor wording**\n- The previous filing refers to the company's \"current share repurchase program\" [13]. The current filing refers to \"current share repurchase programs\" and says the programs do not obligate the company to acquire a minimum number of shares [14].",
+      "cited": [
+        "[1] 2025-10-31 Financial Statements",
+        "[2] 2025-10-31 Management Discussion and Analysis",
+        "[3] 2026-11-03 Financial Statements",
+        "[4] 2026-11-03 Management Discussion and Analysis",
+        "[5] 2025-10-31 Financial Statements",
+        "[6] 2026-11-03 Financial Statements",
+        "[7] 2025-10-31 Financial Statements",
+        "[8] 2026-11-03 Financial Statements",
+        "[9] 2025-10-31 Market for Registrant's Common Equity",
+        "[10] 2026-11-03 Market for Registrant's Common Equity",
+        "[11] 2025-10-31 Market for Registrant's Common Equity",
+        "[12] 2026-11-03 Market for Registrant's Common Equity",
+        "[13] 2025-10-31 Risk Factors",
+        "[14] 2026-11-03 Risk Factors"
+      ],
       "sources": [
         "2026-11-03 Risk Factors #97",
         "2026-11-03 Risk Factors #106",
@@ -733,8 +1247,40 @@
         "2025-10-31 Financial Statements #50",
         "2025-10-31 Financial Statements #53"
       ],
-      "tokens": 9472,
-      "seconds": 11.65
+      "tokens": 30995,
+      "seconds": 18.96,
+      "judge": {
+        "claims": 25,
+        "unsupported": [],
+        "supported": [
+          "Share repurchases were smaller in fiscal 2026 than in fiscal 2025: $85.8 billion for 297 million shares in 2026 versus $89.3 billion for 402 million shares in 2025.",
+          "The current (2026) filing adds a new $100 billion repurchase program.",
+          "The current (2026) filing adds a $10.0 billion accelerated share repurchase (ASR).",
+          "In the share count table, common stock repurchased was (401,672) thousand shares in 2025 versus (296,699) thousand in 2026.",
+          "In the statement of shareholders' equity, common stock repurchased was $(90,052) million in 2025 versus $(86,485) million in 2026.",
+          "In the cash flow statement, repurchases of common stock were $(90,711) million in 2025 versus $(86,390) million in 2026.",
+          "The previous filing says a $110 billion program announced May 2, 2024 had its final $19.8 billion used in the fourth quarter of 2025.",
+          "The previous filing says a $100 billion program announced May 1, 2025 had $221 million used as of September 27, 2025.",
+          "The current filing says remaining availability under the May 2025 program was $14.0 billion as of September 26, 2026.",
+          "The current filing says the company announced an additional $100 billion program on April 30, 2026.",
+          "The current filing's MD&A describes the new program as announced in April 2026.",
+          "The $110 billion May 2024 program appears only in the previous filing's excerpts.",
+          "In May 2026 the company entered into ASRs with up-front payments totaling $10.0 billion.",
+          "In August 2026 the ASR purchase periods ended and 6 million shares were delivered and retired.",
+          "In total, 33 million shares were delivered under the ASRs at an average price of $305.29 per share.",
+          "Fourth-quarter shares purchased were 89,498 thousand in the previous filing (three months ended September 27, 2025) versus 81,767 thousand in the current filing (three months ended September 26, 2026).",
+          "The remaining dollar value available under the plans was $99,779 million in the previous filing versus $114,004 million in the current filing.",
+          "The previous filing's average prices paid were $210.43 (June 29 to August 2, 2025), $224.25 (August 3 to August 30, 2025) and $238.56 (August 31 to September 27, 2025).",
+          "The current filing's average prices paid were $317.45 (June 28 to August 1, 2026), $305.29 for ASR shares and $309.66 for open-market purchases (August 2 to August 29, 2026), and $329.22 (August 30 to September 26, 2026).",
+          "The quarterly dividend was $0.26 per share as of September 27, 2025.",
+          "The quarterly dividend was $0.27 per share as of September 26, 2026, after being raised from $0.26 beginning May 2026.",
+          "Dividends and dividend equivalents paid were $15.4 billion in 2025 versus $15.7 billion in 2026.",
+          "The previous filing's risk factors refer to the company's \"current share repurchase program\" (singular).",
+          "The current filing's risk factors refer to \"current share repurchase programs\" (plural).",
+          "The current filing's risk factors say the programs do not obligate the company to acquire a minimum number of shares."
+        ],
+        "tokens": 19735
+      }
     },
     {
       "id": "aapl-cmp-sales",
@@ -748,8 +1294,19 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Comparison of Total Net Sales Changes Based on Provided Excerpts:\n\n1. Previous Filing:\n- Presented total net sales figures for fiscal years 2023 ($383,285 million), 2024 ($391,035 million), and 2025 ($416,161 million).\n- The total net sales increased by 2% from 2023 to 2024 and by 6% from 2024 to 2025.\n- Net sales by geographic segments and product categories for 2025 and comparisons to prior years showed moderate growth in most regions and categories, with some decreases in Greater China and Wearables.\n\n2. Current Filing:\n- Presented total net sales figures for fiscal years 2024 ($391,035 million), 2025 ($416,161 million), and 2026 ($478,834 million).\n- The total net sales increased by 6% from 2024 to 2025 and by 15% from 2025 to 2026.\n- The current filing shows continued growth in net sales, with a significant increase in 2026.\n- Geographic segment and product category details for 2026 compared to prior years indicate growth across multiple regions and product lines, including a notable 28% increase in Greater China.\n\nDisclosures Identified:\n\n- New Disclosures:\n  - Total net sales for 2026 are reported as $478,834 million, a 15% increase from 2025.\n  - Detailed segment and product category breakdowns for 2026 showing growth dynamics.\n  - Commentary on the impact of currency fluctuations specifically in 2026.\n  \n- Removed Disclosures:\n  - The specific 2023 total net sales percentage changes compared to 2022 (not present in the current filing excerpts).\n  \n- Modified Disclosures:\n  - The previous description of net sales distribution channels updated from specifying 2025 direct and indirect sales percentages (40% direct, 60% indirect) to 2026 indirect sales accounting for approximately 60% of total net sales, without specifying the direct sales percentage.\n  - The language around geographic segment performance updated with newer data and added commentary on currency exchange impacts.\n  - The product category net sales changed in amounts and growth percentages reflecting the latest fiscal year.\n\n- Unchanged Disclosures:\n  - The company continues to segment net sales by geography and product category.\n  - Net sales increased year-over-year in the reported periods.\n  - The structure of presenting net sales alongside comparative years remains consistent.\n\nSummary of Significance:\n\nThe overall significance supported by the provided excerpts is that total net sales have increased steadily over the reported fiscal years, with a marked acceleration in growth in 2026 (15% increase over 2025). This growth is reflected across most geographic markets and product categories. The updated disclosures include newer data and additional details on factors influencing sales changes, such as currency fluctuations, emphasizing positive performance momentum for the Company.",
+      "answer": "Total net sales grew 15% in fiscal 2026, up from 6% growth in fiscal 2025, rising to $478,834 million from $416,161 million.\n\n- **Previous filing (fiscal 2025 vs. 2024):** Total net sales were $416,161 million in 2025, up 6% from $391,035 million in 2024 [1][2].\n- **Current filing (fiscal 2026 vs. 2025):** Total net sales were $478,834 million in 2026, up 15% from $416,161 million in 2025 [3][4].\n- **Dollar increase in the current filing:** Calculated as $478,834 million minus $416,161 million, that is $62,673 million, or about 15.1% [4][3].\n\nThe 2025 figure of $416,161 million is the same in both filings. The excerpts give no stated reason for the total change.",
+      "cited": [
+        "[1] 2025-10-31 Management Discussion and Analysis",
+        "[2] 2025-10-31 Financial Statements",
+        "[3] 2026-11-03 Management Discussion and Analysis",
+        "[4] 2026-11-03 Financial Statements"
+      ],
       "sources": [
         "2026-11-03 Business #5",
         "2026-11-03 Business #21",
@@ -782,8 +1339,25 @@
         "2025-10-31 Financial Statements #23",
         "2025-10-31 Financial Statements #60"
       ],
-      "tokens": 9004,
-      "seconds": 10.19
+      "tokens": 26917,
+      "seconds": 11.84,
+      "judge": {
+        "claims": 10,
+        "unsupported": [],
+        "supported": [
+          "Total net sales grew 15% in fiscal 2026 (2026 10-K).",
+          "Total net sales growth in fiscal 2025 was 6%.",
+          "Total net sales rose to $478,834 million in fiscal 2026 from $416,161 million in fiscal 2025.",
+          "In the 2025 10-K, total net sales were $416,161 million in fiscal 2025.",
+          "In the 2025 10-K, fiscal 2025 total net sales were up 6% from $391,035 million in fiscal 2024.",
+          "In the 2026 10-K, total net sales were $478,834 million in fiscal 2026, up 15% from $416,161 million in fiscal 2025.",
+          "The dollar increase in total net sales from fiscal 2025 to fiscal 2026 was $62,673 million.",
+          "The fiscal 2026 increase in total net sales was about 15.1%.",
+          "The fiscal 2025 total net sales figure of $416,161 million is the same in both filings.",
+          "The excerpts give no stated reason for the change in total net sales."
+        ],
+        "tokens": 15125
+      }
     },
     {
       "id": "aapl-cmp-rnd",
@@ -797,8 +1371,19 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Research and Development Spending Comparison:\n\n1. New Disclosures:\n- The current filing adds a specific mention of artificial intelligence technologies as part of the frequent introductions and transitions of products, services, and technologies that the Company manages in its competitive environment.\n- In the Management Discussion and Analysis section, the current filing discloses the operating expenses for 2026 and provides the percentage growth in research and development expense as 32% from 2025 to 2026. It also explicitly states that the increase in R&D expense in 2026 compared to 2025 was primarily due to higher infrastructure-related costs, including investments in artificial intelligence, and headcount-related expenses.\n- The current filing adds detailed deferred tax assets and liabilities related to capitalized research and development as of 2026 and 2025.\n\n2. Modified Disclosures:\n- The Business section’s research and development description is modified to emphasize the Company's ability to \"manage frequent introductions and transitions\" of products including AI technologies, whereas the previous filing emphasized \"continual and timely flow\" without specific AI reference.\n- The Management Discussion and Analysis (MD&A) section revises the years of comparison (from 2025, 2024, 2023 previously to 2026, 2025, 2024 currently) and shows higher spending figures: $45,765 million for 2026 (32% increase from 2025) versus $34,550 million for 2025 previously (which had a 10% increase from 2024). The percentage of total net sales increased from 8% in 2025 to 10% in 2026.\n\n3. Removed Disclosures:\n- The previous filing’s MD&A chunk detailing the growth drivers for R&D expense (\"primarily driven by increases in headcount-related expenses and infrastructure-related costs\") is retained but expanded in the current filing to specifically include investments in artificial intelligence.\n- The previous Business section focused broadly on R&D and licensing of intellectual property and acquisition of third-party businesses and technology without mention of AI, which appears newly emphasized in the current filing.\n\n4. Unchanged Disclosures:\n- The general description that the Company continues to develop new technologies to enhance products, services, and technology through R&D, licensing, and acquisition remains substantively consistent.\n- The disclosure that R&D is a significant investment required for competitiveness and innovation is effectively unchanged in principle, though language is updated for emphasis on AI.\n\nSummary of Overall Significance:\nThe Company’s research and development spending has increased significantly, with a notable 32% increase from 2025 to 2026 representing $45,765 million in R&D expenses. There is a clear strategic emphasis on investments in artificial intelligence technologies reflected in both descriptive narrative and expense drivers. This indicates a heightened focus on AI as a key element of the Company’s technological advancement and product development strategy, accompanied by rising infrastructure and headcount costs. The R&D expense as a percentage of total net sales also increased from 8% to 10%, underscoring growing investment intensity.",
+      "answer": "R&D spending rose in fiscal 2026, to $45,765 million, a 32% increase from $34,550 million in 2025 [1]. Its share of total net sales rose from 8% to 10% [1].\n\n- **Fiscal 2026 (current filing):** R&D expense was $45,765 million, up 32% from 2025 [1].\n- **Fiscal 2025 (previous filing):** R&D expense was $34,550 million, up 10% from $31,370 million in 2024 [2][3]. R&D was 8% of total net sales in 2025 [2].\n- **Fiscal 2024:** R&D expense was $31,370 million, up 5% from $29,915 million in 2023 [2][4].\n- **Stated reason for the 2026 increase:** The current filing says R&D expense increased \"primarily due to higher infrastructure-related costs, including investments in artificial intelligence, and headcount-related expenses\" [1].\n- **Stated reason for the 2025 increase:** The previous filing says the 2025 growth \"was primarily driven by increases in headcount-related expenses and infrastructure-related costs\" [2]. Its excerpt does not mention artificial intelligence in this discussion.",
+      "cited": [
+        "[1] 2026-11-03 Management Discussion and Analysis",
+        "[2] 2025-10-31 Management Discussion and Analysis",
+        "[3] 2026-11-03 Financial Statements",
+        "[4] 2025-10-31 Financial Statements"
+      ],
       "sources": [
         "2026-11-03 Business #16",
         "2026-11-03 Risk Factors #2",
@@ -831,8 +1416,26 @@
         "2025-10-31 Financial Statements #40",
         "2025-10-31 Financial Statements #60"
       ],
-      "tokens": 7107,
-      "seconds": 10.21
+      "tokens": 22821,
+      "seconds": 13.85,
+      "judge": {
+        "claims": 11,
+        "unsupported": [],
+        "supported": [
+          "In the 2026 10-K, R&D spending in fiscal 2026 was $45,765 million.",
+          "Fiscal 2026 R&D spending of $45,765 million was a 32% increase from $34,550 million in fiscal 2025.",
+          "R&D's share of total net sales rose from 8% in fiscal 2025 to 10% in fiscal 2026.",
+          "Per the previous (2025) 10-K, fiscal 2025 R&D expense was $34,550 million.",
+          "Fiscal 2025 R&D expense was up 10% from $31,370 million in fiscal 2024.",
+          "R&D was 8% of total net sales in fiscal 2025.",
+          "Fiscal 2024 R&D expense was $31,370 million.",
+          "Fiscal 2024 R&D expense was up 5% from $29,915 million in fiscal 2023.",
+          "The 2026 10-K says R&D expense increased in 2026 primarily due to higher infrastructure-related costs, including investments in artificial intelligence, and headcount-related expenses.",
+          "The 2025 10-K says 2025 R&D growth was primarily driven by increases in headcount-related expenses and infrastructure-related costs.",
+          "The 2025 10-K excerpt does not mention artificial intelligence in its R&D expense discussion."
+        ],
+        "tokens": 13126
+      }
     },
     {
       "id": "aapl-cmp-section",
@@ -846,8 +1449,17 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Comparison of Employee Numbers Disclosures in the Business Section:\n\n- Previous Filing (Chunk 16):\n  - The Company had approximately 166,000 full-time equivalent employees as of September 27, 2025.\n\n- Current Filing (Chunk 22):\n  - The Company had approximately 167,000 full-time equivalent employees as of September 26, 2026.\n  - Added disclosure: The Company operates in a highly competitive market for skilled and experienced employees and emphasizes the importance of recruiting and retaining top talent for sustaining innovation and achieving strategic initiatives.\n  - Modified language on equal opportunity: Previously described as \"an equal opportunity employer committed to inclusion,\" now as \"an equal opportunity employer that seeks to promote equal opportunities for all employees.\"\n\nSummary of Changes:\n- There is a modified disclosure reflecting an increase of approximately 1,000 full-time equivalent employees over the year (from 166,000 to 167,000).\n- Additional context on the competitive employee market and the importance of recruiting and retaining talent was added.\n- The equal opportunity statement was slightly rephrased.\n- No employee number disclosures were removed.\n\nOverall Significance:\nThe provided excerpts show that the Company slightly increased its workforce by about 0.6% year over year and introduced new narrative emphasizing competition for talent and strategic human capital priorities, indicating a continued focus on workforce growth and talent management.",
+      "answer": "The reported headcount rose by about 1,000 full-time equivalent employees, from approximately 166,000 to approximately 167,000.\n\n- **Previous filing (as of September 27, 2025):** approximately 166,000 full-time equivalent employees [1].\n- **Current filing (as of September 26, 2026):** approximately 167,000 full-time equivalent employees [2].\n- **Calculated change:** about +1,000 full-time equivalent employees, or roughly 0.6% [1][2]. Both figures are stated as approximations, so the exact change is not determinable from the text.\n\nThe filings do not give a reason for the change.",
+      "cited": [
+        "[1] 2025-10-31 Business",
+        "[2] 2026-11-03 Business"
+      ],
       "sources": [
         "2026-11-03 Business #0",
         "2026-11-03 Business #1",
@@ -895,8 +1507,21 @@
         "2025-10-31 Business #17",
         "2025-10-31 Business #18"
       ],
-      "tokens": 7832,
-      "seconds": 3.86
+      "tokens": 26793,
+      "seconds": 4.44,
+      "judge": {
+        "claims": 6,
+        "unsupported": [],
+        "supported": [
+          "The previous AAPL 10-K (filed 2025-10-31) reports approximately 166,000 full-time equivalent employees as of September 27, 2025.",
+          "The current AAPL 10-K (filed 2026-11-03) reports approximately 167,000 full-time equivalent employees as of September 26, 2026.",
+          "Reported headcount rose by about 1,000 full-time equivalent employees between the 2025 and 2026 10-Ks.",
+          "The headcount change is roughly 0.6%.",
+          "Both headcount figures are stated as approximations, so the exact change cannot be determined from the text.",
+          "The filings do not give a reason for the change in headcount."
+        ],
+        "tokens": 14257
+      }
     },
     {
       "id": "meta-cmp-headcount",
@@ -910,8 +1535,17 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Comparison of headcount disclosures between the previous and current SEC filing excerpts:\n\n1. Previous Filing Disclosure (Management Discussion and Analysis Chunk 5):\n- Headcount was 77,986 as of March 31, 2026.\n- This represented an increase of 1% year-over-year.\n\n2. Current Filing Disclosure (Management Discussion and Analysis Chunk 5):\n- Headcount was 75,472 as of June 30, 2026.\n- This represented a decrease of 1% year-over-year.\n- The disclosure adds new information about a May 2026 headcount reduction affecting approximately 8,000 employees, with most expected to no longer be reflected by the end of the third quarter of 2026.\n\nSummary of changes:\n- New disclosure: The current filing includes specific mention of a May 2026 headcount reduction of approximately 8,000 employees.\n- Modified disclosure: Headcount decreased to 75,472 in the current quarter from 77,986 reported in the previous quarter, showing a reduction rather than an increase.\n- Removed disclosure: The prior quarter's statement of a 1% year-over-year increase is no longer applicable.\n- Unchanged: The metric of reporting total headcount as of the quarter end remains consistent.\n\nOverall significance:\nThe headcount decreased from 77,986 to 75,472 between the two filings, indicating a reduction in workforce, with the current filing explicitly linking this decline to a targeted headcount reduction in May 2026 affecting around 8,000 employees. This highlights a significant workforce adjustment in the most recent quarter.",
+      "answer": "Headcount fell from 77,986 at March 31, 2026 to 75,472 at June 30, 2026, a decrease of 2,514 employees, or about 3.2% (calculated from the two reported figures) [1][2].\n\n- **Previous filing (Q1 2026 10-Q):** Headcount was 77,986 as of March 31, 2026, an increase of 1% year-over-year [1].\n- **Current filing (Q2 2026 10-Q):** Headcount was 75,472 as of June 30, 2026, a decrease of 1% year-over-year [2].\n- **Related disclosure in the current filing:** The reported headcount includes approximately 8,000 employees affected by the May 2026 headcount reduction. The filing says most of them will no longer be reflected in headcount by the end of the third quarter of 2026 [2].\n\nThe two year-over-year percentages compare each date with a different prior-year date, so they are not the quarter-over-quarter change.",
+      "cited": [
+        "[1] 2026-04-30 Management Discussion and Analysis",
+        "[2] 2026-07-30 Management Discussion and Analysis"
+      ],
       "sources": [
         "2026-07-30 Financial Statements #5",
         "2026-07-30 Financial Statements #47",
@@ -944,8 +1578,24 @@
         "2026-04-30 Risk Factors #134",
         "2026-04-30 Risk Factors #231"
       ],
-      "tokens": 8100,
-      "seconds": 7.34
+      "tokens": 26088,
+      "seconds": 8.89,
+      "judge": {
+        "claims": 9,
+        "unsupported": [],
+        "supported": [
+          "In the Q1 2026 10-Q, headcount was 77,986 as of March 31, 2026.",
+          "In the Q2 2026 10-Q, headcount was 75,472 as of June 30, 2026.",
+          "Headcount decreased by 2,514 employees from March 31, 2026 to June 30, 2026.",
+          "The decrease in headcount from March 31, 2026 to June 30, 2026 was about 3.2%.",
+          "In the Q1 2026 10-Q, headcount as of March 31, 2026 was an increase of 1% year-over-year.",
+          "In the Q2 2026 10-Q, headcount as of June 30, 2026 was a decrease of 1% year-over-year.",
+          "In the Q2 2026 10-Q, reported headcount includes approximately 8,000 employees affected by the May 2026 headcount reduction.",
+          "The Q2 2026 10-Q says most of the employees affected by the May 2026 reduction will no longer be reflected in headcount by the end of the third quarter of 2026.",
+          "The two year-over-year headcount percentages compare each date with a different prior-year date, so they are not the quarter-over-quarter change."
+        ],
+        "tokens": 14513
+      }
     },
     {
       "id": "meta-cmp-dap",
@@ -959,8 +1609,20 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Comparing the excerpts related to daily active people (DAP) between the previous and current SEC filings reveals the following:\n\n1. Modified Disclosures:\n\n- In Management Discussion and Analysis, Chunk 21:\n  - Previous filing reported: \"Worldwide DAP increased 4% to 3.56 billion on average during March 2026 from 3.43 billion during March 2025.\"\n  - Current filing reports: \"Worldwide DAP increased 3% to 3.60 billion on average during June 2026 from 3.48 billion during June 2025.\"\n  This reflects an updated reporting period (March vs. June), different comparative values, and a slightly lower growth percentage (3% vs. 4%). The current filing also adds that internet disruptions in Iran \"were largely restored in the second quarter of 2026,\" providing more recent context on regional activity impacts.\n\n- In Risk Factors, Chunk 5, the language about DAP fluctuating due to regional issues remains, but the current filing reaffirms the same example regarding disruptions in Iran and restrictions on WhatsApp in Russia without significant textual changes.\n\n- In Risk Factors, Chunk 100 (previous filing) versus Chunk 100 (current filing):\n  - The current filing expands the discussion about the statistical variances and uncertainties of the techniques and models to estimate DAP. It explicitly states the possibility for Family metrics to indicate trends that may not match actual changes, which is not as explicitly stated in the previous filing.\n\n- In Risk Factors, Chunk 104 (previous) and Chunk 106 (current):\n  - Both filings describe methodology updates in Q4 2025 and an estimate that less than 5% of DAP consist solely of violating accounts. The current filing clarifies that disabling accounts and product changes may reduce DAP estimates in a period and commits to annual disclosure on the percentage of violating accounts.\n\n2. New Disclosures:\n\n- The current filing in Management Discussion and Analysis, Chunk 21, adds that the internet disruptions in Iran \"were largely restored in the second quarter of 2026,\" providing an update on the status of those disruptions which was not present in the previous filing.\n\n- Risk Factors, Chunk 23 and 26 (current) provide additional detail on legislative, regulatory, and platform changes (e.g., Apple and Google) that affect the use of data signals relevant to ad targeting and measurement, indirectly impacting metrics like DAP through user engagement, which is new compared to the previous excerpts.\n\n3. Removed Disclosures:\n\n- The previous filing's specific mention in Risk Factors, Chunk 24, of formal proceedings by the European Commission opened in March 2024 regarding the \"subscription for no ads\" model and its compliance with DMA and EU consumer laws does not appear in the current excerpts.\n\n- The previous filing's Risk Factors, Chunk 95 and Chunk 104, contain slightly different structuring and emphasis on the challenges and updates in the estimation methodologies for DAP compared to the current filing, where the content is reordered and expanded but overall similar in nature.\n\n4. Unchanged Disclosures:\n\n- The general definitions and explanations of DAP in Management Discussion and Analysis, Chunk 19, remain substantially unchanged, describing how DAP is measured using machine learning models and the estimation challenges.\n\n- The description of the influence of user engagement on revenue and financial results, including the impact on ad impressions and the use of mobile devices, in Management Discussion and Analysis, Chunk 18, remains verbatim.\n\nSummary:\n\nThe daily active people (DAP) metric reflects an increase in both filings, but the current filing presents updated figures covering a later period (June 2026) with a 3% increase to 3.60 billion DAP versus the previous 4% to 3.56 billion in March 2026. The current filing provides more recent context that disruptions in Iran largely resolved in Q2 2026. Additional details on the statistical uncertainty of DAP estimates have been expanded. The filings also show changes in regulatory and platform impacts on ad targeting, which indirectly relate to DAP through user engagement, with some prior regulatory details removed in the current excerpts. Overall, disclosures around DAP estimation methods remain consistent, with some updates and clarifications in the current filing.",
+      "answer": "DAP was reported as 3.60 billion for June 2026, up 3% from 3.48 billion in June 2025, in the current filing. The previous filing reported 3.56 billion for March 2026, up 4% from 3.43 billion in March 2025. The two filings report different months, so these figures are not a direct trend comparison.\n\n- **Previous filing (10-Q filed 2026-04-30):** Worldwide DAP averaged 3.56 billion during March 2026, up 4% from 3.43 billion during March 2025 [1].\n- **Current filing (10-Q filed 2026-07-30):** Worldwide DAP averaged 3.60 billion during June 2026, up 3% from 3.48 billion during June 2025 [2].\n- **Q1 2026 decline:** Both filings describe a slight decline in DAP in the first quarter of 2026, driven by internet disruptions in Iran and a restriction on access to WhatsApp in Russia [1][3] and [2][4]. Both filings also describe the quarter-over-quarter decline in Family DAP in these terms [3][4].\n- **Iran disruptions:** The current filing says the Iran internet disruptions were largely restored in the second quarter of 2026 [2]. The previous filing does not contain this statement in the excerpts provided.\n- **Measurement margin:** Both filings say the error margin for DAP estimates is generally about 3% of worldwide DAP [1] and [2][5]. The current excerpts also say the Family metrics may indicate trends that do not match actual changes in user numbers [5].",
+      "cited": [
+        "[1] 2026-04-30 Management Discussion and Analysis",
+        "[2] 2026-07-30 Management Discussion and Analysis",
+        "[3] 2026-04-30 Risk Factors",
+        "[4] 2026-07-30 Risk Factors",
+        "[5] 2026-07-30 Risk Factors"
+      ],
       "sources": [
         "2026-07-30 Management Discussion and Analysis #7",
         "2026-07-30 Management Discussion and Analysis #18",
@@ -993,8 +1655,30 @@
         "2026-04-30 Risk Factors #104",
         "2026-04-30 Risk Factors #213"
       ],
-      "tokens": 7301,
-      "seconds": 11.45
+      "tokens": 22563,
+      "seconds": 8.28,
+      "judge": {
+        "claims": 15,
+        "unsupported": [],
+        "supported": [
+          "In the current filing (10-Q filed 2026-07-30), worldwide DAP was reported as 3.60 billion on average for June 2026.",
+          "In the current filing, June 2026 DAP was up 3% from June 2025.",
+          "In the current filing, DAP was 3.48 billion in June 2025.",
+          "The previous filing (10-Q filed 2026-04-30) reported worldwide DAP of 3.56 billion on average for March 2026.",
+          "In the previous filing, March 2026 DAP was up 4% from March 2025.",
+          "In the previous filing, DAP was 3.43 billion in March 2025.",
+          "The two filings report DAP for different months (June 2026 vs March 2026), so the figures are not a direct trend comparison.",
+          "Both filings describe a slight decline in DAP in the first quarter of 2026.",
+          "Both filings say the Q1 2026 DAP decline was driven by internet disruptions in Iran.",
+          "Both filings say the Q1 2026 DAP decline was driven by a restriction on access to WhatsApp in Russia.",
+          "Both filings describe a quarter-over-quarter decline in Family DAP in Q1 2026 in these terms (Iran disruptions and Russia WhatsApp restriction).",
+          "The current filing says the Iran internet disruptions were largely restored in the second quarter of 2026.",
+          "The previous filing's excerpts do not contain the statement that the Iran disruptions were largely restored.",
+          "Both filings say the error margin for DAP estimates is generally about 3% of worldwide DAP.",
+          "The current filing's excerpts say the Family metrics may indicate trends that do not match actual changes in user numbers."
+        ],
+        "tokens": 14483
+      }
     },
     {
       "id": "meta-cmp-revenue",
@@ -1008,8 +1692,23 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "Comparison of total quarterly revenue between Previous SEC Filing and Current SEC Filing based on provided excerpts:\n\n1. Modified disclosures:\n\n- Previous Filing (Q1 2026 total revenue): $56.31 billion (from Management Discussion & Analysis Chunk 3 and Financial Statements Chunk 16).\n- Current Filing (Q2 2026 total revenue): $60.80 billion (from Management Discussion & Analysis Chunk 3 and Financial Statements Chunk 18).\n\n- Revenue growth rates:\n  - Previous Filing (Q1 2026 vs Q1 2025): 33% increase (Management Discussion & Analysis Chunk 3).\n  - Current Filing (Q2 2026 vs Q2 2025): 28% increase (Management Discussion & Analysis Chunk 3).\n\n- Revenue by segment and source amounts have updated to reflect the later quarter (Q2 vs Q1) and a growing base.\n\n2. Unchanged disclosures:\n\n- The method of presenting revenue by source and segment remains consistent (same categories: Advertising, Other revenue, Family of Apps, Reality Labs).\n- Geography-based revenue categories remain the same.\n- The explanation of segment revenue categories remains consistent.\n\n3. New disclosures:\n\n- The Current Filing includes six months ended June 30, 2026 and 2025 revenue numbers, which are not in the Previous Filing (Financial Statements Chunk 18).\n- The Deferred revenue amounts have been updated for June 30, 2026 (increased to $1.16 billion from $1.12 billion as of March 31, 2026) (Financial Statements Chunk 19).\n- Constant currency revenue calculations for both three and six months are provided in the Current Filing, with quantitative adjustments disclosed (Management Discussion & Analysis Chunk 35).\n\n4. Removed disclosures:\n\n- The previous filing’s detailed quarterly comparison and percent change for Q1 2026 vs Q1 2025 revenue is not present in the Current Filing excerpts, which focus on Q2 and six-month periods instead.\n\nSummary of overall significance:\n\nBetween the two filings, the total quarterly revenue increased from $56.31 billion in Q1 2026 to $60.80 billion in Q2 2026, representing continued growth. The year-over-year growth rate slowed slightly from 33% in Q1 to 28% in Q2 based on the provided excerpts. The Current Filing expands disclosure by including six-month cumulative revenue and further detail on constant currency impact, enhancing transparency on revenue trends. The data reflects continuing growth in the company’s core revenue streams, notably advertising.",
+      "answer": "Total revenue for the quarter rose from $56.31 billion in the three months ended March 31, 2026 (previous filing) to $60.80 billion in the three months ended June 30, 2026 (current filing). The filings cover different quarters and do not compare them directly, so the sequential change below is my calculation.\n\n- **Previous filing (Q1 2026, three months ended March 31):** Total revenue was $56,311 million, compared with $42,314 million in Q1 2025 [1][2]. The filing describes this as an increase of 33% year over year [3][4]. On a constant currency basis, the increase would have been 29% [3].\n- **Current filing (Q2 2026, three months ended June 30):** Total revenue was $60,801 million, compared with $47,516 million in Q2 2025 [5][6]. The filing describes this as an increase of 28% year over year [7][8]. On a constant currency basis, the increase would have been 27% [7].\n- **Sequential change (calculated):** Revenue was $4,490 million higher in Q2 2026 than in Q1 2026, an increase of about 8% (4,490 ÷ 56,311) [1][5].\n\nAdvertising revenue, which drove the total, was $55,024 million in Q1 2026 [1] and $59,363 million in Q2 2026 [5].",
+      "cited": [
+        "[1] 2026-04-30 Financial Statements",
+        "[2] 2026-04-30 Management Discussion and Analysis",
+        "[3] 2026-04-30 Management Discussion and Analysis",
+        "[4] 2026-04-30 Management Discussion and Analysis",
+        "[5] 2026-07-30 Financial Statements",
+        "[6] 2026-07-30 Management Discussion and Analysis",
+        "[7] 2026-07-30 Management Discussion and Analysis",
+        "[8] 2026-07-30 Management Discussion and Analysis"
+      ],
       "sources": [
         "2026-07-30 Financial Statements #18",
         "2026-07-30 Financial Statements #19",
@@ -1042,8 +1741,535 @@
         "2026-04-30 Risk Factors #133",
         "2026-04-30 Risk Factors #134"
       ],
-      "tokens": 8760,
-      "seconds": 8.07
+      "tokens": 27245,
+      "seconds": 10.02,
+      "judge": {
+        "claims": 16,
+        "unsupported": [],
+        "supported": [
+          "Total revenue for the three months ended March 31, 2026 (previous filing) was $56.31 billion.",
+          "Total revenue for the three months ended June 30, 2026 (current filing) was $60.80 billion.",
+          "The two filings cover different quarters and do not directly compare Q1 2026 with Q2 2026.",
+          "In the previous filing, total revenue for Q1 2026 was $56,311 million.",
+          "In the previous filing, total revenue for Q1 2025 was $42,314 million.",
+          "The previous filing describes Q1 2026 total revenue as a 33% year-over-year increase.",
+          "In the previous filing, Q1 2026 revenue on a constant currency basis would have increased 29%.",
+          "In the current filing, total revenue for Q2 2026 was $60,801 million.",
+          "In the current filing, total revenue for Q2 2025 was $47,516 million.",
+          "The current filing describes Q2 2026 total revenue as a 28% year-over-year increase.",
+          "In the current filing, Q2 2026 revenue on a constant currency basis would have increased 27%.",
+          "Total revenue was $4,490 million higher in Q2 2026 than in Q1 2026.",
+          "The sequential increase in total revenue from Q1 2026 to Q2 2026 was about 8%.",
+          "Advertising revenue drove the total revenue increase.",
+          "Advertising revenue was $55,024 million in Q1 2026 (previous filing).",
+          "Advertising revenue was $59,363 million in Q2 2026 (current filing)."
+        ],
+        "tokens": 16065
+      }
+    },
+    {
+      "id": "aapl-cmp-iphone",
+      "type": "comparison",
+      "question": "How did iPhone net sales change?",
+      "router_used": false,
+      "search_ranks": [
+        2,
+        1
+      ],
+      "route_ok": true,
+      "retrieval_ok": true,
+      "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "corrected",
+        "corrections": [
+          {
+            "original": "- **Segments:** The filing says iPhone net sales were higher in fiscal 2026 in the Americas, Europe, Greater China, Japan and Rest of Asia Pacific.",
+            "replacement": "- **Segments:** The filing cites higher iPhone net sales as a driver of net sales growth in the Americas, Europe, Greater China, Japan and Rest of Asia Pacific in fiscal 2026.",
+            "reason": "The sources do not say iPhone sales were higher in all five segments. Americas: iPhone, Services and Mac [6]. Europe: iPhone, Services and Mac [6]. Greater China: iPhone and Mac [6]. Japan: iPhone [1]. Rest of Asia Pacific: iPhone, Services and Mac [1]. So iPhone is cited as a driver in all five segments, but the line goes beyond that by saying iPhone net sales were higher in each one. Segment-level iPhone sales figures are not given."
+          }
+        ]
+      },
+      "missing": [],
+      "answer": "iPhone net sales rose 21% in fiscal 2026, from $209,586 million to $254,098 million, an increase of about $44,512 million [1][2]. In the prior filing, iPhone net sales had risen 4% in fiscal 2025, from $201,183 million in fiscal 2024 to $209,586 million [3][4].\n\n- **Fiscal 2026 vs. fiscal 2025:** $254,098 million vs. $209,586 million, up 21% [1][2]. The $44,512 million increase is my calculation from these two figures.\n- **Fiscal 2025 vs. fiscal 2024 (prior filing):** $209,586 million vs. $201,183 million, up 4% [3][4].\n- **Stated reason for the fiscal 2026 change:** The filing says iPhone net sales increased \"due to higher net sales of Pro models\" [1][5].\n- **Segments:** The filing cites higher iPhone net sales as a driver of net sales growth in the Americas, Europe, Greater China, Japan and Rest of Asia Pacific in fiscal 2026 [6][1].",
+      "cited": [
+        "[1] 2026-11-03 Management Discussion and Analysis",
+        "[2] 2026-11-03 Financial Statements",
+        "[3] 2025-10-31 Management Discussion and Analysis",
+        "[4] 2025-10-31 Financial Statements",
+        "[5] 2026-11-03 Management Discussion and Analysis",
+        "[6] 2026-11-03 Management Discussion and Analysis"
+      ],
+      "sources": [
+        "2026-11-03 Business #21",
+        "2026-11-03 Risk Factors #81",
+        "2026-11-03 Risk Factors #95",
+        "2026-11-03 Risk Factors #96",
+        "2026-11-03 Management Discussion and Analysis #1",
+        "2026-11-03 Management Discussion and Analysis #5",
+        "2026-11-03 Management Discussion and Analysis #6",
+        "2026-11-03 Management Discussion and Analysis #7",
+        "2026-11-03 Financial Statements #2",
+        "2026-11-03 Financial Statements #3",
+        "2026-11-03 Financial Statements #16",
+        "2026-11-03 Financial Statements #18",
+        "2026-11-03 Financial Statements #20",
+        "2026-11-03 Financial Statements #21",
+        "2026-11-03 Financial Statements #63",
+        "2025-10-31 Business #15",
+        "2025-10-31 Risk Factors #34",
+        "2025-10-31 Risk Factors #61",
+        "2025-10-31 Risk Factors #62",
+        "2025-10-31 Risk Factors #67",
+        "2025-10-31 Risk Factors #73",
+        "2025-10-31 Management Discussion and Analysis #4",
+        "2025-10-31 Management Discussion and Analysis #5",
+        "2025-10-31 Management Discussion and Analysis #6",
+        "2025-10-31 Financial Statements #2",
+        "2025-10-31 Financial Statements #3",
+        "2025-10-31 Financial Statements #20",
+        "2025-10-31 Financial Statements #22",
+        "2025-10-31 Financial Statements #23",
+        "2025-10-31 Financial Statements #61"
+      ],
+      "tokens": 26942,
+      "seconds": 11.91,
+      "judge": {
+        "claims": 11,
+        "unsupported": [],
+        "supported": [
+          "iPhone net sales rose 21% in fiscal 2026 compared to fiscal 2025 (2026 10-K).",
+          "iPhone net sales were $209,586 million in fiscal 2025 and $254,098 million in fiscal 2026 (2026 10-K).",
+          "iPhone net sales increased by about $44,512 million from fiscal 2025 to fiscal 2026.",
+          "In the prior (2025) filing, iPhone net sales rose 4% in fiscal 2025 compared to fiscal 2024.",
+          "In the prior (2025) filing, iPhone net sales were $201,183 million in fiscal 2024 and $209,586 million in fiscal 2025.",
+          "The 2026 10-K says iPhone net sales increased in fiscal 2026 due to higher net sales of Pro models.",
+          "The 2026 10-K cites higher iPhone net sales as a driver of Americas net sales growth in fiscal 2026.",
+          "The 2026 10-K cites higher iPhone net sales as a driver of Europe net sales growth in fiscal 2026.",
+          "The 2026 10-K cites higher iPhone net sales as a driver of Greater China net sales growth in fiscal 2026.",
+          "The 2026 10-K cites higher iPhone net sales as a driver of Japan net sales growth in fiscal 2026.",
+          "The 2026 10-K cites higher iPhone net sales as a driver of Rest of Asia Pacific net sales growth in fiscal 2026."
+        ],
+        "tokens": 15212
+      }
+    },
+    {
+      "id": "aapl-cmp-tax",
+      "type": "comparison",
+      "question": "How did the effective tax rate change?",
+      "router_used": false,
+      "search_ranks": [
+        1,
+        1
+      ],
+      "route_ok": true,
+      "retrieval_ok": true,
+      "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
+      "missing": [],
+      "answer": "The effective tax rate rose from 15.6% in 2025 to 17.0% in 2026, an increase of 1.4 percentage points [1].\n\n- **Effective tax rate:** 17.0% for 2026, compared with 15.6% for 2025 [1].\n- **Provision for income taxes:** $27,062 million for 2026, compared with $20,719 million for 2025 [1].\n- **Stated reasons:** The filing says the 2026 rate was higher \"primarily due to\" a higher effective tax rate on foreign earnings, the impact of foreign currency loss regulations issued by the U.S. Department of the Treasury in December 2024, and the tax impact from foreign currency revaluations in the first quarter of 2025 related to the State Aid Decision. These were partially offset by the impact of changes in valuation allowance [1].\n\nFor context, the prior filing reported the 2025 rate fell from 24.1% in 2024 [2][3]. It attributed the 2025 decline mainly to a $10.7 billion year-over-year decrease in the provision related to the State Aid Decision, along with changes in unrecognized tax benefits, partly offset by a change in valuation allowance and a higher effective tax rate on foreign earnings [4].",
+      "cited": [
+        "[1] 2026-11-03 Management Discussion and Analysis",
+        "[2] 2025-10-31 Management Discussion and Analysis",
+        "[3] 2025-10-31 Financial Statements",
+        "[4] 2025-10-31 Management Discussion and Analysis"
+      ],
+      "sources": [
+        "2026-11-03 Risk Factors #6",
+        "2026-11-03 Risk Factors #104",
+        "2026-11-03 Risk Factors #105",
+        "2026-11-03 Management Discussion and Analysis #9",
+        "2026-11-03 Management Discussion and Analysis #10",
+        "2026-11-03 Management Discussion and Analysis #17",
+        "2026-11-03 Financial Statements #37",
+        "2026-11-03 Financial Statements #39",
+        "2026-11-03 Financial Statements #40",
+        "2026-11-03 Financial Statements #41",
+        "2026-11-03 Financial Statements #42",
+        "2026-11-03 Financial Statements #48",
+        "2026-11-03 Financial Statements #49",
+        "2026-11-03 Financial Statements #68",
+        "2026-11-03 Financial Statements #69",
+        "2025-10-31 Risk Factors #73",
+        "2025-10-31 Risk Factors #81",
+        "2025-10-31 Risk Factors #82",
+        "2025-10-31 Management Discussion and Analysis #8",
+        "2025-10-31 Management Discussion and Analysis #9",
+        "2025-10-31 Management Discussion and Analysis #10",
+        "2025-10-31 Financial Statements #37",
+        "2025-10-31 Financial Statements #39",
+        "2025-10-31 Financial Statements #40",
+        "2025-10-31 Financial Statements #41",
+        "2025-10-31 Financial Statements #42",
+        "2025-10-31 Financial Statements #48",
+        "2025-10-31 Financial Statements #49",
+        "2025-10-31 Financial Statements #66",
+        "2025-10-31 Financial Statements #67"
+      ],
+      "tokens": 26504,
+      "seconds": 7.88,
+      "judge": {
+        "claims": 13,
+        "unsupported": [],
+        "supported": [
+          "Per the 2026 10-K, the effective tax rate was 17.0% for 2026.",
+          "Per the 2026 10-K, the effective tax rate was 15.6% for 2025.",
+          "The effective tax rate rose 1.4 percentage points from 2025 to 2026.",
+          "Provision for income taxes was $27,062 million for 2026.",
+          "Provision for income taxes was $20,719 million for 2025.",
+          "The 2026 10-K says the 2026 effective tax rate was higher primarily due to a higher effective tax rate on foreign earnings.",
+          "The 2026 10-K says the 2026 effective tax rate was higher due to the impact of foreign currency loss regulations issued by the U.S. Department of the Treasury in December 2024.",
+          "The 2026 10-K says the 2026 effective tax rate was higher due to the tax impact from foreign currency revaluations in the first quarter of 2025 related to the State Aid Decision.",
+          "The 2026 10-K says the 2026 increase was partially offset by the impact of changes in valuation allowance.",
+          "The prior (2025) 10-K reported that the effective tax rate fell from 24.1% in 2024 to 15.6% in 2025.",
+          "The 2025 10-K attributed the 2025 decline mainly to a $10.7 billion year-over-year decrease in the provision related to the State Aid Decision.",
+          "The 2025 10-K also attributed the 2025 decline to the impact of changes in unrecognized tax benefits.",
+          "The 2025 10-K said the 2025 decline was partly offset by a change in valuation allowance and a higher effective tax rate on foreign earnings."
+        ],
+        "tokens": 14902
+      }
+    },
+    {
+      "id": "aapl-cmp-china",
+      "type": "comparison",
+      "question": "What changed in Greater China net sales and why?",
+      "router_used": false,
+      "search_ranks": [
+        1,
+        1
+      ],
+      "route_ok": true,
+      "retrieval_ok": true,
+      "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "corrected",
+        "corrections": [
+          {
+            "original": "Greater China net sales went from a 4% decline in 2025 to a 28% increase in 2026. The current filing gives the renminbi's strength against the U.S. dollar as a favorable effect on 2026 sales, and the previous filing gives no stated reason for the 2025 decline.",
+            "replacement": "Greater China net sales went from a 4% decline in 2025 to a 28% increase in 2026. The current filing gives the renminbi's strength against the U.S. dollar as a favorable effect on 2026 sales, and the previous filing attributes the 2025 decline primarily to lower iPhone net sales, partially offset by higher Mac net sales.",
+            "reason": "The previous filing does give a reason for the 2025 decline: lower iPhone net sales, partially offset by higher Mac net sales [1]. Saying it gives no stated reason contradicts the source and line 3."
+          }
+        ]
+      },
+      "missing": [],
+      "answer": "Greater China net sales went from a 4% decline in 2025 to a 28% increase in 2026. The current filing gives the renminbi's strength against the U.S. dollar as a favorable effect on 2026 sales, and the previous filing attributes the 2025 decline primarily to lower iPhone net sales, partially offset by higher Mac net sales [1][2].\n\n- **FY2025 vs. FY2024 (previous filing):** Greater China net sales were $64,377 million, down from $66,952 million, a change of (4)% [1]. The filing says this decrease was primarily due to lower iPhone net sales, partially offset by higher Mac net sales [1].\n- **FY2026 vs. FY2025 (current filing):** Greater China net sales were $82,378 million, up from $64,377 million, a change of 28% [2]. The filing says this increase was primarily due to higher iPhone and Mac net sales [2].\n- **Stated currency effect:** The filing says the strength in the renminbi relative to the U.S. dollar had a favorable year-over-year impact on Greater China net sales during 2026 [2]. It does not quantify this effect.\n- **Mix:** The current filing says iPhone revenue was a moderately higher proportion of Greater China net sales in 2026, and Services revenue was a moderately lower proportion [3].\n\nThe excerpts do not state a reason for the 2025 decline beyond the product categories named above.",
+      "cited": [
+        "[1] 2025-10-31 Management Discussion and Analysis",
+        "[2] 2026-11-03 Management Discussion and Analysis",
+        "[3] 2026-11-03 Financial Statements"
+      ],
+      "sources": [
+        "2026-11-03 Business #21",
+        "2026-11-03 Risk Factors #6",
+        "2026-11-03 Risk Factors #89",
+        "2026-11-03 Risk Factors #90",
+        "2026-11-03 Risk Factors #96",
+        "2026-11-03 Risk Factors #97",
+        "2026-11-03 Risk Factors #99",
+        "2026-11-03 Risk Factors #104",
+        "2026-11-03 Management Discussion and Analysis #5",
+        "2026-11-03 Management Discussion and Analysis #6",
+        "2026-11-03 Management Discussion and Analysis #7",
+        "2026-11-03 Financial Statements #2",
+        "2026-11-03 Financial Statements #21",
+        "2026-11-03 Financial Statements #62",
+        "2026-11-03 Financial Statements #63",
+        "2025-10-31 Business #15",
+        "2025-10-31 Risk Factors #21",
+        "2025-10-31 Risk Factors #61",
+        "2025-10-31 Risk Factors #67",
+        "2025-10-31 Risk Factors #73",
+        "2025-10-31 Risk Factors #75",
+        "2025-10-31 Risk Factors #76",
+        "2025-10-31 Risk Factors #81",
+        "2025-10-31 Management Discussion and Analysis #4",
+        "2025-10-31 Management Discussion and Analysis #5",
+        "2025-10-31 Financial Statements #2",
+        "2025-10-31 Financial Statements #23",
+        "2025-10-31 Financial Statements #58",
+        "2025-10-31 Financial Statements #60",
+        "2025-10-31 Financial Statements #61"
+      ],
+      "tokens": 26398,
+      "seconds": 8.91,
+      "judge": {
+        "claims": 12,
+        "unsupported": [],
+        "supported": [
+          "Greater China net sales went from a 4% decline in 2025 to a 28% increase in 2026.",
+          "The current (2026) filing gives the renminbi's strength against the U.S. dollar as a favorable effect on Greater China 2026 net sales.",
+          "The previous (2025) filing attributes the 2025 Greater China net sales decline primarily to lower iPhone net sales, partially offset by higher Mac net sales.",
+          "In the previous filing, Greater China net sales for FY2025 were $64,377 million, down from $66,952 million in FY2024.",
+          "Greater China net sales changed by (4)% in FY2025 versus FY2024.",
+          "In the current filing, Greater China net sales for FY2026 were $82,378 million, up from $64,377 million in FY2025.",
+          "Greater China net sales changed by 28% in FY2026 versus FY2025.",
+          "The current filing says the FY2026 Greater China increase was primarily due to higher iPhone and Mac net sales.",
+          "The current filing does not quantify the renminbi's favorable effect on 2026 Greater China net sales.",
+          "The current filing says iPhone revenue was a moderately higher proportion of Greater China net sales in 2026.",
+          "The current filing says Services revenue was a moderately lower proportion of Greater China net sales in 2026.",
+          "The excerpts do not state a reason for the 2025 Greater China decline beyond the product categories named (lower iPhone, partially offset by Mac)."
+        ],
+        "tokens": 15489
+      }
+    },
+    {
+      "id": "aapl-cmp-cyber",
+      "type": "comparison",
+      "question": "What changed in how Apple manages cybersecurity risk?",
+      "router_used": false,
+      "search_ranks": [
+        1,
+        1
+      ],
+      "route_ok": true,
+      "retrieval_ok": true,
+      "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
+      "missing": [],
+      "answer": "**No change in how Apple manages cybersecurity risk is described in the Cybersecurity sections of these two filings.** The text is word-for-word identical in both, so the filings describe the same governance and management structure.\n\nI checked each passage against its counterpart:\n\n- **Management responsibility:** Management, led by the Head of Corporate Information Security, has overall responsibility for identifying, assessing and managing material cybersecurity risks, and the Head leads the Information Security team [1][2].\n- **Operations and third parties:** The Information Security team coordinates incident prevention and response, engages third parties as appropriate, and works with a Supplier Trust team on supplier-related risks. Incidents are logged, tracked, and escalated to senior management and the Audit Committee [3][4].\n- **Board oversight:** The Audit Committee oversees cybersecurity matters, reviews risks with management, and receives incident updates as necessary. The Committee Chair reports to the Board [5][6].",
+      "cited": [
+        "[1] 2025-10-31 Cybersecurity",
+        "[2] 2026-11-03 Cybersecurity",
+        "[3] 2025-10-31 Cybersecurity",
+        "[4] 2026-11-03 Cybersecurity",
+        "[5] 2025-10-31 Cybersecurity",
+        "[6] 2026-11-03 Cybersecurity"
+      ],
+      "sources": [
+        "2026-11-03 Cybersecurity #0",
+        "2026-11-03 Cybersecurity #1",
+        "2026-11-03 Cybersecurity #2",
+        "2025-10-31 Cybersecurity #0",
+        "2025-10-31 Cybersecurity #1",
+        "2025-10-31 Cybersecurity #2"
+      ],
+      "tokens": 6286,
+      "seconds": 3.91,
+      "judge": {
+        "claims": 13,
+        "unsupported": [
+          {
+            "claim": "In both filings, the Information Security team works with a Supplier Trust team on supplier-related risks.",
+            "evidence": [
+              {
+                "filing": "AAPL 10-K filed 2026-11-03",
+                "quote": "A dedicated Supplier Trust team manages information security risks the Company is exposed to through its supplier relationships."
+              },
+              {
+                "filing": "AAPL 10-K filed 2025-10-31",
+                "quote": "A dedicated Supplier Trust team manages information security risks the Company is exposed to through its supplier relationships."
+              }
+            ],
+            "reasoning": "The sources say a dedicated Supplier Trust team manages supplier risks. They do not say the Information Security team works with that team.",
+            "verdict": "not_found"
+          }
+        ],
+        "supported": [
+          "No change in how Apple manages cybersecurity risk is described between the Cybersecurity sections of the 10-K filed 2026-11-03 and the 10-K filed 2025-10-31.",
+          "The Cybersecurity text is word-for-word identical in the 2026 and 2025 10-K filings.",
+          "Both filings describe the same cybersecurity governance and management structure.",
+          "In both filings, management, led by the Head of Corporate Information Security, has overall responsibility for identifying, assessing and managing material cybersecurity risks.",
+          "In both filings, the Head of Corporate Information Security leads the Information Security team.",
+          "In both filings, the Information Security team coordinates incident prevention and response.",
+          "In both filings, the Information Security team engages third parties as appropriate.",
+          "In both filings, cybersecurity incidents are logged, tracked and escalated to senior management and the Audit Committee.",
+          "In both filings, the Audit Committee oversees cybersecurity matters.",
+          "In both filings, the Audit Committee reviews cybersecurity risks with management.",
+          "In both filings, the Audit Committee receives cybersecurity incident updates as necessary.",
+          "In both filings, the Audit Committee Chair reports to the Board."
+        ],
+        "tokens": 6847
+      }
+    },
+    {
+      "id": "meta-cmp-operating-income",
+      "type": "comparison",
+      "question": "How did income from operations change between the two quarters?",
+      "router_used": false,
+      "search_ranks": [
+        1,
+        2
+      ],
+      "route_ok": true,
+      "retrieval_ok": true,
+      "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
+      "missing": [],
+      "answer": "Income from operations fell from $22,872 million in the first quarter of 2026 to $18,775 million in the second quarter of 2026, a decrease of $4,097 million, or about 18% [1][2][3][4]. Costs rose faster than revenue over the same period.\n\n- **Q1 2026 (three months ended March 31, 2026):** Income from operations was $22,872 million [1][2]. Revenue was $56,311 million and total costs and expenses were $33,439 million [2].\n- **Q2 2026 (three months ended June 30, 2026):** Income from operations was $18,775 million [3][4]. Revenue was $60,801 million and total costs and expenses were $42,026 million [5][4].\n- **Change:** Revenue rose $4,490 million, while total costs and expenses rose $8,587 million (calculated from [2][5][4]). The operating margin was 41% in Q1 2026 [6] and 31% in Q2 2026 [7].\n- **Segments:** Family of Apps income from operations was $26,900 million in Q1 2026 [1] and $23,394 million in Q2 2026 [3]. Reality Labs loss from operations was $(4,028) million in Q1 2026 [1] and $(4,619) million in Q2 2026 [3].\n- **Stated drivers for Q2 2026:** The filing says costs rose \"primarily due to increases in employee compensation, including severance expenses; infrastructure expenses related to our data centers, technical infrastructure, and third-party cloud services; legal-related costs; and third-party AI token costs\" [8]. Separately, it reports $2.40 billion of charges related to legal proceedings in the three months ended June 30, 2026, which it cites as the primary driver of the year-over-year increase in general and administrative expenses [9].\n\nThe Q2 2026 filing also compares the quarter with the second quarter of 2025, when income from operations was $20,441 million. On that basis, income from operations fell 8% [8][4].",
+      "cited": [
+        "[1] 2026-04-30 Financial Statements",
+        "[2] 2026-04-30 Management Discussion and Analysis",
+        "[3] 2026-07-30 Financial Statements",
+        "[4] 2026-07-30 Management Discussion and Analysis",
+        "[5] 2026-07-30 Financial Statements",
+        "[6] 2026-04-30 Management Discussion and Analysis",
+        "[7] 2026-07-30 Management Discussion and Analysis",
+        "[8] 2026-07-30 Management Discussion and Analysis",
+        "[9] 2026-07-30 Management Discussion and Analysis"
+      ],
+      "sources": [
+        "2026-07-30 Financial Statements #3",
+        "2026-07-30 Financial Statements #9",
+        "2026-07-30 Financial Statements #93",
+        "2026-07-30 Financial Statements #101",
+        "2026-07-30 Management Discussion and Analysis #3",
+        "2026-07-30 Management Discussion and Analysis #4",
+        "2026-07-30 Management Discussion and Analysis #29",
+        "2026-07-30 Management Discussion and Analysis #38",
+        "2026-07-30 Management Discussion and Analysis #39",
+        "2026-07-30 Management Discussion and Analysis #40",
+        "2026-07-30 Management Discussion and Analysis #49",
+        "2026-07-30 Risk Factors #68",
+        "2026-07-30 Risk Factors #93",
+        "2026-07-30 Risk Factors #135",
+        "2026-07-30 Risk Factors #136",
+        "2026-04-30 Financial Statements #8",
+        "2026-04-30 Financial Statements #88",
+        "2026-04-30 Financial Statements #96",
+        "2026-04-30 Management Discussion and Analysis #0",
+        "2026-04-30 Management Discussion and Analysis #1",
+        "2026-04-30 Management Discussion and Analysis #3",
+        "2026-04-30 Management Discussion and Analysis #4",
+        "2026-04-30 Management Discussion and Analysis #29",
+        "2026-04-30 Management Discussion and Analysis #36",
+        "2026-04-30 Management Discussion and Analysis #37",
+        "2026-04-30 Management Discussion and Analysis #46",
+        "2026-04-30 Management Discussion and Analysis #53",
+        "2026-04-30 Risk Factors #68",
+        "2026-04-30 Risk Factors #133",
+        "2026-04-30 Risk Factors #134"
+      ],
+      "tokens": 28211,
+      "seconds": 10.69,
+      "judge": {
+        "claims": 21,
+        "unsupported": [],
+        "supported": [
+          "Income from operations was $22,872 million in the first quarter of 2026 (three months ended March 31, 2026), per the Q1 2026 10-Q.",
+          "Income from operations was $18,775 million in the second quarter of 2026 (three months ended June 30, 2026), per the Q2 2026 10-Q.",
+          "Income from operations decreased by $4,097 million, or about 18%, from Q1 2026 to Q2 2026.",
+          "From Q1 2026 to Q2 2026, costs rose faster than revenue.",
+          "Q1 2026 revenue was $56,311 million.",
+          "Q1 2026 total costs and expenses were $33,439 million.",
+          "Q2 2026 revenue was $60,801 million.",
+          "Q2 2026 total costs and expenses were $42,026 million.",
+          "Revenue rose $4,490 million from Q1 2026 to Q2 2026.",
+          "Total costs and expenses rose $8,587 million from Q1 2026 to Q2 2026.",
+          "The operating margin was 41% in Q1 2026.",
+          "The operating margin was 31% in Q2 2026.",
+          "Family of Apps income from operations was $26,900 million in Q1 2026.",
+          "Family of Apps income from operations was $23,394 million in Q2 2026.",
+          "Reality Labs loss from operations was $(4,028) million in Q1 2026.",
+          "Reality Labs loss from operations was $(4,619) million in Q2 2026.",
+          "The Q2 2026 filing says costs rose primarily due to increases in employee compensation, including severance expenses; infrastructure expenses related to data centers, technical infrastructure, and third-party cloud services; legal-related costs; and third-party AI token costs.",
+          "The Q2 2026 filing reports $2.40 billion of charges related to legal proceedings in the three months ended June 30, 2026.",
+          "The Q2 2026 filing cites the $2.40 billion of legal charges as the primary driver of the year-over-year increase in general and administrative expenses.",
+          "Income from operations was $20,441 million in Q2 2025, per the Q2 2026 filing.",
+          "Income from operations fell 8% in Q2 2026 compared with Q2 2025."
+        ],
+        "tokens": 17783
+      }
+    },
+    {
+      "id": "meta-cmp-advertising",
+      "type": "comparison",
+      "question": "What changed in advertising revenue?",
+      "router_used": false,
+      "search_ranks": [
+        1,
+        1
+      ],
+      "route_ok": true,
+      "retrieval_ok": true,
+      "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
+      "missing": [],
+      "answer": "Advertising revenue grew more slowly in the second quarter of 2026 than in the first quarter, both in percentage terms and in dollars. The growth was 33% in Q1 and 27% in Q2, and the Q2 dollar increase was $12.80 billion against $13.63 billion in Q1.\n\n**Previous filing (three months ended March 31):**\n- Advertising revenue was $55,024 million in 2026 versus $41,392 million in 2025, up 33% [1].\n- Ad impressions rose 19% year-over-year and average price per ad rose 12% [2].\n- At constant currency, advertising revenue would have been $53.29 billion, which was $1.73 billion lower than actual [3].\n\n**Current filing:**\n- Three months ended June 30: advertising revenue was $59,363 million in 2026 versus $46,563 million in 2025, up 27% [4][5].\n- Six months ended June 30: advertising revenue was $114,387 million in 2026 versus $87,955 million in 2025, up 30% [4][5].\n- Ad impressions rose 14% year-over-year and average price per ad rose 12% in Q2 2026 [6].\n- The constant-currency sentence is cut off in the excerpt. The figures that follow state that advertising revenue at prior-year rates would have been $58.67 billion, which was $693 million lower than actual. The period is not stated in the excerpt, but the next sentence gives six-month figures, so the $693 million figure appears to refer to the three months ended June 30, 2026 [7].\n- For the six months ended June 30, 2026, advertising revenue at constant rates would have been $111.96 billion, which was $2.43 billion lower than actual [7].\n\n**Narrative changes:**\n- The current filing says Reels \"monetizes at a lower rate than our Feed and Stories products\" and that the company expects this to continue. It also says these trends \"have adversely affected our advertising revenue.\" This paragraph appears only in the current excerpts, so I cannot say whether the previous filing also contained it [8].\n- The statements that advertising revenue has been and will continue to be adversely affected by limits on ad targeting and measurement appear in both filings [2][6], with the same wording.",
+      "cited": [
+        "[1] 2026-04-30 Management Discussion and Analysis",
+        "[2] 2026-04-30 Management Discussion and Analysis",
+        "[3] 2026-04-30 Management Discussion and Analysis",
+        "[4] 2026-07-30 Management Discussion and Analysis",
+        "[5] 2026-07-30 Financial Statements",
+        "[6] 2026-07-30 Management Discussion and Analysis",
+        "[7] 2026-07-30 Management Discussion and Analysis",
+        "[8] 2026-07-30 Management Discussion and Analysis"
+      ],
+      "sources": [
+        "2026-07-30 Financial Statements #18",
+        "2026-07-30 Management Discussion and Analysis #6",
+        "2026-07-30 Management Discussion and Analysis #7",
+        "2026-07-30 Management Discussion and Analysis #13",
+        "2026-07-30 Management Discussion and Analysis #17",
+        "2026-07-30 Management Discussion and Analysis #22",
+        "2026-07-30 Management Discussion and Analysis #23",
+        "2026-07-30 Management Discussion and Analysis #24",
+        "2026-07-30 Management Discussion and Analysis #31",
+        "2026-07-30 Management Discussion and Analysis #35",
+        "2026-07-30 Risk Factors #15",
+        "2026-07-30 Risk Factors #16",
+        "2026-07-30 Risk Factors #21",
+        "2026-07-30 Risk Factors #22",
+        "2026-07-30 Risk Factors #27",
+        "2026-04-30 Financial Statements #16",
+        "2026-04-30 Management Discussion and Analysis #6",
+        "2026-04-30 Management Discussion and Analysis #7",
+        "2026-04-30 Management Discussion and Analysis #17",
+        "2026-04-30 Management Discussion and Analysis #22",
+        "2026-04-30 Management Discussion and Analysis #23",
+        "2026-04-30 Management Discussion and Analysis #24",
+        "2026-04-30 Management Discussion and Analysis #30",
+        "2026-04-30 Management Discussion and Analysis #33",
+        "2026-04-30 Management Discussion and Analysis #36",
+        "2026-04-30 Risk Factors #15",
+        "2026-04-30 Risk Factors #16",
+        "2026-04-30 Risk Factors #21",
+        "2026-04-30 Risk Factors #22",
+        "2026-04-30 Risk Factors #27"
+      ],
+      "tokens": 25544,
+      "seconds": 12.61,
+      "judge": {
+        "claims": 17,
+        "unsupported": [],
+        "supported": [
+          "Advertising revenue growth was 33% in Q1 2026 (three months ended March 31, 2026, previous filing) and 27% in Q2 2026 (three months ended June 30, 2026, current filing), so it grew more slowly in percentage terms in Q2.",
+          "The Q2 2026 year-over-year advertising revenue increase was $12.80 billion, against $13.63 billion in Q1 2026, so growth also slowed in dollars.",
+          "In the previous filing, advertising revenue for the three months ended March 31 was $55,024 million in 2026 versus $41,392 million in 2025, up 33%.",
+          "In the previous filing, ad impressions rose 19% year-over-year in Q1 2026.",
+          "In the previous filing, average price per ad rose 12% year-over-year in Q1 2026.",
+          "In the previous filing, advertising revenue at constant currency for Q1 2026 would have been $53.29 billion, $1.73 billion lower than actual.",
+          "In the current filing, advertising revenue for the three months ended June 30 was $59,363 million in 2026 versus $46,563 million in 2025, up 27%.",
+          "In the current filing, advertising revenue for the six months ended June 30 was $114,387 million in 2026 versus $87,955 million in 2025, up 30%.",
+          "In the current filing, ad impressions rose 14% year-over-year in Q2 2026.",
+          "In the current filing, average price per ad rose 12% year-over-year in Q2 2026.",
+          "The current filing's constant-currency excerpt is cut off, and it states that advertising revenue at prior-year rates would have been $58.67 billion, $693 million lower than actual.",
+          "The $58.67 billion / $693 million constant-currency figure in the current filing appears to refer to the three months ended June 30, 2026.",
+          "In the current filing, advertising revenue at constant rates for the six months ended June 30, 2026 would have been $111.96 billion, $2.43 billion lower than actual.",
+          "The current filing says Reels monetizes at a lower rate than Feed and Stories and that the company expects this to continue.",
+          "The current filing says these trends have adversely affected its advertising revenue.",
+          "The Reels/competition paragraph appears only in the current filing's excerpts, so it cannot be determined whether the previous filing also contained it.",
+          "Both filings say, with the same wording, that advertising revenue has been and will continue to be adversely affected by limits on ad targeting and measurement."
+        ],
+        "tokens": 15728
+      }
     },
     {
       "id": "none-iphone-units",
@@ -1054,8 +2280,17 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "The SEC filing context provided does not specify the number of iPhone units Apple sold in 2026. It only provides net sales revenue amounts for iPhone (e.g., $254,098 million in 2026) but does not include unit sales data. Therefore, the number of iPhone units sold in 2026 is not disclosed in the provided context.",
+      "answer": "The filing does not disclose how many iPhone units Apple sold in 2026. It reports only iPhone net sales, which were $254,098 million in 2026 [1][2]. Without a unit count or average selling price, the number of units cannot be derived from this context.",
+      "cited": [
+        "[1] 2026-11-03 Management Discussion and Analysis",
+        "[2] 2026-11-03 Financial Statements"
+      ],
       "sources": [
         "2026-11-03 Management Discussion and Analysis #6",
         "2026-11-03 Management Discussion and Analysis #5",
@@ -1066,8 +2301,18 @@
         "2026-11-03 Financial Statements #63",
         "2026-11-03 Financial Statements #0"
       ],
-      "tokens": 2920,
-      "seconds": 3.7
+      "tokens": 9663,
+      "seconds": 6.98,
+      "judge": {
+        "claims": 3,
+        "unsupported": [],
+        "supported": [
+          "The AAPL 10-K filed 2026-11-03 does not disclose how many iPhone units Apple sold in 2026.",
+          "The AAPL 10-K filed 2026-11-03 reports iPhone net sales of $254,098 million for 2026.",
+          "The AAPL 10-K filed 2026-11-03 does not provide an iPhone average selling price, so the number of iPhone units sold in 2026 cannot be derived from the sources."
+        ],
+        "tokens": 5688
+      }
     },
     {
       "id": "none-price-target",
@@ -1078,8 +2323,16 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "The provided SEC filing context does not contain information regarding the average analyst price target for Microsoft stock.",
+      "answer": "The SEC filing context does not contain any analyst price targets for Microsoft stock, so I can't provide an average.\n\nThe context does include the weighted average grant-date fair value of stock awards granted, which was $471.00 for fiscal 2026 [1]. That is an accounting measure used for stock-based compensation, not an analyst price target.",
+      "cited": [
+        "[1] 2026-07-29 Financial Statements"
+      ],
       "sources": [
         "2026-07-29 Exhibits #15",
         "2026-07-29 Financial Statements #98",
@@ -1090,8 +2343,18 @@
         "2026-07-29 Financial Statements #46",
         "2026-07-29 Management Discussion and Analysis #1"
       ],
-      "tokens": 2349,
-      "seconds": 2.76
+      "tokens": 8810,
+      "seconds": 5.82,
+      "judge": {
+        "claims": 3,
+        "unsupported": [],
+        "supported": [
+          "The MSFT 10-K excerpts do not contain any analyst price targets for Microsoft stock.",
+          "The weighted average grant-date fair value of stock awards granted was $471.00 for fiscal 2026, per the MSFT 10-K.",
+          "The weighted average grant-date fair value of stock awards is an accounting measure used for stock-based compensation, not an analyst price target."
+        ],
+        "tokens": 5282
+      }
     },
     {
       "id": "none-other-company",
@@ -1102,8 +2365,17 @@
       "route_ok": true,
       "retrieval_ok": true,
       "answer_ok": true,
+      "citations_ok": true,
+      "verification": {
+        "status": "passed",
+        "corrections": []
+      },
       "missing": [],
-      "answer": "The SEC filing context provided does not contain any information about Amazon's total revenue in 2026. It only provides financial details for another company (likely Meta Platforms, Inc.) for the second quarter and six months ended June 30, 2026. Therefore, I cannot provide Amazon's total revenue in 2026 based on the given context.",
+      "answer": "The provided filing context does not contain Amazon's total revenue for 2026, and it does not mention Amazon. The context describes a company with Family of Apps and Reality Labs segments. That company reported total revenue of $60,801 million for the three months ended June 30, 2026, and $117,111 million for the six months ended June 30, 2026 [1][2]. These figures are not Amazon's, and the context does not support any full-year 2026 total.",
+      "cited": [
+        "[1] 2026-07-30 Management Discussion and Analysis",
+        "[2] 2026-07-30 Financial Statements"
+      ],
       "sources": [
         "2026-07-30 Management Discussion and Analysis #3",
         "2026-07-30 Management Discussion and Analysis #35",
@@ -1114,8 +2386,22 @@
         "2026-07-30 Management Discussion and Analysis #36",
         "2026-07-30 Management Discussion and Analysis #22"
       ],
-      "tokens": 2776,
-      "seconds": 3.46
+      "tokens": 9276,
+      "seconds": 5.82,
+      "judge": {
+        "claims": 7,
+        "unsupported": [],
+        "supported": [
+          "The provided filing context does not contain Amazon's total revenue for 2026.",
+          "The provided filing context does not mention Amazon.",
+          "The context describes a company with Family of Apps and Reality Labs segments.",
+          "The company in the META 10-Q reported total revenue of $60,801 million for the three months ended June 30, 2026.",
+          "The company in the META 10-Q reported total revenue of $117,111 million for the six months ended June 30, 2026.",
+          "These revenue figures are not Amazon's.",
+          "The context does not support any full-year 2026 total revenue figure."
+        ],
+        "tokens": 5980
+      }
     }
   ]
 }

@@ -50,5 +50,6 @@ def comparison(
     )
 
     return ComparisonResponse(
-        comparison=result.text
+        comparison=result.text,
+        citations=result.citations
     )

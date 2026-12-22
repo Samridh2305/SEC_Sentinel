@@ -1,26 +1,12 @@
-from openai import OpenAI, OpenAIError
-
 from agents.state import AgentState
-from common.config import settings
-from common.logger import logger
-from exceptions.custom_exceptions import ServiceException
+from generation.llm import build_chat_model, generate_structured
 from schema.schema import RouteDecision
 
-client=OpenAI(api_key=settings.OPENAI_API_KEY)
+# Picking one of two routes needs little thinking.
+router_llm = build_chat_model(effort="low", max_tokens=2000)
 
-def router_node(
-        state:AgentState
-):
-    # Supplying an exact comparison date is an explicit comparison request.
-    if state.get("comparison_filing_date"):
-        return {"route": "COMPARISON"}
-
-    query=state["query"]
-    try:
-        response=client.responses.parse(
-            model="gpt-4.1-mini",
-            instructions="""
-        You are the routing component of SEC Sentinel.
+ROUTER_PROMPT = """
+You are the routing component of SEC Sentinel.
 
 Classify the user's question into exactly one category.
 
@@ -30,24 +16,21 @@ The user wants information from a single filing.
 COMPARISON:
 The user wants to compare a current filing with a previous filing,
 or asks what changed, was added, removed, or modified.
+"""
 
-Return ONLY one of:
 
-ANSWER
-COMPARISON
-""",
-            input=query,
-            text_format=RouteDecision
-        )
-    except OpenAIError as exc:
-        logger.exception("Could not route user question")
-        raise ServiceException("The AI service is temporarily unavailable.") from exc
+def router_node(
+        state:AgentState
+):
+    # Supplying an exact comparison date is an explicit comparison request.
+    if state.get("comparison_filing_date"):
+        return {"route": "COMPARISON"}
 
-    route = response.output_parsed.route
+    decision = generate_structured(
+        router_llm, RouteDecision, ROUTER_PROMPT, state["query"]
+    )
 
-    return{
-        "route": route
-    }
+    return {"route": decision.route}
 
 def answer_node(
         state:AgentState,
@@ -62,7 +45,9 @@ def answer_node(
     )
 
     return {
-        "answer": result.text
+        "answer": result.text,
+        "citations": result.citations,
+        "sources": result.sources
     }
 
 def comparison_node(
@@ -80,5 +65,26 @@ def comparison_node(
     )
 
     return {
-        "answer": result.text
+        "answer": result.text,
+        "citations": result.citations,
+        "sources": result.previous_sources + result.current_sources
+    }
+
+
+def citation_check_node(
+    state: AgentState,
+    citation_checker
+):
+    answer, citations, verification = citation_checker.check(
+        query=state["query"],
+        answer=state["answer"],
+        citations=state["citations"],
+        sources=state["sources"],
+        section=state["section"] if state["route"] == "COMPARISON" else None
+    )
+
+    return {
+        "answer": answer,
+        "citations": citations,
+        "verification": verification
     }

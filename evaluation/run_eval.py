@@ -4,6 +4,8 @@
     python -m evaluation.run_eval --retrieval-only   search only, free
     python -m evaluation.run_eval --only meta        ids containing "meta"
     python -m evaluation.run_eval --no-reranker      switch the reranker off
+    python -m evaluation.run_eval --no-checker       skip the citation checker
+    python -m evaluation.run_eval --no-judge         skip the claim check
     python -m evaluation.run_eval --save-baseline    store result as baseline
 
 Every full run is compared with evaluation/results/baseline.json. The exit
@@ -17,8 +19,9 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from openai.resources.responses import Responses
+from langchain_core.callbacks import get_usage_metadata_callback
 
+from agents.citation_checker import CitationChecker
 from agents.graph import build_graph
 from db.database import SessionLocal
 from db.repositories.filing_chunk_repository import FilingChunkRepository
@@ -28,7 +31,14 @@ from evaluation.graders import (
     first_evidence_rank,
     missing_facts,
 )
+from evaluation.judge import (
+    FaithfulnessJudge,
+    describe_error,
+    format_sources,
+    total_tokens,
+)
 from generation.answer_generator import AnswerGenerator
+from generation.citations import strip_citations
 from generation.comparison_generator import ComparisonGenerator
 from retrieval.reranker import get_reranker
 from retrieval.vector_retriever import VectorRetriever
@@ -57,23 +67,6 @@ class Recorder:
             return self.result
 
         setattr(self, method, recorded)
-
-
-class TokenCounter:
-    """Counts tokens of every OpenAI Responses call made by the app."""
-
-    def __init__(self):
-        self.total = 0
-        for name in ("create", "parse"):
-            setattr(Responses, name, self._counted(getattr(Responses, name)))
-
-    def _counted(self, original):
-        def call(*args, **kwargs):
-            response = original(*args, **kwargs)
-            if response.usage:
-                self.total += response.usage.total_tokens
-            return response
-        return call
 
 
 def evidence_targets(case: dict) -> list[tuple[str, list[str]]]:
@@ -128,25 +121,30 @@ def search_ranks(case: dict, retriever) -> list[int | None]:
     return ranks
 
 
-def run_case(case, answer_service, comparison_service, tokens) -> dict:
+def run_case(case, answer_service, comparison_service, checker) -> tuple[dict, list]:
+    """Returns the graded result and the chunks the answer was based on."""
     answers = Recorder(answer_service, "answer")
     comparisons = Recorder(comparison_service, "compare")
     graph = build_graph(
-        answer_service=answers, comparison_service=comparisons
+        answer_service=answers, comparison_service=comparisons,
+        citation_checker=checker,
     )
 
-    tokens_before = tokens.total
     started = time.perf_counter()
-    state = graph.invoke({
-        "ticker": case["ticker"],
-        "form_type": case["form_type"],
-        "filing_date": case["filing_date"],
-        "comparison_filing_date": case.get("comparison_filing_date"),
-        "section": case.get("section"),
-        "query": case["question"],
-        "route": None,
-        "answer": None,
-    })
+    with get_usage_metadata_callback() as usage:
+        state = graph.invoke({
+            "ticker": case["ticker"],
+            "form_type": case["form_type"],
+            "filing_date": case["filing_date"],
+            "comparison_filing_date": case.get("comparison_filing_date"),
+            "section": case.get("section"),
+            "query": case["question"],
+            "route": None,
+            "answer": None,
+            "citations": None,
+            "sources": None,
+            "verification": None,
+        })
     seconds = time.perf_counter() - started
 
     if comparisons.result:
@@ -160,9 +158,11 @@ def run_case(case, answer_service, comparison_service, tokens) -> dict:
     expected_route = (
         "COMPARISON" if case["type"] == "comparison" else "ANSWER"
     )
-    missing = missing_facts(state["answer"], case["expected"])
+    # Markers such as [2] are not part of the facts.
+    answer = strip_citations(state["answer"])
+    missing = missing_facts(answer, case["expected"])
     if case["type"] == "unanswerable":
-        answer_ok = declined_to_answer(state["answer"])
+        answer_ok = declined_to_answer(answer)
     else:
         answer_ok = not missing
 
@@ -179,14 +179,50 @@ def run_case(case, answer_service, comparison_service, tokens) -> dict:
         "route_ok": state["route"] == expected_route,
         "retrieval_ok": retrieval_ok,
         "answer_ok": answer_ok,
+        # Can a reader find every expected fact in the cited passages?
+        "citations_ok": not missing_facts(
+            "\n".join(c.text for c in state["citations"]), case["expected"]
+        ),
+        "verification": (
+            state["verification"].model_dump()
+            if state["verification"] else None
+        ),
         "missing": missing,
         "answer": state["answer"],
+        "cited": [
+            f"[{c.number}] {c.filing_date} {c.section}"
+            for c in state["citations"]
+        ],
         "sources": [
             f"{c.filing_date} {c.section} #{c.chunk_index}" for c in sources
         ],
-        "tokens": tokens.total - tokens_before,
+        "tokens": total_tokens(usage),
         "seconds": round(seconds, 2),
-    }
+    }, sources
+
+
+def add_judgements(results: list[dict], sources: dict[str, str]) -> None:
+    """Check every claim of every answer against its sources."""
+    answered = [r for r in results if r["id"] in sources]
+    print(f"\nJudging {len(answered)} answers...", flush=True)
+    judgements = FaithfulnessJudge().judge_all([
+        (r["question"], strip_citations(r["answer"]), sources[r["id"]])
+        for r in answered
+    ])
+    for result, judgement in zip(answered, judgements):
+        result["judge"] = judgement
+        if "error" in judgement:
+            print(f"{result['id']:22} judge failed: {judgement['error']}")
+        for claim in judgement.get("unsupported", []):
+            print(f"{result['id']:22} {claim['verdict']}: {claim['claim']}")
+
+
+def failed_calls(results: list[dict]) -> list[str]:
+    """Ids whose score reflects an outage rather than the app's quality."""
+    return [
+        r["id"] for r in results
+        if "error" in r or "error" in r.get("judge", {})
+    ]
 
 
 def summarize(results: list[dict]) -> dict:
@@ -212,15 +248,39 @@ def summarize(results: list[dict]) -> dict:
             "router": score("route_ok", routed),
             "retrieval": score("retrieval_ok", with_evidence),
             "answers": score("answer_ok", results),
+            "citations": score("citations_ok", with_evidence),
             "avg_tokens": round(
                 statistics.mean(r.get("tokens", 0) for r in results)
             ),
-            "median_seconds": statistics.median(timed),
+            "median_seconds": statistics.median(timed) if timed else None,
         }
+        checks = [r["verification"] for r in results if r.get("verification")]
+        if checks:
+            summary["checker_corrected_answers"] = (
+                f"{sum(c['status'] == 'corrected' for c in checks)}"
+                f"/{len(checks)}"
+            )
+            summary["checker_failures"] = sum(
+                c["status"] == "unchecked" for c in checks
+            )
         for kind in ("answer", "comparison", "unanswerable"):
             rows = [r for r in results if r["type"] == kind]
             if rows:
                 summary[f"answers_{kind}"] = score("answer_ok", rows)
+
+    judged = [r["judge"] for r in results if "claims" in r.get("judge", {})]
+    if judged:
+        claims = sum(j["claims"] for j in judged)
+        unsupported = sum(len(j["unsupported"]) for j in judged)
+        summary |= {
+            "faithfulness":
+                f"{(claims - unsupported) / max(claims, 1):.1%}",
+            "claims_supported": f"{claims - unsupported}/{claims}",
+            "fully_supported_answers":
+                f"{sum(not j['unsupported'] for j in judged)}/{len(judged)}",
+            "judge_failures": sum("error" in r.get("judge", {}) for r in results),
+            "judge_tokens": sum(j["tokens"] for j in judged),
+        }
     return summary
 
 
@@ -231,6 +291,7 @@ def print_case(result: dict) -> None:
     print(
         f"{result['id']:22} route={mark('route_ok'):4} "
         f"retrieval={mark('retrieval_ok'):4} answer={mark('answer_ok'):4} "
+        f"cited={mark('citations_ok'):4} "
         f"rank={result['search_ranks']}",
         flush=True,
     )
@@ -280,10 +341,14 @@ def main() -> int:
     parser.add_argument("--only", help="run only ids containing this text")
     parser.add_argument("--retrieval-only", action="store_true")
     parser.add_argument("--no-reranker", action="store_true")
+    parser.add_argument("--no-checker", action="store_true")
+    parser.add_argument("--no-judge", action="store_true")
     parser.add_argument("--save-baseline", action="store_true")
     args = parser.parse_args()
 
-    if args.save_baseline and (args.only or args.retrieval_only):
+    if args.save_baseline and (
+        args.only or args.retrieval_only or args.no_judge
+    ):
         parser.error("a baseline needs a full run")
 
     cases = json.loads(GOLDEN_SET.read_text())
@@ -314,9 +379,11 @@ def main() -> int:
             comparison_generator=ComparisonGenerator(),
             retriever=retriever,
         )
-        tokens = TokenCounter()
+
+        checker = None if args.no_checker else CitationChecker()
 
         results = []
+        judge_sources = {}
         for case in cases:
             result = {
                 "id": case["id"],
@@ -327,19 +394,24 @@ def main() -> int:
             }
             if not args.retrieval_only:
                 try:
-                    result |= run_case(
-                        case, answer_service, comparison_service, tokens
+                    graded, sources = run_case(
+                        case, answer_service, comparison_service, checker
                     )
+                    result |= graded
+                    judge_sources[case["id"]] = format_sources(sources)
                 except Exception as exc:  # one failure must not end the run
                     result |= {
                         "route_ok": False,
                         "retrieval_ok": False,
                         "answer_ok": False,
-                        "error": f"{type(exc).__name__}: "
-                                 f"{getattr(exc, 'detail', exc)}",
+                        "error": describe_error(exc),
                     }
             print_case(result)
             results.append(result)
+
+        # Afterwards, so judging does not affect the app's measured speed.
+        if judge_sources and not args.no_judge:
+            add_judgements(results, judge_sources)
     finally:
         session.close()
 
@@ -360,6 +432,10 @@ def main() -> int:
     (RESULTS_DIR / "latest.json").write_text(payload)
 
     if args.save_baseline:
+        failed = failed_calls(results)
+        if failed:
+            print(f"\nBaseline not saved, calls failed for: {failed}")
+            return 2
         BASELINE.write_text(payload)
         print(f"\nSaved baseline: {BASELINE}")
         return 0

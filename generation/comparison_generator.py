@@ -1,13 +1,16 @@
-from openai import OpenAI, OpenAIError
-
-from common.config import settings
-from common.logger import logger
 from db.models.filing_chunk import FilingChunk
-from exceptions.custom_exceptions import ServiceException
+from generation.citations import (
+    CITATION_RULES,
+    format_sources,
+    resolve_citations
+)
+from generation.llm import APP_MODEL, build_chat_model, generate_text
 from models.comparision import Comparison
 from prompts.comparision_prompt import (
     COMPARISON_SYSTEM_PROMPT,
-    COMPARISON_PROMPT
+    COMPARISON_PROMPT,
+    EXCERPTS_COVERAGE,
+    FULL_SECTION_COVERAGE
 )
 
 
@@ -15,14 +18,10 @@ class ComparisonGenerator:
 
     def __init__(
         self,
-        model: str = "gpt-4.1-mini"
+        model: str = APP_MODEL
     ):
 
-        self.client = OpenAI(
-            api_key=settings.OPENAI_API_KEY
-        )
-
-        self.model = model
+        self.llm = build_chat_model(model)
 
 
     def generate_comparison(
@@ -33,52 +32,39 @@ class ComparisonGenerator:
         current_chunks: list[FilingChunk],
     ) -> Comparison:
 
-        previous_context = "\n\n".join(
-            [
-                (
-                    f"Section: {chunk.section}\n"
-                    f"Chunk: {chunk.chunk_index}\n"
-                    f"Text: {chunk.text}"
-                )
-                for chunk in previous_chunks
-            ]
-        )
-
-        current_context = "\n\n".join(
-            [
-                (
-                    f"Section: {chunk.section}\n"
-                    f"Chunk: {chunk.chunk_index}\n"
-                    f"Text: {chunk.text}"
-                )
-                for chunk in current_chunks
-            ]
+        coverage = (
+            FULL_SECTION_COVERAGE.format(section=section)
+            if section else EXCERPTS_COVERAGE
         )
 
         user_prompt = COMPARISON_PROMPT.format(
-            section=section or (
-                "Not specified. The excerpts below were selected from "
-                "across each filing as the most relevant to the question."
+            coverage=coverage,
+            previous_filing=self._describe(previous_chunks[0]),
+            previous_context=format_sources(previous_chunks),
+            current_filing=self._describe(current_chunks[0]),
+            # Ids continue, so each id means one passage across both filings.
+            current_context=format_sources(
+                current_chunks, first_id=len(previous_chunks) + 1
             ),
-            previous_context=previous_context,
-            current_context=current_context,
             query=query
         )
 
-
-        try:
-            response = self.client.responses.create(
-                model=self.model,
-                instructions=COMPARISON_SYSTEM_PROMPT,
-                input=user_prompt
-            )
-        except OpenAIError as exc:
-            logger.exception("Could not generate filing comparison")
-            raise ServiceException("The AI service is temporarily unavailable.") from exc
-
-        return Comparison(
-            text=response.output_text,
-            previous_sources=previous_chunks,
-            current_sources=current_chunks
+        text, citations = resolve_citations(
+            generate_text(
+                self.llm,
+                COMPARISON_SYSTEM_PROMPT + CITATION_RULES,
+                user_prompt
+            ),
+            previous_chunks + current_chunks
         )
 
+        return Comparison(
+            text=text,
+            previous_sources=previous_chunks,
+            current_sources=current_chunks,
+            citations=citations
+        )
+
+    @staticmethod
+    def _describe(chunk: FilingChunk) -> str:
+        return f"{chunk.ticker} {chunk.form_type} filed {chunk.filing_date}"

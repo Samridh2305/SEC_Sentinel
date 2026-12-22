@@ -11,7 +11,7 @@ class Settings:
     # Project root (SEC_Sentinel/)
     PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-    OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+    ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
 
     CORS_ALLOW_ORIGINS: List[str] = ["*"]
     CORS_ALLOW_METHODS: List[str] = ["*"]

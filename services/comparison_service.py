@@ -72,10 +72,6 @@ class ComparisonService:
                 section=section,
                 query=query,
             )
-            if not previous_chunks:
-                raise NotFoundException(
-                    "The selected comparison filing was not found."
-                )
         else:
             previous_filing = self.repository.get_previous_filing(
                 ticker=ticker,
@@ -90,6 +86,13 @@ class ComparisonService:
                 filing_date=str(previous_filing["filing_date"]),
                 section=section,
                 query=query,
+            )
+
+        # Also covers a section that only the current filing has.
+        if not previous_chunks:
+            raise NotFoundException(
+                "The previous filing, or the selected section in it, "
+                "was not found."
             )
 
         current_chunks = self._load_chunks(

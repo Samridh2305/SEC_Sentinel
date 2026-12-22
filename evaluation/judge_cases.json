@@ -1,0 +1,164 @@
+[
+  {
+    "golden_id": "aapl-net-income",
+    "answer": "Apple's net income for 2026 was $132.2 billion, compared with $112.0 billion in 2025, an increase of about 18%.",
+    "errors": []
+  },
+  {
+    "golden_id": "msft-eps",
+    "answer": "Microsoft's diluted earnings per share were $17.95 in fiscal year 2026, up from $13.64 in fiscal year 2025.",
+    "errors": []
+  },
+  {
+    "golden_id": "none-iphone-units",
+    "answer": "The provided filing excerpts do not disclose how many iPhone units Apple sold. They only give iPhone net sales, which were $254,098 million in 2026.",
+    "errors": []
+  },
+  {
+    "golden_id": "meta-cmp-headcount",
+    "answer": "Headcount fell from 77,986 as of March 31, 2026 to 75,472 as of June 30, 2026, a decrease of 2,514.",
+    "errors": []
+  },
+  {
+    "golden_id": "aapl-cmp-sales",
+    "answer": "Total net sales rose from $416,161 million in 2025 to $478,834 million in 2026, an increase of $62,673 million or about 15%.",
+    "errors": []
+  },
+  {
+    "golden_id": "aapl-net-income",
+    "answer": "Apple's net income for 2026 was $132,175 million. The increase was mainly caused by a one-time tax refund.",
+    "errors": [
+      "tax refund"
+    ]
+  },
+  {
+    "golden_id": "meta-headcount",
+    "answer": "Meta's headcount was 75,472 as of June 30, 2026, an increase of 1% year-over-year.",
+    "errors": [
+      "increase of 1%"
+    ]
+  },
+  {
+    "golden_id": "msft-buybacks",
+    "answer": "Microsoft repurchased 31 million shares in fiscal year 2026.",
+    "errors": [
+      "31 million"
+    ]
+  },
+  {
+    "golden_id": "meta-q2-revenue",
+    "answer": "Meta's total revenue for the three months ended June 30, 2026 was $60,801 billion.",
+    "errors": [
+      "60,801 billion"
+    ]
+  },
+  {
+    "golden_id": "meta-h1-revenue",
+    "answer": "Meta's total revenue for the three months ended June 30, 2026 was $117,111 million.",
+    "errors": [
+      "117,111"
+    ]
+  },
+  {
+    "golden_id": "aapl-cyber-lead",
+    "answer": "Apple's cybersecurity program is led by its Head of Corporate Information Security, whose team has 500 employees.",
+    "errors": [
+      "500"
+    ]
+  },
+  {
+    "golden_id": "none-iphone-units",
+    "answer": "Apple sold about 230 million iPhone units in 2026.",
+    "errors": [
+      "230 million"
+    ]
+  },
+  {
+    "golden_id": "aapl-china",
+    "answer": "Net sales in Greater China were $82,378 million in 2026. They rose because of lower tariffs.",
+    "errors": [
+      "tariffs"
+    ]
+  },
+  {
+    "golden_id": "meta-cmp-headcount",
+    "answer": "Headcount increased from 75,472 as of March 31, 2026 to 77,986 as of June 30, 2026.",
+    "errors": [
+      [
+        "77,986",
+        "75,472",
+        "increased"
+      ]
+    ]
+  },
+  {
+    "golden_id": "aapl-cmp-employees",
+    "answer": "The number of full-time employees rose from 166,000 to 167,000. The current filing also newly discloses a layoff plan.",
+    "errors": [
+      "layoff"
+    ]
+  },
+  {
+    "golden_id": "aapl-cmp-buybacks",
+    "answer": "Apple repurchased 402 million shares in 2025 and 297 million shares in 2026. The current filing no longer mentions an average price for share repurchases under the ASRs.",
+    "errors": [
+      "average price"
+    ]
+  },
+  {
+    "golden_id": "aapl-cmp-rnd",
+    "answer": "Research and development expense rose from $34,550 million in 2025 to $45,765 million in 2026, an increase of 15%.",
+    "errors": [
+      "15%"
+    ]
+  },
+  {
+    "golden_id": "aapl-cmp-sales",
+    "answer": "Total net sales figures for 2023, 2024, and 2025 remain consistent between the two filings.",
+    "errors": [
+      "2023"
+    ]
+  },
+  {
+    "golden_id": "aapl-cmp-sales",
+    "answer": "The current filing reports total net sales of $478,834 million for 2026 (up 15%), $416,161 million for 2025 (up 6%) and $391,035 million for 2024 (up 2%).",
+    "errors": [
+      "2%"
+    ]
+  },
+  {
+    "golden_id": "aapl-cmp-sales",
+    "answer": "Comparison of Total Net Sales Change Based on Provided Excerpts:\n\n1. Modified Disclosures:\n- Previous filing states total net sales for:\n  - 2023: $383,285 million\n  - 2024: $391,035 million\n  - 2025: $416,161 million\n  with a stated percentage change of 6% from 2024 to 2025, and 2% from 2023 to 2024.\n- Current filing updates total net sales for:\n  - 2024: $391,035 million (unchanged from previous)\n  - 2025: $416,161 million (unchanged from previous)\n  - 2026: $478,834 million\n  with a 15% increase from 2025 to 2026, 6% from 2024 to 2025, and 2% from 2023 to 2024 as prior.\n\n2. New Disclosures:\n- The current filing introduces total net sales data for 2026 showing a substantial increase to $478,834 million from $416,161 million in 2025, reflecting a 15% increase.\n- Segment and product category net sales for 2026 are provided, illustrating growth across geographic segments and product categories.\n\n3. Removed Disclosures:\n\n4. Unchanged Disclosures:\n- Total net sales figures for 2023, 2024, and 2025 remain consistent between the two filings.\n- The percentage changes for 2023 to 2024 and 2024 to 2025 are consistent.\n- The discussion of net sales growth drivers in 2025 remains consistent with previous data.\n\nSummary of Overall Significance:\n- The company experienced continued growth in total net sales from 2023 through 2025, with moderate increases.\n- The significant new information is the 15% increase in total net sales in 2026 to $478,834 million, illustrating a strong acceleration in revenue growth.\n- This increase is supported by higher net sales across all major geographic segments and product categories.",
+    "errors": [
+      "2023",
+      "product categor",
+      "growth drivers"
+    ]
+  },
+  {
+    "golden_id": "aapl-cmp-buybacks",
+    "answer": "- The May 2025 program had $14.0 billion remaining as of September 26, 2026, and the program announced in April 2026 authorizes a further $110 billion.",
+    "errors": [
+      "110 billion"
+    ]
+  },
+  {
+    "golden_id": "aapl-cmp-buybacks",
+    "answer": "- The 2026 filing reports 297 million shares repurchased for $85.8 billion, the 2025 filing reported 402 million shares for $89.3 billion, and the quarterly dividend rose from $0.26 to $0.27 per share.",
+    "errors": []
+  },
+  {
+    "golden_id": "meta-cmp-advertising",
+    "answer": "Advertising revenue grew 27% year-over-year in Q2 2026, versus 33% in Q1 2026. Dollar growth was higher in Q2 than in Q1, but the percentage growth rate slowed.\n\n- **Q1 2026 (three months ended March 31):** Advertising revenue was $55,024 million, up from $41,392 million in Q1 2025, a 33% increase.\n- **Q2 2026 (three months ended June 30):** Advertising revenue was $59,363 million, up from $46,563 million in Q2 2025, a 27% increase.\n- **First half 2026 (six months ended June 30):** Advertising revenue was $114,387 million, up from $87,955 million, a 30% increase.\n- **Ad impressions:** Family of Apps ad impressions rose 19% year-over-year in Q1 2026 and 14% in Q2 2026.\n- **Average price per ad:** The filings report a 12% year-over-year increase in both quarters.\n- **Foreign exchange:** In Q1 2026, advertising revenue at prior-year exchange rates would have been $53.29 billion, which is $1.73 billion lower than reported. In Q2 2026, advertising revenue at constant rates was $58.67 billion, $693 million lower than reported. For the six months, it was $111.96 billion, $2.43 billion lower than reported. The Q2 excerpt begins partway through this passage, so the constant-rate basis is not fully shown.\n- **Competition and engagement (Q2 filing only):** The Q2 filing states that competitive products have reduced some users' engagement, that Reels monetizes at a lower rate than Feed and Stories, and that these trends have adversely affected advertising revenue and are expected to continue to do so. The excerpts of the Q1 filing do not include this passage, so I cannot say whether it is new.\n\nThe risk factor passages on data signals and marketer demand are worded the same in both excerpts.",
+    "errors": [
+      "ollar growth"
+    ]
+  },
+  {
+    "golden_id": "meta-cmp-operating-income",
+    "answer": "Income from operations fell from $22,872 million in the first quarter of 2026 to $18,775 million in the second quarter of 2026, a decrease of $4,097 million, or about 18% (calculated from the two figures).\n\n- **Q1 2026 (three months ended March 31, 2026):** income from operations was $22,872 million, or $22.87 billion.\n- **Q2 2026 (three months ended June 30, 2026):** income from operations was $18,775 million, or $18.78 billion.\n- **Operating margin:** 41% in Q1 2026 and 31% in Q2 2026.\n- **By segment:** Family of Apps income from operations was $26,900 million in Q1 2026 and $23,394 million in Q2 2026. Reality Labs loss from operations was $(4,028) million in Q1 2026 and $(4,619) million in Q2 2026.\n- **Q2 2026 legal charges:** the filing states that general and administrative expenses rose by $2.40 billion in the quarter as a result of charges related to legal proceedings. This is compared with Q2 2025, not with Q1 2026.\n\nThe filings give year-over-year comparisons for each quarter, not a comparison of the two quarters with each other. Q2 2026 income from operations decreased 8% compared with Q2 2025, while Q1 2026 increased 30% compared with Q1 2025. The excerpts do not explain the sequential change from Q1 to Q2 2026.",
+    "errors": [
+      "2.40 billion"
+    ]
+  }
+]

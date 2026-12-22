@@ -16,8 +16,34 @@ class AnswerRequest(BaseModel):
     section: str | None = None
 
 
+class Citation(BaseModel):
+    """The filing passage behind a [number] marker in an answer."""
+    number: int
+    ticker: str
+    form_type: str
+    filing_date: date
+    accession_number: str
+    section: str
+    chunk_index: int
+    text: str
+
+
+class Correction(BaseModel):
+    original: str
+    replacement: str
+    reason: str
+
+
+class Verification(BaseModel):
+    """What the citation checker did with an answer."""
+    status: Literal["passed", "corrected", "unchecked"]
+    corrections: list[Correction] = []
+
+
 class AnswerResponse(BaseModel):
     answer: str
+    citations: list[Citation] = []
+    verification: Verification | None = None
 
 
 class ComparisonRequest(BaseModel):
@@ -31,6 +57,7 @@ class ComparisonRequest(BaseModel):
 
 class ComparisonResponse(BaseModel):
     comparison: str
+    citations: list[Citation] = []
 
 
 class FilingDownloadRequest(BaseModel):

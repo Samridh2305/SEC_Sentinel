@@ -4,6 +4,7 @@ from fastapi import (
 )
 from sqlalchemy.orm import Session
 
+from agents.citation_checker import CitationChecker
 from agents.graph import build_graph
 from db.database import get_db
 from db.repositories.filing_chunk_repository import FilingChunkRepository
@@ -32,6 +33,8 @@ reranker = get_reranker()
 answer_generator = AnswerGenerator()
 
 comparison_generator = ComparisonGenerator()
+
+citation_checker = CitationChecker()
 
 @router.post(
     "/ask",
@@ -68,7 +71,8 @@ def ask(
 
     graph = build_graph(
         answer_service=answer_service,
-        comparison_service=comparison_service
+        comparison_service=comparison_service,
+        citation_checker=citation_checker
     )
     result = graph.invoke(
         {
@@ -80,10 +84,15 @@ def ask(
             "query": request.query,
 
             "route": None,
-            "answer": None
+            "answer": None,
+            "citations": None,
+            "sources": None,
+            "verification": None
         }
     )
 
     return AnswerResponse(
-        answer=result["answer"]
+        answer=result["answer"],
+        citations=result["citations"],
+        verification=result["verification"]
     )
