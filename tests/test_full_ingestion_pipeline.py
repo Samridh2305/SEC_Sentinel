@@ -1,6 +1,5 @@
 from pathlib import Path
 
-from db.database import SessionLocal
 from db.models.filing_chunk import FilingChunk
 from db.repositories.filing_chunk_repository import (
     FilingChunkRepository
@@ -17,7 +16,7 @@ from embeddings.embedder import Embedder
 from models.filing_metadata import FilingMetadata
 
 
-def test_full_ingestion_pipeline():
+def test_full_ingestion_pipeline(db_session):
 
     # 1. Create components
 
@@ -31,99 +30,91 @@ def test_full_ingestion_pipeline():
 
     # 2. Create database session
 
-    session = SessionLocal()
+    session = db_session
 
-    try:
+    # 3. Create repository
 
-        # 3. Create repository
+    repository = FilingChunkRepository(
+        session
+    )
 
-        repository = FilingChunkRepository(
-            session
+    # 4. Create pipeline
+
+    pipeline = IngestionPipeline(
+
+        parser=parser,
+
+        section_extractor=section_extractor,
+
+        chunker=chunker,
+
+        embedder=embedder,
+
+        repository=repository
+    )
+
+    # 5. Filing metadata
+
+    metadata = FilingMetadata(
+
+        ticker="AAPL",
+
+        form_type="8-K",
+
+        filing_date="2026-07-30",
+
+        accession_number="TEST_PIPELINE"
+    )
+
+    # 6. Run pipeline
+
+    chunks = pipeline.process_filing(
+
+        filing_path=Path(
+            "data/raw/filings/"
+            "aapl-20260730.htm"
+        ),
+
+        metadata=metadata
+    )
+
+    # 7. Verify chunks were created
+
+    assert len(chunks) > 0
+
+    # 8. Verify embeddings exist
+
+    for chunk in chunks:
+
+        assert chunk.embedding is not None
+
+        assert len(chunk.embedding) == 768
+
+    # 9. Verify database insertion
+
+    saved_chunks = (
+
+        session.query(FilingChunk)
+
+        .filter(
+
+            FilingChunk.ticker == metadata.ticker,
+
+            FilingChunk.form_type == metadata.form_type,
+
+            FilingChunk.accession_number
+            == metadata.accession_number
+
         )
 
-        # 4. Create pipeline
+        .all()
+    )
 
-        pipeline = IngestionPipeline(
+    # 10. Verify database contains chunks
 
-            parser=parser,
+    assert len(saved_chunks) > 0
 
-            section_extractor=section_extractor,
-
-            chunker=chunker,
-
-            embedder=embedder,
-
-            repository=repository
-        )
-
-        # 5. Filing metadata
-
-        metadata = FilingMetadata(
-
-            ticker="AAPL",
-
-            form_type="8-K",
-
-            filing_date="2026-07-30",
-
-            accession_number="YOUR_ACCESSION_NUMBER"
-        )
-
-        # 6. Run pipeline
-
-        chunks = pipeline.process_filing(
-
-            filing_path=Path(
-                "data/raw/filings/"
-                "aapl-20260730.htm"
-            ),
-
-            metadata=metadata
-        )
-
-        # 7. Verify chunks were created
-
-        assert len(chunks) > 0
-
-        # 8. Verify embeddings exist
-
-        for chunk in chunks:
-
-            assert chunk.embedding is not None
-
-            assert len(chunk.embedding) == 768
-
-        # 9. Verify database insertion
-
-        saved_chunks = (
-
-            session.query(FilingChunk)
-
-            .filter(
-
-                FilingChunk.ticker == metadata.ticker,
-
-                FilingChunk.form_type == metadata.form_type,
-
-                FilingChunk.accession_number
-                == metadata.accession_number
-
-            )
-
-            .all()
-        )
-
-        # 10. Verify database contains chunks
-
-        assert len(saved_chunks) > 0
-
-        sections = {
-            chunk.section
-            for chunk in saved_chunks
-        }
-
-
-
-    finally:
-
-        session.close()
+    sections = {
+        chunk.section
+        for chunk in saved_chunks
+    }

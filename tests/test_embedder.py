@@ -27,7 +27,8 @@ def test_embed_aapl_filing():
     section_extractor = SectionExtractor()
 
     sections = section_extractor.extract_sections(
-        text
+        text,
+        form_type="10-K"
     )
 
     # 4. Create metadata
@@ -45,6 +46,9 @@ def test_embed_aapl_filing():
         sections=sections,
         metadata=metadata
     )
+
+    # A few chunks are enough to check the embeddings.
+    chunks = chunks[:5]
 
     # 6. Create embedder
     embedder = Embedder()

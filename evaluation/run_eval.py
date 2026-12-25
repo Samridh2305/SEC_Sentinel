@@ -6,7 +6,12 @@
     python -m evaluation.run_eval --no-reranker      switch the reranker off
     python -m evaluation.run_eval --no-checker       skip the citation checker
     python -m evaluation.run_eval --no-judge         skip the claim check
+    python -m evaluation.run_eval --judge-model claude-sonnet-5-5
+                                                     cheaper judge, for dev
     python -m evaluation.run_eval --save-baseline    store result as baseline
+
+To save credits while iterating, combine --only with --no-judge or a cheaper
+--judge-model. A baseline always uses the default judge.
 
 Every full run is compared with evaluation/results/baseline.json. The exit
 code is 1 when a question that passed in the baseline now fails.
@@ -32,6 +37,7 @@ from evaluation.graders import (
     missing_facts,
 )
 from evaluation.judge import (
+    JUDGE_MODEL,
     FaithfulnessJudge,
     describe_error,
     format_sources,
@@ -40,10 +46,12 @@ from evaluation.judge import (
 from generation.answer_generator import AnswerGenerator
 from generation.citations import strip_citations
 from generation.comparison_generator import ComparisonGenerator
+from generation.risk_diff_generator import RiskDiffGenerator
 from retrieval.reranker import get_reranker
 from retrieval.vector_retriever import VectorRetriever
 from services.answer_service import AnswerService
 from services.comparison_service import ComparisonService
+from services.risk_diff_service import RiskDiffService
 
 EVAL_DIR = Path(__file__).resolve().parent
 GOLDEN_SET = EVAL_DIR / "golden_set.json"
@@ -121,13 +129,14 @@ def search_ranks(case: dict, retriever) -> list[int | None]:
     return ranks
 
 
-def run_case(case, answer_service, comparison_service, checker) -> tuple[dict, list]:
+def run_case(case, answer_service, comparison_service, risk_diff_service, checker) -> tuple[dict, list]:
     """Returns the graded result and the chunks the answer was based on."""
     answers = Recorder(answer_service, "answer")
     comparisons = Recorder(comparison_service, "compare")
+    risk_diffs = Recorder(risk_diff_service, "compare")
     graph = build_graph(
         answer_service=answers, comparison_service=comparisons,
-        citation_checker=checker,
+        citation_checker=checker, risk_diff_service=risk_diffs,
     )
 
     started = time.perf_counter()
@@ -144,10 +153,13 @@ def run_case(case, answer_service, comparison_service, checker) -> tuple[dict, l
             "citations": None,
             "sources": None,
             "verification": None,
+            "risk_diff": None,
         })
     seconds = time.perf_counter() - started
 
-    if comparisons.result:
+    if risk_diffs.result:
+        sources = risk_diffs.result[0].sources
+    elif comparisons.result:
         sources = (
             comparisons.result.current_sources
             + comparisons.result.previous_sources
@@ -155,9 +167,9 @@ def run_case(case, answer_service, comparison_service, checker) -> tuple[dict, l
     else:
         sources = answers.result.sources
 
-    expected_route = (
-        "COMPARISON" if case["type"] == "comparison" else "ANSWER"
-    )
+    expected_route = {
+        "comparison": "COMPARISON", "risk_diff": "RISK_DIFF"
+    }.get(case["type"], "ANSWER")
     # Markers such as [2] are not part of the facts.
     answer = strip_citations(state["answer"])
     missing = missing_facts(answer, case["expected"])
@@ -201,11 +213,13 @@ def run_case(case, answer_service, comparison_service, checker) -> tuple[dict, l
     }, sources
 
 
-def add_judgements(results: list[dict], sources: dict[str, str]) -> None:
+def add_judgements(
+    results: list[dict], sources: dict[str, str], model: str = JUDGE_MODEL
+) -> None:
     """Check every claim of every answer against its sources."""
     answered = [r for r in results if r["id"] in sources]
     print(f"\nJudging {len(answered)} answers...", flush=True)
-    judgements = FaithfulnessJudge().judge_all([
+    judgements = FaithfulnessJudge(model).judge_all([
         (r["question"], strip_citations(r["answer"]), sources[r["id"]])
         for r in answered
     ])
@@ -263,7 +277,7 @@ def summarize(results: list[dict]) -> dict:
             summary["checker_failures"] = sum(
                 c["status"] == "unchecked" for c in checks
             )
-        for kind in ("answer", "comparison", "unanswerable"):
+        for kind in ("answer", "comparison", "risk_diff", "unanswerable"):
             rows = [r for r in results if r["type"] == kind]
             if rows:
                 summary[f"answers_{kind}"] = score("answer_ok", rows)
@@ -343,11 +357,13 @@ def main() -> int:
     parser.add_argument("--no-reranker", action="store_true")
     parser.add_argument("--no-checker", action="store_true")
     parser.add_argument("--no-judge", action="store_true")
+    parser.add_argument("--judge-model", default=JUDGE_MODEL)
     parser.add_argument("--save-baseline", action="store_true")
     args = parser.parse_args()
 
     if args.save_baseline and (
         args.only or args.retrieval_only or args.no_judge
+        or args.judge_model != JUDGE_MODEL
     ):
         parser.error("a baseline needs a full run")
 
@@ -380,6 +396,9 @@ def main() -> int:
             retriever=retriever,
         )
 
+        risk_diff_service = RiskDiffService(
+            repository=repository, generator=RiskDiffGenerator()
+        )
         checker = None if args.no_checker else CitationChecker()
 
         results = []
@@ -389,13 +408,16 @@ def main() -> int:
                 "id": case["id"],
                 "type": case["type"],
                 "question": case["question"],
-                "router_used": not case.get("comparison_filing_date"),
+                "router_used": not (
+                    case.get("comparison_filing_date") and case.get("section")
+                ),
                 "search_ranks": search_ranks(case, retriever),
             }
             if not args.retrieval_only:
                 try:
                     graded, sources = run_case(
-                        case, answer_service, comparison_service, checker
+                        case, answer_service, comparison_service,
+                        risk_diff_service, checker,
                     )
                     result |= graded
                     judge_sources[case["id"]] = format_sources(sources)
@@ -411,12 +433,14 @@ def main() -> int:
 
         # Afterwards, so judging does not affect the app's measured speed.
         if judge_sources and not args.no_judge:
-            add_judgements(results, judge_sources)
+            add_judgements(results, judge_sources, args.judge_model)
     finally:
         session.close()
 
     report = {
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        # Scores from different judges are not comparable.
+        "judge_model": None if args.no_judge else args.judge_model,
         "summary": summarize(results),
         "results": results,
     }

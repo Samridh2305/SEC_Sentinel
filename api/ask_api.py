@@ -11,6 +11,7 @@ from db.repositories.filing_chunk_repository import FilingChunkRepository
 from embeddings.embedder import Embedder
 from generation.answer_generator import AnswerGenerator
 from generation.comparison_generator import ComparisonGenerator
+from generation.risk_diff_generator import RiskDiffGenerator
 from retrieval.reranker import get_reranker
 from retrieval.vector_retriever import VectorRetriever
 from schema.schema import (
@@ -19,6 +20,7 @@ from schema.schema import (
 )
 from services.answer_service import AnswerService
 from services.comparison_service import ComparisonService
+from services.risk_diff_service import RiskDiffService
 
 router = APIRouter(
     tags=["AI"]
@@ -33,6 +35,8 @@ reranker = get_reranker()
 answer_generator = AnswerGenerator()
 
 comparison_generator = ComparisonGenerator()
+
+risk_diff_generator = RiskDiffGenerator()
 
 citation_checker = CitationChecker()
 
@@ -72,7 +76,11 @@ def ask(
     graph = build_graph(
         answer_service=answer_service,
         comparison_service=comparison_service,
-        citation_checker=citation_checker
+        citation_checker=citation_checker,
+        risk_diff_service=RiskDiffService(
+            repository=repository,
+            generator=risk_diff_generator
+        )
     )
     result = graph.invoke(
         {
@@ -87,12 +95,14 @@ def ask(
             "answer": None,
             "citations": None,
             "sources": None,
-            "verification": None
+            "verification": None,
+            "risk_diff": None
         }
     )
 
     return AnswerResponse(
         answer=result["answer"],
         citations=result["citations"],
-        verification=result["verification"]
+        verification=result["verification"],
+        risk_diff=result["risk_diff"]
     )

@@ -52,6 +52,7 @@ class CitationChecker:
         citations: list[Citation],
         sources: list[FilingChunk],
         section: str | None = None,
+        coverage: str | None = None,
     ) -> tuple[str, list[Citation], Verification]:
         """Returns the corrected answer, its citations and what was changed."""
         sources = self._in_marker_order(sources, citations)
@@ -63,7 +64,7 @@ class CitationChecker:
                 LineCorrections,
                 CITATION_CHECKER_SYSTEM_PROMPT,
                 CITATION_CHECKER_PROMPT.format(
-                    coverage=(
+                    coverage=coverage or (
                         f'the complete "{section}" section' if section
                         else "excerpts, not whole filings"
                     ),
@@ -123,7 +124,11 @@ class CitationChecker:
         The others follow, so the checker can use them in a correction.
         """
         def key(item):
-            return item.accession_number, item.section, item.chunk_index
+            # Risk diff sources are paragraphs, several from one chunk.
+            return (
+                item.accession_number, item.section, item.chunk_index,
+                item.text,
+            )
 
         by_key = {key(chunk): chunk for chunk in sources}
         cited = [by_key.pop(key(citation)) for citation in citations]

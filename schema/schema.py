@@ -40,10 +40,21 @@ class Verification(BaseModel):
     corrections: list[Correction] = []
 
 
+class DiffStats(BaseModel):
+    """Exact paragraph counts from comparing two Risk Factors sections."""
+    previous_filing_date: str
+    current_filing_date: str
+    added: int
+    removed: int
+    modified: int
+    unchanged: int
+
+
 class AnswerResponse(BaseModel):
     answer: str
     citations: list[Citation] = []
     verification: Verification | None = None
+    risk_diff: DiffStats | None = None
 
 
 class ComparisonRequest(BaseModel):
@@ -111,7 +122,7 @@ class CompanyResponse(BaseModel):
 
 
 class RouteDecision(BaseModel):
-    route: Literal["ANSWER", "COMPARISON"]
+    route: Literal["ANSWER", "COMPARISON", "RISK_DIFF"]
 
 
 class QuantFinding(BaseModel):

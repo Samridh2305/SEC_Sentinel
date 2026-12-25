@@ -1,93 +1,40 @@
-from db.database import SessionLocal
+from types import SimpleNamespace
 
-from embeddings.embedder import Embedder
-from retrieval.vector_retriever import VectorRetriever
-
+from generation import comparison_generator
 from generation.comparison_generator import ComparisonGenerator
-
 from models.comparision import Comparison
 
 
-def test_generate_comparison():
+def make_chunk(filing_date, text):
+    return SimpleNamespace(
+        ticker="AAPL", form_type="10-K", filing_date=filing_date,
+        accession_number=filing_date, section="Risk Factors",
+        chunk_index=0, text=text,
+    )
 
-    session = SessionLocal()
 
-    try:
+def test_generate_comparison(monkeypatch):
+    previous = [make_chunk("2025-10-31", "Tariffs may rise.")]
+    current = [make_chunk("2026-11-03", "Tariffs have risen.")]
 
-        # 1. Create Embedder
+    def fake_claude(llm, system, prompt):
+        assert "Tariffs may rise." in prompt
+        assert "Tariffs have risen." in prompt
+        return "Tariffs rose [2]; before, they might [1]."
 
-        embedder = Embedder()
+    monkeypatch.setattr(comparison_generator, "generate_text", fake_claude)
 
-        # 2. Create Retriever
+    comparison = ComparisonGenerator().generate_comparison(
+        query="What changed about tariffs?",
+        section=None,
+        previous_chunks=previous,
+        current_chunks=current,
+    )
 
-        retriever = VectorRetriever(
-            session=session,
-            embedder=embedder
-        )
-
-        query = (
-            "Compare the risk factors related to tariffs "
-            "between the two filings."
-        )
-
-        # 3. Retrieve previous filing chunks
-
-        previous_chunks = retriever.retrieve(
-            query=query,
-            ticker="AAPL",
-            form_type="10-K",
-            filing_date="2024-09-28",
-            top_k=5
-        )
-
-        # 4. Retrieve current filing chunks
-
-        current_chunks = retriever.retrieve(
-            query=query,
-            ticker="AAPL",
-            form_type="10-K",
-            filing_date="2025-09-27",
-            top_k=5
-        )
-
-        # 5. Create Comparison Generator
-
-        generator = ComparisonGenerator()
-
-        # 6. Generate comparison
-
-        comparison = generator.generate_comparison(
-            query=query,
-            previous_chunks=previous_chunks,
-            current_chunks=current_chunks,
-        )
-
-        # 7. Verify Comparison object
-
-        assert isinstance(
-            comparison,
-            Comparison
-        )
-
-        # 8. Verify comparison text
-
-        assert isinstance(
-            comparison.text,
-            str
-        )
-
-        assert len(
-            comparison.text.strip()
-        ) > 0
-
-        # 9. Verify sources
-
-        assert comparison.previous_sources == previous_chunks
-        assert comparison.current_sources == current_chunks
-
-        assert len(comparison.previous_sources) > 0
-        assert len(comparison.current_sources) > 0
-
-    finally:
-
-        session.close()
+    assert isinstance(comparison, Comparison)
+    assert comparison.text == "Tariffs rose [1]; before, they might [2]."
+    assert comparison.previous_sources == previous
+    assert comparison.current_sources == current
+    assert [c.text for c in comparison.citations] == [
+        "Tariffs have risen.", "Tariffs may rise."
+    ]

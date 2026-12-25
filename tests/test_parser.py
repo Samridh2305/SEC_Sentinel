@@ -12,7 +12,7 @@ def test_extract_text():
         Path("data/raw/filings/aapl-20250927.htm")
     )
 
-    text = parser.extract_text(soup)
+    text = parser.extract_visible_text(soup)
 
     assert isinstance(text, str)
 

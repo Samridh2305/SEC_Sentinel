@@ -48,7 +48,8 @@ def test_extract_sections(filing_text):
     )
 
     sections = extractor.extract_sections(
-        cleaned_text
+        cleaned_text,
+        form_type="10-K"
     )
 
     assert "Business" in sections

@@ -1,4 +1,3 @@
-from db.database import SessionLocal
 from db.models.filing_chunk import FilingChunk
 from db.repositories.filing_chunk_repository import (
     FilingChunkRepository
@@ -6,7 +5,7 @@ from db.repositories.filing_chunk_repository import (
 from models.chunk import Chunk
 
 
-def test_save_chunk():
+def test_save_chunk(db_session):
 
     chunk = Chunk(
         id="test_chunk_1",
@@ -20,48 +19,41 @@ def test_save_chunk():
         embedding=[0.1] * 768
     )
 
-    session = SessionLocal()
+    session = db_session
 
-    try:
+    repository = FilingChunkRepository(
+        session
+    )
 
-        repository = FilingChunkRepository(
-            session
+    repository.save_chunks(
+        [chunk]
+    )
+
+    saved_chunk = (
+        session.query(FilingChunk)
+        .filter(
+            FilingChunk.ticker == "AAPL",
+            FilingChunk.accession_number
+            == "TEST_ACCESSION"
         )
+        .first()
+    )
 
-        repository.save_chunks(
-            [chunk]
-        )
+    assert saved_chunk is not None
 
-        saved_chunk = (
-            session.query(FilingChunk)
-            .filter(
-                FilingChunk.ticker == "AAPL",
-                FilingChunk.accession_number
-                == "TEST_ACCESSION"
-            )
-            .first()
-        )
+    assert saved_chunk.ticker == "AAPL"
 
-        assert saved_chunk is not None
+    assert saved_chunk.form_type == "10-K"
 
-        assert saved_chunk.ticker == "AAPL"
+    assert saved_chunk.section == "Risk Factors"
 
-        assert saved_chunk.form_type == "10-K"
+    assert saved_chunk.chunk_index == 0
 
-        assert saved_chunk.section == "Risk Factors"
+    assert (
+        saved_chunk.text
+        == "Apple faces various business risks."
+    )
 
-        assert saved_chunk.chunk_index == 0
-
-        assert (
-            saved_chunk.text
-            == "Apple faces various business risks."
-        )
-
-        assert len(
-            saved_chunk.embedding
-        ) == 768
-
-    finally:
-
-        session.close()
-
+    assert len(
+        saved_chunk.embedding
+    ) == 768

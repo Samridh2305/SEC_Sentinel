@@ -813,5 +813,127 @@
     "question": "What was Amazon's total revenue in 2026?",
     "expected": [],
     "evidence": []
+  },
+  {
+    "id": "aapl-risk-tariffs",
+    "type": "risk_diff",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "What did Apple add to its risk factors about tariffs?",
+    "expected": [
+      {
+        "text": [
+          "refund"
+        ]
+      }
+    ],
+    "evidence": [
+      "claim and collect tariff refunds"
+    ]
+  },
+  {
+    "id": "aapl-risk-new",
+    "type": "risk_diff",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "What new risks did Apple add in its latest 10-K?",
+    "expected": [
+      {
+        "text": [
+          "compute capacity",
+          "compute"
+        ]
+      }
+    ],
+    "evidence": [
+      "access to sufficient compute capacity and storage resources"
+    ]
+  },
+  {
+    "id": "aapl-risk-defects",
+    "type": "risk_diff",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "How did Apple's risk factors about product defects change?",
+    "expected": [
+      {
+        "text": [
+          "nondeterministic",
+          "unpredictable",
+          "inaccurate output"
+        ]
+      }
+    ],
+    "evidence": [
+      "inherently nondeterministic"
+    ]
+  },
+  {
+    "id": "aapl-risk-removed",
+    "type": "risk_diff",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "What did Apple remove from its risk factors?",
+    "section": "Risk Factors",
+    "comparison_filing_date": "2025-10-31",
+    "expected": [
+      {
+        "text": [
+          "Section 232"
+        ]
+      }
+    ],
+    "evidence": [],
+    "previous_evidence": [
+      "investigation under Section 232"
+    ],
+    "previous_filing_date": "2025-10-31"
+  },
+  {
+    "id": "meta-risk-commitments",
+    "type": "risk_diff",
+    "ticker": "META",
+    "form_type": "10-Q",
+    "filing_date": "2026-07-30",
+    "question": "What changed in Meta's risk factors about its AI infrastructure commitments since the previous quarter?",
+    "expected": [
+      {
+        "amount": 237.67,
+        "unit": "billion"
+      },
+      {
+        "amount": 349.31,
+        "unit": "billion"
+      }
+    ],
+    "evidence": [
+      "$349.31 billion of non-cancelable"
+    ],
+    "previous_evidence": [
+      "$237.67 billion of non-cancelable"
+    ],
+    "previous_filing_date": "2026-04-30"
+  },
+  {
+    "id": "meta-risk-datacenters",
+    "type": "risk_diff",
+    "ticker": "META",
+    "form_type": "10-Q",
+    "filing_date": "2026-07-30",
+    "question": "Did Meta add any risks about data center development in its latest 10-Q?",
+    "expected": [
+      {
+        "text": [
+          "public sentiment"
+        ]
+      }
+    ],
+    "evidence": [
+      "shifting public sentiment toward data center development"
+    ]
   }
 ]

@@ -1,98 +1,31 @@
-from db.database import SessionLocal
+from types import SimpleNamespace
 
-from embeddings.embedder import Embedder
-
-from retrieval.vector_retriever import (
-    VectorRetriever
-)
-
+from generation import answer_generator
+from generation.answer_generator import AnswerGenerator
 from models.answer import Answer
 
-from generation.answer_generator import (
-    AnswerGenerator
-)
 
-
-def test_generate_answer():
-
-    session = SessionLocal()
-
-    try:
-
-        # 1. Create Embedder
-
-        embedder = Embedder()
-
-
-        # 2. Create Retriever
-
-        retriever = VectorRetriever(
-            session=session,
-            embedder=embedder
+def test_generate_answer(monkeypatch):
+    chunks = [
+        SimpleNamespace(
+            ticker="AAPL", form_type="10-K", filing_date="2026-11-03",
+            accession_number="0001", section="Risk Factors",
+            chunk_index=index, text=text,
         )
+        for index, text in enumerate(["Unrelated.", "Tariffs raise costs."])
+    ]
 
+    def fake_claude(llm, system, prompt):
+        assert "Tariffs raise costs." in prompt
+        return "Tariffs raise costs [2]."
 
-        # 3. Retrieve relevant chunks
+    monkeypatch.setattr(answer_generator, "generate_text", fake_claude)
 
-        query = (
-            "What risks does Apple face "
-            "from tariffs and international "
-            "trade restrictions?"
-        )
+    answer = AnswerGenerator().generate_answer(
+        query="What do tariffs do?", chunks=chunks
+    )
 
-        chunks = retriever.retrieve(
-            query=query,
-            top_k=5
-        )
-
-
-        # 4. Create Answer Generator
-
-        generator = AnswerGenerator()
-
-
-        # 5. Generate answer
-
-        answer = generator.generate_answer(
-            query=query,
-            chunks=chunks
-        )
-
-
-        # 6. Check Answer object
-
-        assert isinstance(
-            answer,
-            Answer
-        )
-
-
-        # 7. Check answer text
-
-        assert isinstance(
-            answer.text,
-            str
-        )
-
-        assert len(
-            answer.text.strip()
-        ) > 0
-
-
-        # 8. Check sources
-
-        assert len(
-            answer.sources
-        ) > 0
-
-
-        # 9. Verify sources are
-        #    the retrieved chunks
-
-        assert answer.sources == chunks
-
-
-    finally:
-
-        session.close()
-
+    assert isinstance(answer, Answer)
+    assert answer.text == "Tariffs raise costs [1]."
+    assert answer.sources == chunks
+    assert [c.text for c in answer.citations] == ["Tariffs raise costs."]

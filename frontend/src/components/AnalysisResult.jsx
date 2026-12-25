@@ -52,6 +52,38 @@ function VerificationNote({ verification }) {
     );
 }
 
+function RiskDiffSummary({ stats }) {
+
+    if (!stats) {
+        return null;
+    }
+
+    const counts = [
+        ["added", stats.added],
+        ["removed", stats.removed],
+        ["reworded", stats.modified],
+        ["unchanged", stats.unchanged]
+    ];
+
+    return (
+        <div className="risk-diff-summary">
+            <p>
+                Risk Factors compared in full, paragraph by paragraph:
+                {" "}filed {stats.previous_filing_date} vs.
+                {" "}{stats.current_filing_date}
+            </p>
+
+            <ul>
+                {counts.map(([label, count]) => (
+                    <li key={label} className={`risk-count risk-${label}`}>
+                        <strong>{count}</strong> {label}
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+}
+
 function AnalysisResult({ result }) {
 
     const sourcesRef = useRef(null);
@@ -121,6 +153,8 @@ function AnalysisResult({ result }) {
 
                 <div>
                     <h3>Analysis</h3>
+
+                    <RiskDiffSummary stats={result.risk_diff} />
 
                     <div className="analysis-content">
 
