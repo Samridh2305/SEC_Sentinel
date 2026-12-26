@@ -55,6 +55,8 @@ class AnswerResponse(BaseModel):
     citations: list[Citation] = []
     verification: Verification | None = None
     risk_diff: DiffStats | None = None
+    # True when code, not the model, did the arithmetic in the answer.
+    calculated: bool = False
 
 
 class ComparisonRequest(BaseModel):
@@ -121,8 +123,14 @@ class CompanyResponse(BaseModel):
     cik: str
 
 
-class RouteDecision(BaseModel):
-    route: Literal["ANSWER", "COMPARISON", "RISK_DIFF"]
+class Task(BaseModel):
+    """One part of the user's question and the agent that answers it."""
+    agent: Literal["ANSWER", "COMPARISON", "RISK_DIFF", "QUANT"]
+    question: str
+
+
+class TaskPlan(BaseModel):
+    tasks: list[Task]
 
 
 class QuantFinding(BaseModel):

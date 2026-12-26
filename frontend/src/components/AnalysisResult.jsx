@@ -166,6 +166,13 @@ function AnalysisResult({ result }) {
 
                     </div>
 
+                    {result.calculated && (
+                        <p className="verification">
+                            Arithmetic done by code, using figures copied
+                            from the filing text.
+                        </p>
+                    )}
+
                     <VerificationNote verification={result.verification} />
 
                 </div>

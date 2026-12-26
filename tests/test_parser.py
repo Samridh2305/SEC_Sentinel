@@ -9,7 +9,7 @@ parser = FilingParser()
 def test_extract_text():
 
     soup = parser.parse(
-        Path("data/raw/filings/aapl-20250927.htm")
+        Path("tests/fixtures/aapl-20250927.htm")
     )
 
     text = parser.extract_visible_text(soup)
@@ -20,7 +20,7 @@ def test_extract_text():
 
 def test_parse():
     soup = parser.parse(
-        Path("data/raw/filings/aapl-20250927.htm")
+        Path("tests/fixtures/aapl-20250927.htm")
     )
 
     assert isinstance(soup, BeautifulSoup)

@@ -13,7 +13,7 @@ def test_embed_aapl_filing():
 
     soup = parser.parse(
         Path(
-            "data/raw/filings/"
+            "tests/fixtures/"
             "aapl-20250927.htm"
         )
     )

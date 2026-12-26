@@ -11,7 +11,7 @@ parser = FilingParser()
 cleaner = XBRLCleaner()
 extractor = SectionExtractor()
 
-FILING_PATH = Path("data/raw/filings/aapl-20250927.htm")
+FILING_PATH = Path("tests/fixtures/aapl-20250927.htm")
 
 
 @pytest.fixture

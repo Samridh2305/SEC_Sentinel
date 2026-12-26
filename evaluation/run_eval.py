@@ -28,6 +28,7 @@ from langchain_core.callbacks import get_usage_metadata_callback
 
 from agents.citation_checker import CitationChecker
 from agents.graph import build_graph
+from agents.supervisor import settled_agent
 from db.database import SessionLocal
 from db.repositories.filing_chunk_repository import FilingChunkRepository
 from embeddings.embedder import Embedder
@@ -46,11 +47,13 @@ from evaluation.judge import (
 from generation.answer_generator import AnswerGenerator
 from generation.citations import strip_citations
 from generation.comparison_generator import ComparisonGenerator
+from generation.quant_generator import QuantGenerator
 from generation.risk_diff_generator import RiskDiffGenerator
 from retrieval.reranker import get_reranker
 from retrieval.vector_retriever import VectorRetriever
 from services.answer_service import AnswerService
 from services.comparison_service import ComparisonService
+from services.quant_service import QuantService
 from services.risk_diff_service import RiskDiffService
 
 EVAL_DIR = Path(__file__).resolve().parent
@@ -60,21 +63,6 @@ BASELINE = RESULTS_DIR / "baseline.json"
 
 # How deep to look for the evidence when diagnosing a retrieval miss.
 CANDIDATE_DEPTH = 50
-
-
-class Recorder:
-    """Wraps a service method so the graph runs unchanged while we keep
-    the full result, including the source chunks the API does not return."""
-
-    def __init__(self, service, method: str):
-        self.result = None
-        original = getattr(service, method)
-
-        def recorded(**kwargs):
-            self.result = original(**kwargs)
-            return self.result
-
-        setattr(self, method, recorded)
 
 
 def evidence_targets(case: dict) -> list[tuple[str, list[str]]]:
@@ -129,14 +117,15 @@ def search_ranks(case: dict, retriever) -> list[int | None]:
     return ranks
 
 
-def run_case(case, answer_service, comparison_service, risk_diff_service, checker) -> tuple[dict, list]:
+def run_case(
+    case, answer_service, comparison_service, risk_diff_service,
+    quant_service, checker,
+) -> tuple[dict, list]:
     """Returns the graded result and the chunks the answer was based on."""
-    answers = Recorder(answer_service, "answer")
-    comparisons = Recorder(comparison_service, "compare")
-    risk_diffs = Recorder(risk_diff_service, "compare")
     graph = build_graph(
-        answer_service=answers, comparison_service=comparisons,
-        citation_checker=checker, risk_diff_service=risk_diffs,
+        answer_service=answer_service, comparison_service=comparison_service,
+        citation_checker=checker, risk_diff_service=risk_diff_service,
+        quant_service=quant_service,
     )
 
     started = time.perf_counter()
@@ -148,28 +137,20 @@ def run_case(case, answer_service, comparison_service, risk_diff_service, checke
             "comparison_filing_date": case.get("comparison_filing_date"),
             "section": case.get("section"),
             "query": case["question"],
-            "route": None,
-            "answer": None,
-            "citations": None,
-            "sources": None,
-            "verification": None,
-            "risk_diff": None,
         })
     seconds = time.perf_counter() - started
 
-    if risk_diffs.result:
-        sources = risk_diffs.result[0].sources
-    elif comparisons.result:
-        sources = (
-            comparisons.result.current_sources
-            + comparisons.result.previous_sources
-        )
-    else:
-        sources = answers.result.sources
+    # Agents can find the same passage; the judge needs it once.
+    sources = list({
+        (c.accession_number, c.section, c.chunk_index, c.text): c
+        for part in state["results"] for c in part["sources"]
+    }.values())
 
-    expected_route = {
-        "comparison": "COMPARISON", "risk_diff": "RISK_DIFF"
-    }.get(case["type"], "ANSWER")
+    expected_agents = case.get("agents") or [{
+        "comparison": "COMPARISON", "risk_diff": "RISK_DIFF",
+        "quant": "QUANT",
+    }.get(case["type"], "ANSWER")]
+    agents = [part["agent"] for part in state["results"]]
     # Markers such as [2] are not part of the facts.
     answer = strip_citations(state["answer"])
     missing = missing_facts(answer, case["expected"])
@@ -188,17 +169,21 @@ def run_case(case, answer_service, comparison_service, risk_diff_service, checke
     )
 
     return {
-        "route_ok": state["route"] == expected_route,
+        "route_ok": sorted(agents) == sorted(expected_agents),
+        "agents": agents,
         "retrieval_ok": retrieval_ok,
         "answer_ok": answer_ok,
-        # Can a reader find every expected fact in the cited passages?
+        # Can a reader find every expected fact in the cited passages? A
+        # calculated result is not in them, but the figures it uses are.
         "citations_ok": not missing_facts(
-            "\n".join(c.text for c in state["citations"]), case["expected"]
+            "\n".join(c.text for c in state["citations"]),
+            case.get("inputs", case["expected"]),
         ),
         "verification": (
             state["verification"].model_dump()
             if state["verification"] else None
         ),
+        "calculated": state["calculated"],
         "missing": missing,
         "answer": state["answer"],
         "cited": [
@@ -244,7 +229,7 @@ def summarize(results: list[dict]) -> dict:
         return f"{sum(bool(r.get(key)) for r in rows)}/{len(rows)}"
 
     with_evidence = [r for r in results if r["type"] != "unanswerable"]
-    # A supplied comparison date or section bypasses the LLM router / search.
+    # Some date and section choices settle the agent without the supervisor model.
     routed = [r for r in results if r["router_used"]]
     ranks = [rank for r in results for rank in r["search_ranks"]]
     summary = {
@@ -259,7 +244,7 @@ def summarize(results: list[dict]) -> dict:
     if any("answer_ok" in r for r in results):
         timed = [r["seconds"] for r in results if "seconds" in r]
         summary |= {
-            "router": score("route_ok", routed),
+            "supervisor": score("route_ok", routed),
             "retrieval": score("retrieval_ok", with_evidence),
             "answers": score("answer_ok", results),
             "citations": score("citations_ok", with_evidence),
@@ -277,7 +262,7 @@ def summarize(results: list[dict]) -> dict:
             summary["checker_failures"] = sum(
                 c["status"] == "unchecked" for c in checks
             )
-        for kind in ("answer", "comparison", "risk_diff", "unanswerable"):
+        for kind in ("answer", "comparison", "risk_diff", "quant", "multi", "unanswerable"):
             rows = [r for r in results if r["type"] == kind]
             if rows:
                 summary[f"answers_{kind}"] = score("answer_ok", rows)
@@ -399,6 +384,11 @@ def main() -> int:
         risk_diff_service = RiskDiffService(
             repository=repository, generator=RiskDiffGenerator()
         )
+        quant_service = QuantService(
+            retriever=retriever,
+            quant_generator=QuantGenerator(),
+            answer_generator=AnswerGenerator(),
+        )
         checker = None if args.no_checker else CitationChecker()
 
         results = []
@@ -408,16 +398,16 @@ def main() -> int:
                 "id": case["id"],
                 "type": case["type"],
                 "question": case["question"],
-                "router_used": not (
-                    case.get("comparison_filing_date") and case.get("section")
-                ),
+                "router_used": settled_agent(
+                    case.get("section"), case.get("comparison_filing_date")
+                ) is None,
                 "search_ranks": search_ranks(case, retriever),
             }
             if not args.retrieval_only:
                 try:
                     graded, sources = run_case(
                         case, answer_service, comparison_service,
-                        risk_diff_service, checker,
+                        risk_diff_service, quant_service, checker,
                     )
                     result |= graded
                     judge_sources[case["id"]] = format_sources(sources)

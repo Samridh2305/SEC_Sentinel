@@ -1,19 +1,25 @@
-from typing import TypedDict
+from typing import NotRequired, TypedDict
 
-from db.models.filing_chunk import FilingChunk
-from schema.schema import Citation, DiffStats, Verification
+from schema.schema import Citation, DiffStats, Task, Verification
 
 
 class AgentState(TypedDict):
-    ticker:str
-    form_type:str
+    # The request
+    ticker: str
+    form_type: str
     filing_date: str
     comparison_filing_date: str | None
     section: str | None
     query: str
-    route: str | None
-    answer: str | None
-    citations: list[Citation] | None
-    sources: list[FilingChunk] | None
-    verification: Verification | None
-    risk_diff: DiffStats | None
+
+    # The supervisor's plan, the task being worked on, and finished tasks
+    tasks: NotRequired[list[Task]]
+    draft: NotRequired[dict]
+    results: NotRequired[list[dict]]
+
+    # The combined answer
+    answer: NotRequired[str]
+    citations: NotRequired[list[Citation]]
+    verification: NotRequired[Verification | None]
+    risk_diff: NotRequired[DiffStats | None]
+    calculated: NotRequired[bool]

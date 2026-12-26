@@ -11,6 +11,7 @@ from db.repositories.filing_chunk_repository import FilingChunkRepository
 from embeddings.embedder import Embedder
 from generation.answer_generator import AnswerGenerator
 from generation.comparison_generator import ComparisonGenerator
+from generation.quant_generator import QuantGenerator
 from generation.risk_diff_generator import RiskDiffGenerator
 from retrieval.reranker import get_reranker
 from retrieval.vector_retriever import VectorRetriever
@@ -20,6 +21,7 @@ from schema.schema import (
 )
 from services.answer_service import AnswerService
 from services.comparison_service import ComparisonService
+from services.quant_service import QuantService
 from services.risk_diff_service import RiskDiffService
 
 router = APIRouter(
@@ -37,6 +39,8 @@ answer_generator = AnswerGenerator()
 comparison_generator = ComparisonGenerator()
 
 risk_diff_generator = RiskDiffGenerator()
+
+quant_generator = QuantGenerator()
 
 citation_checker = CitationChecker()
 
@@ -80,6 +84,11 @@ def ask(
         risk_diff_service=RiskDiffService(
             repository=repository,
             generator=risk_diff_generator
+        ),
+        quant_service=QuantService(
+            retriever=retriever,
+            quant_generator=quant_generator,
+            answer_generator=answer_generator
         )
     )
     result = graph.invoke(
@@ -89,14 +98,7 @@ def ask(
             "filing_date": request.filing_date,
             "comparison_filing_date": request.comparison_filing_date,
             "section": request.section,
-            "query": request.query,
-
-            "route": None,
-            "answer": None,
-            "citations": None,
-            "sources": None,
-            "verification": None,
-            "risk_diff": None
+            "query": request.query
         }
     )
 
@@ -104,5 +106,6 @@ def ask(
         answer=result["answer"],
         citations=result["citations"],
         verification=result["verification"],
-        risk_diff=result["risk_diff"]
+        risk_diff=result["risk_diff"],
+        calculated=result["calculated"]
     )

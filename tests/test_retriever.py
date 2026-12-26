@@ -1,56 +1,32 @@
-
-from db.database import SessionLocal
-
+from db.repositories.filing_chunk_repository import FilingChunkRepository
 from embeddings.embedder import Embedder
+from models.chunk import Chunk
+from retrieval.vector_retriever import VectorRetriever
 
-from retrieval.vector_retriever import (
-    VectorRetriever
-)
-
-
-def test_retrieve_relevant_chunks():
-
-    session = SessionLocal()
-
-    try:
-
-        # 1. Create embedding model
-
-        embedder = Embedder()
+TARIFFS = "New tariffs and trade restrictions can raise the cost of products."
 
 
-        # 2. Create retriever
-
-        retriever = VectorRetriever(
-            session=session,
-            embedder=embedder
+def test_retrieve_relevant_chunks(db_session):
+    embedder = Embedder()
+    texts = [
+        "The company leases office space in several cities.",
+        TARIFFS,
+        "The board of directors has eight members.",
+    ]
+    FilingChunkRepository(db_session).save_chunks(embedder.embed_chunks([
+        Chunk(
+            id=f"test_{index}", ticker="TESTCO", form_type="10-K",
+            filing_date="2025-01-01", accession_number="TEST_RETRIEVER",
+            section="Risk Factors", chunk_index=index, text=text,
         )
+        for index, text in enumerate(texts)
+    ]))
 
+    results = VectorRetriever(
+        session=db_session, embedder=embedder
+    ).retrieve(
+        query="What risks come from tariffs?", ticker="TESTCO", top_k=2
+    )
 
-        # 3. Ask a question
-
-        results = retriever.retrieve(
-
-            query=(
-                "What risks does Apple face "
-                "from tariffs and international "
-                "trade restrictions?"
-            ),
-
-            top_k=5
-        )
-
-
-        # 4. Verify results
-
-        assert len(results) > 0
-
-        assert len(results) <= 5
-
-
-
-
-    finally:
-
-        session.close()
-
+    assert len(results) == 2
+    assert results[0].text == TARIFFS

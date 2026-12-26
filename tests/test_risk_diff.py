@@ -2,7 +2,6 @@ from types import SimpleNamespace
 
 import pytest
 
-from agents import nodes
 from analysis.section_diff import diff_paragraphs, rebuild_paragraphs
 from generation import risk_diff_generator
 from generation.risk_diff_generator import NO_CHANGES, RiskDiffGenerator
@@ -46,20 +45,3 @@ def test_no_changes_needs_no_model(monkeypatch):
     monkeypatch.setattr(risk_diff_generator, "generate_text", None)
     diff = diff_paragraphs(paragraphs("2025-01-01", "Same."), paragraphs("2026-01-01", "Same."))
     assert RiskDiffGenerator().generate("Q", diff, "a", "b").text == NO_CHANGES
-
-
-@pytest.mark.parametrize("state, model_route, expected", [
-    ({"section": "Risk Factors", "comparison_filing_date": "x"}, None, "RISK_DIFF"),
-    ({"section": "Business", "comparison_filing_date": "x"}, None, "COMPARISON"),
-    ({"section": "Cybersecurity"}, "RISK_DIFF", "COMPARISON"),
-    ({"section": None, "comparison_filing_date": "x"}, "ANSWER", "COMPARISON"),
-    ({"section": None}, "RISK_DIFF", "RISK_DIFF"),
-    ({"section": None}, "ANSWER", "ANSWER"),
-])
-def test_router(monkeypatch, state, model_route, expected):
-    def fake(*_):
-        assert model_route, "the model should not be asked"
-        return SimpleNamespace(route=model_route)
-
-    monkeypatch.setattr(nodes, "generate_structured", fake)
-    assert nodes.router_node({"query": "Q", **state})["route"] == expected

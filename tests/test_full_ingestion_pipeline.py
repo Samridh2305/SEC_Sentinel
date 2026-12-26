@@ -71,7 +71,7 @@ def test_full_ingestion_pipeline(db_session):
     chunks = pipeline.process_filing(
 
         filing_path=Path(
-            "data/raw/filings/"
+            "tests/fixtures/"
             "aapl-20260730.htm"
         ),
 

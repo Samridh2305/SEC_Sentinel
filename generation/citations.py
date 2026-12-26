@@ -75,5 +75,36 @@ def resolve_citations(
     return text, citations
 
 
+def merge_answers(
+    parts: list[tuple[str, list[Citation]]]
+) -> tuple[str, list[Citation]]:
+    """Join answers that each count from [1]; a shared passage gets one id."""
+    ids: dict[tuple, int] = {}
+    passages: list[Citation] = []
+    texts = []
+
+    for text, citations in parts:
+        shared = {}
+        for citation in citations:
+            key = (
+                citation.accession_number, citation.section,
+                citation.chunk_index, citation.text,
+            )
+            if key not in ids:
+                passages.append(citation)
+                ids[key] = len(passages)
+            shared[citation.number] = ids[key]
+        texts.append(_MARKER.sub(
+            lambda match: "".join(
+                f"[{shared[number]}]"
+                for number in map(int, match[1].split(","))
+                if number in shared
+            ),
+            text,
+        ))
+
+    return resolve_citations("\n\n".join(texts), passages)
+
+
 def strip_citations(text: str) -> str:
     return re.sub(rf"\s*{_MARKER.pattern}", "", text)

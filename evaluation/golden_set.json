@@ -935,5 +935,301 @@
     "evidence": [
       "shifting public sentiment toward data center development"
     ]
+  },
+  {
+    "id": "aapl-quant-net-margin",
+    "type": "quant",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "What was Apple's net profit margin in fiscal 2026?",
+    "expected": [
+      {
+        "percent": 27.6
+      }
+    ],
+    "inputs": [
+      {
+        "amount": 132175,
+        "unit": "million"
+      },
+      {
+        "amount": 478834,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Net income | $132,175"
+    ]
+  },
+  {
+    "id": "aapl-quant-current-ratio",
+    "type": "quant",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "What is Apple's current ratio at the end of fiscal 2026?",
+    "expected": [
+      {
+        "amount": 1.02
+      }
+    ],
+    "inputs": [
+      {
+        "amount": 173857,
+        "unit": "million"
+      },
+      {
+        "amount": 169915,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Total current liabilities | 169,915"
+    ]
+  },
+  {
+    "id": "aapl-quant-services-share",
+    "type": "quant",
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "What share of Apple's total net sales came from Services in 2026?",
+    "expected": [
+      {
+        "percent": 25.8
+      }
+    ],
+    "inputs": [
+      {
+        "amount": 123301,
+        "unit": "million"
+      },
+      {
+        "amount": 478834,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Services | 123,301",
+      "Services (1) | 123,301"
+    ]
+  },
+  {
+    "id": "msft-quant-op-margin",
+    "type": "quant",
+    "ticker": "MSFT",
+    "form_type": "10-K",
+    "filing_date": "2026-07-29",
+    "question": "How did Microsoft's operating margin change from fiscal 2025 to fiscal 2026?",
+    "expected": [
+      {
+        "percent": 46.8
+      },
+      {
+        "percent": 45.6
+      }
+    ],
+    "inputs": [
+      {
+        "amount": 155237,
+        "unit": "million"
+      },
+      {
+        "amount": 331839,
+        "unit": "million"
+      },
+      {
+        "amount": 128528,
+        "unit": "million"
+      },
+      {
+        "amount": 281724,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Operating income | 155,237"
+    ]
+  },
+  {
+    "id": "msft-quant-revenue-cagr",
+    "type": "quant",
+    "ticker": "MSFT",
+    "form_type": "10-K",
+    "filing_date": "2026-07-29",
+    "question": "What was Microsoft's compound annual revenue growth rate from fiscal 2024 to fiscal 2026?",
+    "expected": [
+      {
+        "percent": 16.4
+      }
+    ],
+    "inputs": [
+      {
+        "amount": 331839,
+        "unit": "million"
+      },
+      {
+        "amount": 245122,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Total revenue | 331,839"
+    ]
+  },
+  {
+    "id": "meta-quant-rd-share",
+    "type": "quant",
+    "ticker": "META",
+    "form_type": "10-Q",
+    "filing_date": "2026-07-30",
+    "question": "What percentage of Meta's revenue did it spend on research and development in the second quarter of 2026, to one decimal place?",
+    "expected": [
+      {
+        "percent": 35.6
+      }
+    ],
+    "inputs": [
+      {
+        "amount": 21656,
+        "unit": "million"
+      },
+      {
+        "amount": 60801,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Research and development | 21,656"
+    ]
+  },
+  {
+    "id": "aapl-multi-margin-risks",
+    "type": "multi",
+    "agents": [
+      "QUANT",
+      "RISK_DIFF"
+    ],
+    "ticker": "AAPL",
+    "form_type": "10-K",
+    "filing_date": "2026-11-03",
+    "question": "What was Apple's net profit margin in fiscal 2026, and what new risks did it add to its risk factors since the previous 10-K?",
+    "expected": [
+      {
+        "percent": 27.6
+      },
+      {
+        "text": [
+          "compute capacity",
+          "compute"
+        ]
+      }
+    ],
+    "inputs": [
+      {
+        "amount": 132175,
+        "unit": "million"
+      },
+      {
+        "amount": 478834,
+        "unit": "million"
+      },
+      {
+        "text": [
+          "compute capacity",
+          "compute"
+        ]
+      }
+    ],
+    "evidence": [
+      "Net income | $132,175"
+    ]
+  },
+  {
+    "id": "meta-multi-headcount-rd",
+    "type": "multi",
+    "agents": [
+      "COMPARISON",
+      "QUANT"
+    ],
+    "ticker": "META",
+    "form_type": "10-Q",
+    "filing_date": "2026-07-30",
+    "question": "How did Meta's headcount change since the previous quarter's filing, and what percentage of its second-quarter 2026 revenue went to research and development, to one decimal place?",
+    "expected": [
+      {
+        "amount": 77986
+      },
+      {
+        "amount": 75472
+      },
+      {
+        "percent": 35.6
+      }
+    ],
+    "inputs": [
+      {
+        "amount": 77986
+      },
+      {
+        "amount": 75472
+      },
+      {
+        "amount": 21656,
+        "unit": "million"
+      },
+      {
+        "amount": 60801,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "Headcount was 75,472"
+    ],
+    "previous_evidence": [
+      "Headcount was 77,986"
+    ],
+    "previous_filing_date": "2026-04-30"
+  },
+  {
+    "id": "msft-multi-hq-growth",
+    "type": "multi",
+    "agents": [
+      "ANSWER",
+      "QUANT"
+    ],
+    "ticker": "MSFT",
+    "form_type": "10-K",
+    "filing_date": "2026-07-29",
+    "question": "Where is Microsoft headquartered, and what was its compound annual revenue growth rate from fiscal 2024 to fiscal 2026?",
+    "expected": [
+      {
+        "text": [
+          "Redmond"
+        ]
+      },
+      {
+        "percent": 16.4
+      }
+    ],
+    "inputs": [
+      {
+        "text": [
+          "Redmond"
+        ]
+      },
+      {
+        "amount": 331839,
+        "unit": "million"
+      },
+      {
+        "amount": 245122,
+        "unit": "million"
+      }
+    ],
+    "evidence": [
+      "headquarters are located in Redmond"
+    ]
   }
 ]

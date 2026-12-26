@@ -5,7 +5,7 @@ from threading import Thread
 
 import pytest
 
-from agents import nodes
+from agents import supervisor
 from common.config import settings
 from evaluation.judge import FaithfulnessJudge
 from exceptions.custom_exceptions import ServiceException
@@ -123,12 +123,13 @@ def test_missing_credentials_are_a_service_error(
     assert claude.requests == []
 
 
-def test_router_returns_the_chosen_route(claude, monkeypatch):
-    claude.text = '{"route": "COMPARISON"}'
-    monkeypatch.setattr(nodes, "router_llm", make_llm(claude))
-    assert nodes.router_node({"query": "What changed?"}) == {
-        "route": "COMPARISON"
-    }
+def test_supervisor_returns_the_chosen_agent(claude, monkeypatch):
+    claude.text = (
+        '{"tasks": [{"agent": "COMPARISON", "question": "Reworded?"}]}'
+    )
+    monkeypatch.setattr(supervisor, "supervisor_llm", make_llm(claude))
+    [task] = supervisor.supervisor_node({"query": "What changed?"})["tasks"]
+    assert (task.agent, task.question) == ("COMPARISON", "What changed?")
     assert "format" in claude.requests[0]["output_config"]
 
 

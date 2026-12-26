@@ -2,7 +2,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from agents import citation_checker, nodes
+from agents import citation_checker, supervisor
 from agents.citation_checker import (
     NOTHING_LEFT,
     CitationChecker,
@@ -11,6 +11,7 @@ from agents.citation_checker import (
 from agents.graph import build_graph
 from exceptions.custom_exceptions import ServiceException
 from generation.citations import resolve_citations
+from schema.schema import Task, TaskPlan
 
 SOURCES = [
     SimpleNamespace(
@@ -93,8 +94,8 @@ def test_a_failed_check_returns_the_draft_as_unchecked(check):
 @pytest.mark.parametrize("route", ["ANSWER", "COMPARISON"])
 def test_graph_checks_both_kinds_of_answer(monkeypatch, route):
     monkeypatch.setattr(
-        nodes, "generate_structured",
-        lambda *_: SimpleNamespace(route=route),
+        supervisor, "generate_structured",
+        lambda *_: TaskPlan(tasks=[Task(agent=route, question="Q")]),
     )
     draft = SimpleNamespace(
         text="draft", citations=[], sources=["s"],

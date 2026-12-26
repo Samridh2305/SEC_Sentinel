@@ -1,4 +1,8 @@
+import pytest
+
 from ingestion.sec_client import SECClient
+
+pytestmark = pytest.mark.live
 
 client = SECClient()
 
